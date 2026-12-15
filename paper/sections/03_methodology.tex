@@ -1,187 +1,158 @@
 \section{Methodology}\label{sec:methodology}
 
-This section presents the system in two equally weighted halves: detection
-and federation.
+\input{figures/f1_architecture}
 
-\subsection{System and Problem Formulation}
+\subsection{Decision and outcome label}
 
-The detector is embedded in the three-tier system of Fig.~\ref{fig:f1}: a
-\emph{browser tier} that builds the feature vector and infers locally, a
-\emph{platform tier} that holds identity and the aggregation core and never
-receives holdings, and a \emph{model tier} that is the single authoritative
-trainer. Two versioned contracts hold the tiers together --- a feature/scaler
-specification and a set of parity fixtures --- detailed in
-Section~\ref{sec:methodology}-E, since they are preconditions for aggregation
-rather than incidental engineering. Only a twelve-element coefficient vector,
-a scalar intercept and a sample count ever cross a tier boundary.
-
-Let $x\in\mathbb{R}^{12}$ describe a portfolio and its market context on a
-decision day. Rebalancing-necessity detection is the binary task
-\begin{equation}\label{eq:e1}
-\hat{y} = g\bigl(f(x;\theta)\bigr),\qquad y\in\{0,1\},
-\end{equation}
-where $y=1$ denotes that rebalancing is warranted. This models the
-\emph{decision}, not the trade schedule implementing it, which is a separate
-deterministic engine outside this scope.
-
-\subsection{Features, Dataset and Labels}
-
-The contract fixes twelve quantities in order: seven portfolio descriptors, one
-elapsed-time descriptor and four market descriptors, defined together with
-their distribution and univariate association with the label in
-Table~\ref{tab:t2}. The vector is assembled in that fixed order and
-standardized by shared constants,
-\begin{equation}\label{eq:e16}
-z_i = (x_i - \mu_i)/\sigma_i \ \ \text{if } \sigma_i \geq 10^{-9}, \ \ \text{else } 0,
-\end{equation}
-part of the versioned contract rather than fitted per run, since federated
-averaging is coherent only when every participant occupies the same input
-space. This carries a disclosed defect: the shipped constants derive from a
-legacy 5{,}000-row dataset rather than the 30{,}000-row training split used
-here (largest discrepancy on \textbf{num\_stocks}, $|\Delta\mu|{=}3.9504$); the
-defect is disclosed rather than repaired, and
-Section~\ref{sec:implementation} quantifies its cost at $+0.0001$ test AUC.
-
-No public dataset pairs portfolio states with realized rebalancing outcomes,
-so the corpus is constructed --- generated data is established practice in
-financial machine learning where labeled outcomes are unobtainable
-\cite{mashrur2020}. The generator emits $30{,}000$ states under seed
-$20260804$; each row is one simulated decision on a real trading day. The
-\emph{market leg is real}: NIFTY~50 daily closes over $3{,}706$ sessions
-(2011-08-01 to 2026-07-31) supply every return and market feature, while only
-the cross-section of holdings is generated from one of six basket profiles
-with log-normal target weights and a persistent per-symbol factor loading
-$\beta_i\in[0.55,1.55]$. The book drifts over $5$--$170$ trading days by a
-real market return plus a systematic, sector and idiosyncratic shock, and
-forward returns combine the real forward index move with a regime-dependent
-reversion term, stronger under volatility/drawdown stress and weaker in calm
-uptrends~\cite{jegadeesh1993}. Persistent loadings keep the market factor from
-averaging out, regime-dependence keeps returns from collapsing into a function
-of weights alone, and drift is \emph{caused} by elapsed time, so elapsed time
-reaches the label only along that causal path; exact constants are in the
-repository alongside the reproduction script.
-
-The label is the outcome of a forward, net-of-cost backtest rather than a
-rule. Let $t$ be target weights, $w$ the drifted current weights and $f$ the
-realized forward returns. The investor compares rebalancing against holding
-under a mean-variance objective with transaction costs
-\cite{markowitz1952,sharpe1966}, and the label is the sign of the resulting net
-certainty-equivalent gain,
+At the close of session $d$, a portfolio with target weights $t$ has drifted to
+weights $w$ over $\tau$ sessions. Let $f$ be the realized asset returns over
+$(d,d{+}H]$, with $H{=}21$. Rebalancing now is worthwhile if it raises the
+investor's net certainty equivalent:
 \begin{equation}\label{eq:e23}
 \begin{aligned}
-\Delta\mathrm{CE}(w,t,f) ={}& (t-w)^{\!\top} f
-+ A\bigl[\mathrm{Var}(w)-\mathrm{Var}(t)\bigr] \\
-&- c\,\lVert t-w \rVert_1,\qquad
-y = \mathbf{1}\{\Delta\mathrm{CE} > 0\},
+\Delta\mathrm{CE} ={}& (t-w)^{\!\top} f + A\bigl[\mathrm{Var}(w)-\mathrm{Var}(t)\bigr]
+- c\,\lVert t-w \rVert_1,\\
+y_O ={}& \mathbf{1}\{\Delta\mathrm{CE} > 0\},
 \end{aligned}
 \end{equation}
-with risk aversion $A{=}45.0$ and round-trip cost $c{=}0.0035$ ($35$ basis
-points): a \emph{return gain}, a \emph{risk gain} priced through ex-ante
-variance, and an \emph{implementation cost}. Because cost scales with
-turnover, \eqref{eq:e23} reproduces no-trade-band behavior without any band
-being coded. Over $30{,}000$ rows it yields a positive rate of $0.5009$
-obtained structurally, without resampling. The elapsed-time feature $\tau$ is
-deliberately absent from \eqref{eq:e23}; it influences the label only through
-the drift it causes, removing the time-collinearity defect of the predecessor
-heuristic, which instead scored a sigmoid combination of a logistic function
-of $\tau$ and a tiered adjustment on drift, concentration, drawdown, trend and
-volatility directly from the feature vector. Because that score is a
-deterministic function of the same features the classifier receives, a model
-trained on its output recovers the rule rather than the decision; it is used
-here solely as a negative control, never as the reported detector's label
-source.
+with risk aversion $A{=}45$ and cost $c{=}35$\,bps. The three terms are a
+\emph{return gain}, which depends on the future; a \emph{risk gain}, which is
+computable at $d$ from a trailing covariance; and a turnover \emph{cost}.
 
-\subsection{Detection Model and Training}
+\subsection{Features and versioned contract}
 
-The detector is a binary logistic regression on the standardized vector of
-\eqref{eq:e16},
-\begin{equation}\label{eq:e25}
-P(y=1\mid x) = \sigma\bigl(\langle \mathbf{w}, z \rangle + b\bigr), \quad
-\hat{y} = \mathbf{1}\{P \geq 0.5\},
+The detector reads a fixed vector $x\in\mathbb{R}^{12}$:
+\begin{itemize}
+\item seven portfolio descriptors: holdings count, maximum weight, top-3 weight,
+equal-weight drift $\sum_i|w_i-1/N|$, return since the last rebalance,
+cross-sectional dispersion, and maximum sector weight;
+\item the elapsed calendar days;
+\item four NIFTY~50 descriptors: 30-session return, 30-session volatility,
+90-session drawdown, and $\mathbf{1}\{\mathrm{MA}_{20}>\mathrm{MA}_{50}\}$.
+\end{itemize}
+Every feature uses data up to the close of $d$ only. A test corrupts all later
+prices and checks that the features are unchanged bit for bit. The feature
+order, the standardization constants and four version numbers (feature, scaler,
+model, label) form a shared contract with five reference vectors. The browser
+must match these to $10^{-5}$ and the Python services to $10^{-12}$. The
+browser, the platform and the model service each reject a mismatched contract.
+
+\subsection{Rule-oracle degeneracy}
+
+Let $y_R=g(x)$ be a rule's output, computed from the same features. Here $g$ is
+the project's original scoring heuristic: a sigmoid of a logistic function of
+elapsed time, plus bounded adjustments for drift, concentration, drawdown,
+trend and volatility. Train the same model class on the same rows, once on each
+label, and compare test AUC:
+\begin{equation}\label{eq:gap}
+\Delta_{\mathrm{deg}} = \mathrm{AUC}\bigl(\hat p_R;\,y_R\bigr) - \mathrm{AUC}\bigl(\hat p_O;\,y_O\bigr).
 \end{equation}
-fitted by $L_2$-regularized maximum likelihood ($C{=}1$, lbfgs,
-\textbf{max\_iter}${}=1000$). The $30{,}000$ rows split
-$60/20/20$ by source row order into $18{,}000$/$6{,}000$/$6{,}000$, described as
-row-order rather than temporal since the corpus carries no market-time index.
+Because $y_R$ is a deterministic function of $x$, the first term measures how
+well the model class can \emph{represent the rule}, not how well it decides.
+Everything else is held fixed: rows, split, scaler, model and evaluation code.
 
-The linear model is a deployment choice, not an accuracy choice: its
-coefficients are readable log-odds contributions (Table~\ref{tab:t2}) and are
-exactly the object federated averaging operates on --- a weight vector plus
-intercept with no architectural ambiguity, unlike a tree ensemble, which
-admits no meaningful coordinate-wise mean. Identical arithmetic in both
-runtimes is what makes the parity contract testable to $10^{-12}$, and the
-objective yields calibrated probabilities for an interface that presents a
-probability of need rather than a binary instruction. The accuracy price is
-quantified in Section~\ref{sec:implementation}.
+\subsection{Dated states on real market paths}
 
-\subsection{Federated Protocol and Aggregation}
+Each of the 30{,}000 states is placed on a real NIFTY~50 session (3{,}678
+sessions, 2011-08 to 2026-07). It records the last rebalance $t_0{=}d{-}\tau$
+(with $\tau\in[5,170]$), the decision date $d$ and the label end $d{+}H$.
+Portfolios follow six basket profiles, from whole-index to a dominant single
+position, with log-normal target weights. Two return sources are compared:
+\begin{itemize}
+\item \emph{Factor:} each stock's return is $\beta_i$ times the real index
+return, plus simulated sector and idiosyncratic shocks and a regime-dependent
+reversion term, over today's constituents.
+\item \emph{Constituent:} the real adjusted closes of the \emph{point-in-time}
+index members at $t_0$, reconstructed from 47 dated index changes (exactly 50
+members per period). Variance uses a trailing 126-session covariance shrunk
+toward its diagonal. There is no simulated component.
+\end{itemize}
 
-The parameters of \eqref{eq:e25} are improved across accounts without any
-account disclosing its holdings. Fig.~\ref{fig:f12} shows the round lifecycle:
-a model is seeded from the reference corpus, distributed to authenticated
-clients that refuse a contract mismatch, fitted locally in the browser
-(warm-started from the global parameters under Adam, lr $0.05$, batch $32$,
-so the local optimum is a displacement of the global model), and uploaded ---
-twelve coefficients, an intercept, the sample count $n_k$ and the contract
-versions, nothing else --- validated for shape, finiteness and contract match
-before storage (mismatches rejected as HTTP 409). This path is \emph{implemented, validated and
-unit-tested, but disabled by default in the shipped product and not
-experimentally evaluated in this paper} --- no federated accuracy, convergence
-or robustness result is claimed, and every number in
-Section~\ref{sec:implementation} comes from centralized training. Transmitting
-updates instead of holdings is data minimization, not a privacy guarantee;
-neither differential privacy nor secure aggregation is implemented.
+\subsection{Chronological split with purge and embargo}
 
-Aggregation operates on displacements. Let $W_{\mathrm{g}}$ be the active
-global model; each admitted update is expressed as a delta and clipped in
-$L_2$ norm,
-\begin{equation}\label{eq:e28}
-\Delta_k = W_k - W_{\mathrm{g}}, \qquad
-\tilde{W}_k = W_{\mathrm{g}} + \Delta_k \min\!\left(1,\ \tfrac{L}{\lVert \Delta_k \rVert_2}\right),
+Decision dates are split into train (2011--19), validation (2020--22) and test
+(2023--26). Let $s_k$ be the first session of period $P_k$, and let row $i$
+have decision date $d_i$ and label end $e_i$. We purge rows whose label window
+crosses into a later period, and embargo the first $E$ sessions of each later
+period:
+\begin{align}
+\text{purge: }& \{i\in P_k: e_i\geq s_{k+1}\},\label{eq:purge}\\
+\text{embargo: }& \{i\in P_k: d_i<s_k+E\},\ k\geq2,\ E{=}10.\label{eq:embargo}
+\end{align}
+This removes \PurgedTrain{} training rows and \PurgedVal{} validation rows, and
+embargoes \EmbTest{} test rows. The standardization constants are fitted on the
+training period only. Test-AUC intervals come from a bootstrap over decision
+dates, because rows that share a date share a market path.
+
+\subsection{Model and shared objective}
+
+The detector is $p(x)=\sigma(\mathbf{w}^{\top}z+b)$ on standardized features
+$z$. Every trainer, centralized or on a client, minimizes
+\begin{equation}\label{eq:obj}
+J(\theta)=\frac1n\sum_{i}\ell\bigl(y_i,p(x_i)\bigr)+\frac{1}{2Cn}\lVert\mathbf{w}\rVert^2,\quad C{=}1,
 \end{equation}
-with $L{=}5.0$, then combined by a sample-weighted mean~\cite{mcmahan2017},
-\begin{equation}\label{eq:e29}
-\bar{W} = \sum_k \frac{n_k}{\sum_j n_j}\, \tilde{W}_k .
+whose minimizer equals scikit-learn's \texttt{LogisticRegression}$(C)$. The
+linear model is chosen because its parameters, a weight vector and an
+intercept, are exactly what federated averaging combines, and because its
+probabilities are calibrated.
+
+\subsection{Federated averaging}
+
+Five simulated clients hold dated states with different profiles: conservative
+diversified, high volatility, concentrated, high turnover, and mixed. Partitions
+are IID, by profile, and Dirichlet($\alpha$) over basket$\times$label
+groups~\cite{hsu2019noniid}. A round proceeds as follows:
+\begin{enumerate}
+\item Each sampled client runs local SGD on its own $J_k$, of the
+form~\eqref{eq:obj}.
+\item It returns $\Delta_k=\theta_k-\theta_g$, its sample count $n_k$ and its
+contract versions.
+\item The server rejects updates with mismatched contracts.
+\item It clips and aggregates the rest:
+\end{enumerate}
+\begin{equation}\label{eq:fedavg}
+\tilde\Delta_k=\Delta_k\min\!\Bigl(1,\tfrac{L}{\lVert\Delta_k\rVert_2}\Bigr),\quad
+\theta_g\leftarrow\theta_g+\sum_{k}\frac{n_k}{\sum_j n_j}\tilde\Delta_k ,
 \end{equation}
-Weighting is not cosmetic: two participants contributing $0.4$ on $120$
-samples and $0.8$ on $360$ samples aggregate to $(120\cdot0.4+360\cdot0.8)/480=0.7$
-under \eqref{eq:e29}, against $0.6$ unweighted. A round executes only under
-\begin{equation}\label{eq:e30}
-\bigl|\{k : k \text{ valid}\}\bigr| \geq 2 \ \wedge \ \text{contract versions current},
+with $L{=}5$. The new model activates only if at least two updates are valid.
+Because $\sum_k (n_k/n)J_k=J$, the federated fixed point is the centralized
+optimum. A test asserts that FedAvg equals centralized gradient descent to
+$10^{-12}$ in the full-batch case. A second test asserts that the browser
+trainer converges to the exact optimum of~\eqref{eq:obj}. Its original penalty
+was $2n$ times too strong, and this test fails on that version.
+
+\subsection{Portfolio backtest}
+
+Portfolios are formed on the first session of a period from members eligible on
+that day. Their holdings are then fixed, and a stock that stops trading is held
+at its last price. A signal at the close of session $x$ trades at the close of
+$x{+}1$. Rebalancing holdings $v$ (value $V$) to targets $t$ leaves the value
+$V'$ that solves
+\begin{equation}\label{eq:cost}
+V'=V-c\sum_i|t_iV'-v_i| .
 \end{equation}
-since a single participant would publish its local model as the global one,
-and mixed contracts would average coefficients defined over different feature
-or scaler spaces into a vector that is arithmetically well formed and
-semantically meaningless. Heterogeneous client distributions are a known
-source of degradation for this family of algorithms
-\cite{li2020challenges,li2020noniid}; which regime this system falls into is an
-open question, not a claim made here.
+The strategies are:
+\begin{itemize}
+\item \textbf{A}: buy and hold;
+\item \textbf{B}: rebalance every 90 sessions;
+\item \textbf{C}: the original band rule, (drift $>0.20$) $\wedge$ ($w_{\max}>0.35$);
+\item \textbf{C$'$}: a target-relative band, $\sum_i|w_i-t_i|>0.20$;
+\item \textbf{D}: rebalance when $p(x)\ge\theta$.
+\end{itemize}
+The threshold $\theta$ is chosen on a 2020--22 validation backtest of 200
+portfolios. It maximizes the realized certainty equivalent
+$21\bar r-21A\,\widehat{\mathrm{Var}}(r)$, the label's own objective, and is
+then frozen. The test backtest runs 300 new portfolios from 2023-01 to 2026-07,
+and every strategy sees identical portfolios and prices.
 
-\subsection{Robustness and Parity Contract}
-
-The assumed adversary is a participating account, or colluding accounts,
-attempting to move the global model; the design assumes neither honest
-participants nor cryptographic identity, so it bounds what an identity is
-worth rather than preventing Sybil creation: clipping in~\eqref{eq:e28} bounds
-any single displacement to $L{=}5.0$ regardless of submitted magnitude, a cap
-of $n_k\leq10{,}000$ bounds the weight one identity can claim
-in~\eqref{eq:e29} (since $n_k$ is self-reported and unverifiable without
-seeing data the design is built not to see), and an hourly throttle bounds
-both submission rate and reconnaissance. Aggregation is
-administrator-authenticated and lock-protected, activation is
-push-before-persist and atomic with the ledger, and the append-only ledger
-makes recovery a forward operation; residual weaknesses (a single static
-secret, cleartext transport, non-cryptographic identity) are recorded rather
-than mitigated, and discussed in Section~\ref{sec:conclusion}.
-
-Federated averaging across two runtimes presupposes they compute the same
-function. Two versioned artifacts enforce this: \textbf{feature-spec.json}
-fixes the feature order and constants of~\eqref{eq:e16}; \textbf{parity-fixtures.json}
-pins five reference vectors and their expected standardized forms, logits and
-probabilities, asserted by both test suites at $10^{-12}$ (float64) and
-$10^{-5}$ (browser float32). The platform refuses to store or aggregate any
-row whose contract triple differs from the active one (HTTP 409) rather than
-risk an aggregate silently polluted by incompatible participants --- which is
-also what lets the fixed-constant standardization of~\eqref{eq:e16} stand
-despite its disclosed scaler-provenance defect, since a scaler refitted
-per-client would invalidate~\eqref{eq:e29} outright.
+We report CAGR, volatility, Sharpe and Sortino ratios ($r_f{=}6\%$, 252
+sessions a year), maximum drawdown, Calmar ratio, turnover, costs and the
+number of rebalances. Differences between strategies get two intervals:
+\begin{itemize}
+\item a \emph{cross-portfolio} paired bootstrap, which captures variation in
+composition;
+\item a \emph{circular block bootstrap over time}~\cite{politis1992} with
+21-session blocks, applied to the average portfolio's daily return difference,
+which captures market-path uncertainty.
+\end{itemize}
+Portfolio-days are never treated as independent.

@@ -1,0 +1,21 @@
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& $\Delta$Sharpe, cross-portfolio & $\Delta$ann.\ return (pp), time-block \\
+\midrule
+D $-$ A & +0.018 [0.014, 0.022] & +0.16 [$-$0.38, 0.67] \\
+D $-$ B & +0.001 [$-$0.003, 0.005] & $-$0.01 [$-$0.46, 0.43] \\
+D $-$ C & +0.020 [0.016, 0.024] & +0.23 [$-$0.15, 0.61] \\
+D $-$ C$'$ & $-$0.003 [$-$0.007, 0.001] & $-$0.12 [$-$0.39, 0.15] \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Paired differences for D (constituent model) on the test backtest, with 95\% CIs.
+Cross-portfolio: bootstrap of per-portfolio differences (shared market path,
+so it understates path risk). Time-block: circular block bootstrap
+(21-session blocks) of the average portfolio's daily return difference.}
+\label{tab:r6}
+\end{table}

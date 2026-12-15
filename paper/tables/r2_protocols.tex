@@ -1,0 +1,21 @@
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Protocol (dataset v2, LR $C{=}1$) & Test ROC-AUC \\
+\midrule
+Row order 60/20/20 (original protocol) & 0.6563 \\
+Random shuffle 60/20/20 & 0.6350 \\
+Random shuffle, 20 seeds (mean $\pm$ s.d.) & 0.6456 $\pm$ 0.0056 \\
+Chronological, no purge, no embargo & 0.6346 \\
+\textbf{Chronological + purge + 10-session embargo} & 0.6338 \\
+\quad embargo 0 / 21 / 42 sessions & 0.6345 / 0.6331 / 0.6320 \\
+Walk-forward, 11 yearly folds (mean $\pm$ s.d.) & 0.6338 $\pm$ 0.0246 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Evaluation protocol comparison on the dated corpus. Only the protocol changes.}
+\label{tab:r2}
+\end{table}

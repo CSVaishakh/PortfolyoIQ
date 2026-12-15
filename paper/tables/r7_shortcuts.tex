@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Evaluation shortcut & Metric & With shortcut & Honest protocol & Distortion \\
+\midrule
+Heuristic labels instead of outcome labels & test AUC & 0.9845 & 0.6338 & +0.3507 \\
+Row-order split instead of chronological & test AUC & 0.6563 & 0.6338 & +0.0225 \\
+Random split (20 seeds) instead of chronological & test AUC & 0.6456 & 0.6338 & +0.0118 \\
+Simulated returns instead of real ($A{=}0$) & test AUC & 0.6110 & 0.5273 & +0.0838 \\
+Simulator-trained model served on real data & test ECE & 0.1175 & 0.0348 & +0.0827 \\
+Default threshold 0.5 instead of validated & rebalances & 362 & 1.8 & --- \\
+\quad same comparison & Sharpe & 0.5866 & 0.5993 & $-$0.0127 \\
+Equal-weight drift band (as specified) & rebalances & 329 & 1.5 & --- \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Measured effect of common evaluation shortcuts, each varied alone on the
+same detector. Honest protocol: outcome labels, chronological split with purge and
+embargo, real point-in-time prices, threshold selected on validation. The last
+row compares the original band rule with a target-relative band (C$'$).}
+\label{tab:r7}
+\end{table*}

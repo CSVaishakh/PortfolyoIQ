@@ -1,82 +1,78 @@
-% F1 --- system architecture (double column)
+% F1 (revised) --- implemented system and research pipeline (double column)
 \begin{figure*}[t]
 \centering
-\resizebox{0.9\linewidth}{!}{%
+\resizebox{0.95\linewidth}{!}{%
 \begin{tikzpicture}[
   font=\footnotesize,
   tier/.style={draw, rounded corners=2pt, thick, minimum height=3.0cm,
                minimum width=4.75cm, align=center, fill=black!2},
   box/.style={draw, rounded corners=1.5pt, minimum width=4.15cm,
               minimum height=0.44cm, align=center, font=\scriptsize, fill=white},
+  rbox/.style={draw, rounded corners=1.5pt, minimum width=3.05cm,
+              minimum height=0.62cm, align=center, font=\scriptsize, fill=white},
   contract/.style={draw, dashed, rounded corners=1.5pt, align=center,
                    font=\scriptsize, fill=black!4, minimum height=0.72cm},
   flow/.style={-{Latex[length=1.7mm]}, thick},
+  rflow/.style={-{Latex[length=1.5mm]}, semithick},
   lbl/.style={font=\scriptsize\itshape, midway, align=center}
 ]
 
-% ---- tiers
+% ---- product tiers (unchanged architecture)
 \node[tier] (browser) at (0,0) {};
 \node[tier] (platform) at (6.65,0) {};
 \node[tier] (model) at (13.3,0) {};
+\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]browser.north) {Browser (React / TypeScript)};
+\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]platform.north) {Platform Service (Express)};
+\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]model.north) {Model Service (FastAPI)};
 
-\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]browser.north)
-  {Browser (React / TypeScript)};
-\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]platform.north)
-  {Platform Service (Express 5)};
-\node[font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.5mm]model.north)
-  {Model Service (Python / FastAPI)};
-
-% ---- browser internals
 \node[box] (b1) at (0,0.58) {feature engineering (12-vector)};
-\node[box] (b2) at (0,0.02) {standardization $z=(x-\mu)/\sigma$};
-\node[box] (b3) at (0,-0.54) {TensorFlow.js inference};
-\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]browser.south)
-  {holdings never leave the device};
+\node[box] (b2) at (0,0.02) {train-partition scaler (v2)};
+\node[box] (b3) at (0,-0.54) {TF.js inference; local update};
+\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]browser.south) {holdings never leave the device};
 
-% ---- platform internals
-\node[box] (p1) at (6.65,0.58) {update validation \& contract gate};
-\node[box] (p2) at (6.65,0.02) {clip $\lVert\Delta\rVert_2\!\le\!5$, FedAvg};
+\node[box] (p1) at (6.65,0.58) {contract gate (reads spec, 409)};
+\node[box] (p2) at (6.65,0.02) {clip $\lVert\Delta\rVert_2\!\le\!L$, weighted FedAvg};
 \node[box] (p3) at (6.65,-0.54) {versioned model state (Postgres)};
-\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]platform.south)
-  {disabled by default};
+\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]platform.south) {aggregation disabled by default};
 
-% ---- model service internals
 \node[box] (m1) at (13.3,0.58) {scikit-learn trainer (authoritative)};
-\node[box] (m2) at (13.3,0.02) {parity verification $10^{-12}$};
-\node[box] (m3) at (13.3,-0.54) {activation confirmation};
-\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]model.south)
-  {30{,}000-row backtested dataset};
+\node[box] (m2) at (13.3,0.02) {contract validation (409)};
+\node[box] (m3) at (13.3,-0.54) {dated dataset v2, \texttt{split} column};
+\node[font=\scriptsize\itshape, anchor=south] at ([yshift=1mm]model.south) {train-only fit, frozen test};
 
-% ---- flows
-\draw[flow] ([yshift=3.5mm]browser.east) -- ([yshift=3.5mm]platform.west)
-  node[lbl, above]{weight update\\(JWT)};
-\draw[flow] ([yshift=-3.5mm]platform.west) -- ([yshift=-3.5mm]browser.east)
-  node[lbl, below]{global\\weights};
-\draw[flow] ([yshift=3.5mm]platform.east) -- ([yshift=3.5mm]model.west)
-  node[lbl, above]{aggregate\\(internal\\secret)};
-\draw[flow] ([yshift=-3.5mm]model.west) -- ([yshift=-3.5mm]platform.east)
-  node[lbl, below]{confirm\\before persist};
+\draw[flow] ([yshift=3.5mm]browser.east) -- ([yshift=3.5mm]platform.west) node[lbl, above]{update $+$\\contract};
+\draw[flow] ([yshift=-3.5mm]platform.west) -- ([yshift=-3.5mm]browser.east) node[lbl, below]{global\\weights};
+\draw[flow] ([yshift=3.5mm]platform.east) -- ([yshift=3.5mm]model.west) node[lbl, above]{weights $+$\\contract};
+\draw[flow] ([yshift=-3.5mm]model.west) -- ([yshift=-3.5mm]platform.east) node[lbl, below]{confirm\\before persist};
 
-% ---- shared contracts
-\node[contract] (c1) at (3.325,-2.6)
-  {\textbf{feature/scaler contract} \textbf{feature-spec.json}\\
-   feature order $+$ fixed $\mu,\sigma$ (versions 1/1/1)};
-\node[contract] (c2) at (9.975,-2.6)
-  {\textbf{parity fixtures} \textbf{parity-fixtures.json}\\
-   5 reference vectors; $10^{-12}$ Python, $10^{-5}$ TF.js};
-
+% ---- shared contract
+\node[contract] (c1) at (6.65,-2.35)
+  {\textbf{versioned contract} \texttt{feature-spec.json} $+$ \texttt{parity-fixtures.json}: feature 1, scaler 2, model 2, label 2;
+   parity $10^{-12}$ (Python), $10^{-5}$ (TF.js)};
 \draw[dashed, gray] (browser.south) -- (c1.north west);
-\draw[dashed, gray] (platform.south) -- (c1.north east);
-\draw[dashed, gray] (platform.south) -- (c2.north west);
-\draw[dashed, gray] (model.south) -- (c2.north east);
+\draw[dashed, gray] (platform.south) -- (c1.north);
+\draw[dashed, gray] (model.south) -- (c1.north east);
 
+% ---- offline research pipeline (new)
+\node[draw, rounded corners=2pt, thick, dashed, minimum width=17.95cm, minimum height=1.55cm, fill=black!1] (rp) at (6.65,-4.15) {};
+\node[font=\scriptsize\bfseries, anchor=north west] at ([xshift=1.5mm, yshift=-0.8mm]rp.north west) {Offline research pipeline (\texttt{research/pfiq}, Python)};
+\node[rbox] (r1) at (-0.4,-4.35) {PIT NIFTY~50 members\\$+$ adjusted closes};
+\node[rbox] (r2) at (3.2,-4.35) {dated generator\\(factor / constituent)};
+\node[rbox] (r3) at (6.8,-4.35) {chronological split\\purge $+$ embargo};
+\node[rbox] (r4) at (10.4,-4.35) {LR $+$ FedAvg\\simulation (5 clients)};
+\node[rbox] (r5) at (14.0,-4.35) {portfolio backtest\\(next-session exec.)};
+\draw[rflow] (r1) -- (r2);
+\draw[rflow] (r2) -- (r3);
+\draw[rflow] (r3) -- (r4);
+\draw[rflow] (r4) -- (r5);
+\draw[rflow, gray] (r3.north) -- node[lbl, right, pos=0.55]{writes spec, fixtures,\\ dataset v2} (c1.south);
 \end{tikzpicture}%
 }
-\caption{System architecture. Features are computed and standardized in the
-browser; the platform validates and aggregates federated updates; the model
-service is the authoritative trainer that confirms an aggregate before it is
-published. Two versioned contracts keep both runtimes numerically identical. The
-federated path is implemented and unit-tested but disabled by default and not
-evaluated in this paper.}
+\caption{Implemented system (top, architecture unchanged) and the offline research
+pipeline added in this revision (bottom). The pipeline writes the versioned
+contract and the dated serving dataset; both runtimes and the platform read the
+contract, and the platform and model service reject mismatched versions. Federated
+aggregation is evaluated in a Python simulation that reproduces the platform's
+arithmetic; in the deployed product it remains disabled by default.}
 \label{fig:f1}
 \end{figure*}

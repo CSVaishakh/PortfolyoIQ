@@ -1,0 +1,25 @@
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrccrr@{}}
+\toprule
+Partition & $G^2$ & FedAvg AUC & Local-only AUC & MCC & ECE \\
+\midrule
+IID & 0.0007 & 0.6241 $\pm$ 0.0001 & 0.6201 $\pm$ 0.0013 & 0.1771 & 0.0162 \\
+Profiles & 0.0093 & 0.6240 $\pm$ 0.0000 & 0.6009 $\pm$ 0.0000 & 0.1766 & 0.0161 \\
+Dir($\alpha{=}10$) & 0.0031 & 0.6239 $\pm$ 0.0002 & 0.6116 $\pm$ 0.0003 & 0.1761 & 0.0168 \\
+Dir($\alpha{=}1$) & 0.0671 & 0.6230 $\pm$ 0.0004 & 0.5663 $\pm$ 0.0035 & 0.1625 & 0.0322 \\
+Dir($\alpha{=}0.5$) & 0.1713 & 0.6180 $\pm$ 0.0018 & 0.5449 $\pm$ 0.0115 & 0.1397 & 0.0459 \\
+Dir($\alpha{=}0.1$) & 0.0856 & 0.6101 $\pm$ 0.0200 & 0.5286 $\pm$ 0.0032 & 0.1468 & 0.0353 \\
+\midrule
+Centralized & --- & 0.6241 & --- & 0.1763 & 0.0165 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Federated evaluation, 5 clients, 200 rounds, $q{=}1$, $E{=}1$, $L{=}5$,
+mean $\pm$ s.d.\ over 3 seeds, on the pooled 2023--26 test set. Local-only:
+mean test AUC of the five clients' own models. $G^2$: gradient dissimilarity
+at the centralized optimum (seed 1).}
+\label{tab:r3}
+\end{table}
