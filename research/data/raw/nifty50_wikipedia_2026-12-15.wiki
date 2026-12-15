@@ -1,0 +1,974 @@
+{{Short description|Indian stock market index}}
+{{For-multi|the informal 1960s US stock market designation|Nifty Fifty}}
+{{Use Indian English|date=September 2020}}
+{{Use dmy dates|date=January 2026}}
+{{Infobox financial index
+| name = Nifty 50
+| logo =[[File:Nifty 50 Logo.svg|220px]]
+| image = NIFTY 50 Returns Graph.png
+| caption = Performance of the NIFTY 50 index between 1990 and 2026
+| foundation = {{start date and age|df=yes|p=y|22 April 1996}} 
+| operator = [[NSE Indices]]
+| exchanges = [[National Stock Exchange of India|NSE]]
+| symbol       = ^NSEI
+| constituents = 50
+| cap_level = [[Large cap]]
+| mcap = {{INRConvert|194.2|lc|link=yes}} (14 July 2026)
+| weighting = [[Capitalization-weighted index|Free-float capitalization-weighted]]
+| related = [[NIFTY Next 50]]{{br}}[[NIFTY 500]]
+| homepage = {{URL|https://www.niftyindices.com/indices/equity/broad-based-indices/nifty--50}}
+}}
+The ''' NIFTY 50''' is an Indian [[stock market index]] that represents the [[Capitalization-weighted index#Free-float weighting|float-weighted]] average of 50 of the largest Indian companies listed on the [[National Stock Exchange of India|National Stock Exchange]] (NSE).<ref name=":4">{{cite web |title=NSE Indices |url=https://archives.nseindia.com/content/indices/ind_nifty50.pdf |url-status=live |archive-url=https://web.archive.org/web/20240412191903/https://archives.nseindia.com/content/indices/ind_nifty50.pdf |archive-date=12 April 2024 |access-date=13 April 2024 |website=[[National Stock Exchange of India]]}}</ref><ref name="nse">{{cite web |title=Broadmarket indices – NIFTY 50 Index |url=https://nseindia.com/products/content/equities/indices/nifty_50.htm |url-status=live |archive-url=https://web.archive.org/web/20190421182544/https://www.nseindia.com/products/content/equities/indices/nifty_50.htm |archive-date=21 April 2019 |access-date=4 March 2023 |website=[[National Stock Exchange of India]] |publisher=}}</ref> Nifty 50 is owned and managed by [[NSE Indices]], which is a wholly owned subsidiary of the NSE.<ref>{{cite web |title=Corporate structure |url=https://www.nseindia.com/structure-key-personnel/corporate-structure |url-status=live |archive-url=https://web.archive.org/web/20200725150256/https://www.nseindia.com/structure-key-personnel/corporate-structure |archive-date=25 July 2020 |access-date=25 June 2020 |website=[[National Stock Exchange of India]]}}</ref><ref name=":0">{{cite web |title=About NSE Indices |url=https://www.nseindia.com/nse-indices |url-status=live |archive-url=https://web.archive.org/web/20200113084405/https://www.nseindia.com/nse-indices |archive-date=13 January 2020 |access-date=8 July 2024 |website=[[National Stock Exchange of India]]}}</ref> The Nifty 50 index was launched on 22 April 1996 with a base date of 3 November 1995 and with 1,000 as its base value.<ref name=":4" /><ref>{{Cite web |date=25 July 2017 |title=Nifty's journey from 1,000 to 10,000: Brief history and major milestones |url=https://www.financialexpress.com/market/nifty-10000-today-update-sensex-market-history-milestones-25-july-2017-778089/ |access-date=9 November 2024 |website=Financialexpress |language=en}}</ref>
+
+The NIFTY 50 is widely regarded as the benchmark index of the [[India]]n equity market and is commonly used to measure the overall performance of [[large-cap]] Indian [[stocks]]. Because its constituents represent companies from 13 sectors of the [[Indian economy]], the index serves as a reference for [[investors]], [[fund managers]], and [[financial analysts]] when evaluating market trends and [[portfolio]] performance.<ref name=":5">{{Cite web |title=Nifty Indices |url=https://www.niftyindices.com/indices/equity/broad-based-indices/NIFTY--50}}</ref>
+
+The NIFTY 50 index ecosystem consists of [[index fund]]s (both onshore and offshore [[mutual funds]] and [[exchange-traded fund|ETF]]s), and [[Derivative (finance)|futures and options]] at [[National Stock Exchange of India|NSE]] and NSE International Exchange (through [[GIFT Nifty]]).<ref>{{cite web |title=NSE Equity Derivatives Contract Specifications |url=https://www.nseindia.com/products/content/derivatives/equities/contract_specifitns.htm |url-status=live |archive-url=https://web.archive.org/web/20190816215703/https://www.nseindia.com/products/content/derivatives/equities/contract_specifitns.htm |archive-date=16 August 2019 |access-date=16 August 2019 |website=[[National Stock Exchange of India]]}}</ref><ref name=":1">{{Cite web |last=Taparia |first=Vidhi |date=10 July 2023 |title=What is 'GIFT Nifty' — the new avatar of the India-Singapore joint stock exchange, now in Gujarat |url=https://theprint.in/theprint-essential/what-is-gift-nifty-the-new-avatar-of-the-india-singapore-joint-stock-exchange-now-in-gujarat/1660722/ |url-status=live |archive-url=https://web.archive.org/web/20230904153909/https://theprint.in/theprint-essential/what-is-gift-nifty-the-new-avatar-of-the-india-singapore-joint-stock-exchange-now-in-gujarat/1660722/ |archive-date=4 September 2023 |access-date=12 April 2024 |website=[[ThePrint]] |language=en-US}}</ref> In 2016, NIFTY 50 was reported by the [[World Federation of Exchanges|WFE]] and [[Futures Industry Association|FIA]] as the world's most actively traded index [[Option (finance)|options contract]], but it was later overtaken by Nifty Bank.<ref>{{cite journal |author1=Sudhin |first=Serah |date=September 2017 |title=The Journey of Nifty-Fifty |url=http://www.academicjournal.in/download/691/2-5-63-604.pdf |url-status=dead |journal=International Journal of Academic Research and Development |volume=2 |issue=5 |page=4 |issn=2455-4197 |archive-url=https://web.archive.org/web/20210107231956/http://www.academicjournal.in/download/691/2-5-63-604.pdf |archive-date=7 January 2021 |access-date=6 January 2021}}</ref><ref>{{cite news |title=Nifty Options most actively traded globally for index options in 2015 |url=https://www.businesstoday.in/markets/stocks/story/nifty-options-most-traded-globally-for-index-options-in-2015-62697-2016-05-13 |access-date=13 August 2024 |work=Business Today |date=13 May 2016 |language=en}}</ref><ref>{{cite news |last1=Raj |first1=Shubham |title=NSE largest derivatives exchange for 3rd year, Nifty Bank most traded index option |url=https://economictimes.indiatimes.com/markets/stocks/news/nse-largest-derivatives-exchange-for-3rd-year-nifty-bank-most-traded-index-option/articleshow/88994125.cms |access-date=13 August 2024 |work=The Economic Times |date=19 January 2022}}</ref> In 2024, NIFTY 50 overtook Nifty Bank after the latter's [[Option time value|weekly expiry]] contracts were discontinued.<ref>{{Cite news |title=NSE volumes |url=https://www.moneycontrol.com/news/business/markets/new-f-o-rules-option-trading-volumes-plunge-across-indices-stocks-12886482.html}}</ref>
+
+As of August 2026, NIFTY 50 gives a weightage of 36.47% to [[NBFC and MFI in India|financial services]] including [[Banking in India|banking]], 9.52% to [[Oil and gas industry in India|oil and gas]], 8.48% to [[Information technology in India|information technology]], 7.06% to [[Automotive industry in India|automotive]], and 5.41% to [[FMCG in India|fast moving consumer goods]].<ref name=":4" />
+
+==Methodology==
+The NIFTY 50 index is a [[Capitalization-weighted index|free float market capitalisation-weighted index]].
+
+Stocks are added to the index based on the following criteria:<ref name=":4" />
+
+# Must have traded at an average impact cost of 0.50% or less during the last six months for 90% of the observations, for the basket size of Rs. 100 million.
+# The company should have a listing history of 6 months.
+# Companies that are allowed to trade in F&O segment are only eligible to be constituent of the index.
+# The company should have a minimum listing history of 1 month as on the cutoff date
+
+The index was initially calculated on a full market capitalization methodology. On 26 June 2009, the computation was changed to a free-float methodology.<ref>{{Cite news |date=25 March 2009 |title=Free float m-cap to decide Nifty value |url=https://economictimes.indiatimes.com/free-float-m-cap-to-decide-nifty-value/articleshow/4311871.cms |url-status=live |archive-url=https://web.archive.org/web/20240412192946/https://economictimes.indiatimes.com/free-float-m-cap-to-decide-nifty-value/articleshow/4311871.cms |archive-date=12 April 2024 |access-date=12 April 2024 |work=[[The Economic Times]] |issn=0013-0389}}</ref> The base period for the NIFTY 50 index is 3 November 1995, which marked the completion of one year of operations of the equity market segment on NSE. The base value of the index has been set at 1,000 and a base capital of ₹2.06&nbsp;trillion.<ref name=":4" /><ref>{{cite web|url=https://www.nseindia.com/products/content/equities/indices/indices.htm|title=NSE – National Stock Exchange of India Ltd.|website=Nseindia.com|access-date=18 May 2016|archive-date=1 July 2022|archive-url=https://web.archive.org/web/20220701145358/https://www1.nseindia.com/products/content/equities/indices/indices.htm|url-status=live}}</ref>
+
+The index is re-balanced on semi-annual basis. The cut-off date is 31 January and 31 July every year; further, average data for the previous six months from the cut-off date is considered to filter stocks. A notice of 4 weeks from the date of change is given to market participants so that they can prepare for any changes.<ref name=":4" />
+
+==Constituents==
+The Nifty 50 has the following constituents, as of 8 December 2025.
+{| class="wikitable sortable" id="constituents"
+! Company name
+! Symbol
+! Sector<ref>{{Cite web |title=Index Constituent - Nifty 50 |url=https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv |url-status=live |archive-url=https://web.archive.org/web/20240524073805/https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv |archive-date=24 May 2024 |access-date=1 July 2024 |website=[[NSE Indices]]}}</ref>
+!Date added<ref name="inclexcl">{{cite web |title=Index Inclusion Exclusion |url=https://www.niftyindices.com/Monthly_Report/IndexInclExcl.xls |url-status=live |archive-url=https://web.archive.org/web/20240609183107/https://www.niftyindices.com/Monthly_Report/IndexInclExcl.xls |archive-date=9 June 2024 |access-date=15 February 2024 |website=[[NSE Indices]]}}</ref> 
+|-
+| [[Adani Enterprises]]
+| ADANIENT
+| Metals & Mining
+| 30 September 2022
+|-
+| [[Adani Ports & SEZ]]
+| ADANIPORTS
+| Services
+| 28 September 2015
+|-
+| [[Apollo Hospitals]]
+| APOLLOHOSP
+| Healthcare
+| 31 March 2022
+|-
+| [[Asian Paints]]
+| ASIANPAINT
+| Consumer Durables
+| 27 April 2012{{efn|Asian Paints was also a constituent of Nifty 50 from 18 September 1996 to 28 October 2002}}
+|-
+| [[Axis Bank]]
+| AXISBANK
+| Financial Services
+| 27 March 2009
+|-
+| [[Bajaj Auto]]
+| BAJAJ-AUTO
+| Automobile and Auto Components
+| 1 October 2010{{efn|Bajaj Auto was also a constituent of Nifty 50 from 22 April 1996 to 14 March 2008}}
+|-
+| [[Bajaj Finance]]
+| BAJFINANCE
+| Financial Services
+| 29 September 2017
+|-
+| [[Bajaj Finserv]]
+| BAJAJFINSV
+| Financial Services
+| 2 April 2018
+|-
+| [[Bharat Electronics]]
+| BEL
+| Capital Goods
+| 30 September 2024
+|-
+| [[Bharti Airtel]]
+| BHARTIARTL
+| Telecommunication
+| 1 March 2004
+|-
+| [[Bombay Stock Exchange|BSE]]
+| BSE
+| Financial Services
+| 30 September 2026
+|-
+| [[Cipla]]
+| CIPLA
+| Healthcare
+| 7 October 1998
+|-
+| [[Coal India]]
+| COALINDIA
+| Oil, Gas & Consumable Fuels
+| 10 October 2011
+|-
+| [[Dr. Reddy's Laboratories]]
+| DRREDDY
+| Healthcare
+| 1 October 2010{{efn|Dr. Reddy's Laboratories was also a constituent of Nifty 50 from 22 April 1996 to 14 May 1997 and from 26 May 1999 to 10 September 2008}}
+|-
+| [[Eicher Motors]]
+| EICHERMOT
+| Automobile and Auto Components
+| 1 April 2016
+|-
+| [[Eternal Limited|Eternal]]
+| ETERNAL
+| Consumer Services
+| 28 March 2025
+|-
+| [[Grasim Industries]]
+| GRASIM
+| Construction Materials
+| 2 April 2018{{efn|Grasim Industries was also a constituent of Nifty 50 from 22 April 1996 to 8 April 2010 and from 25 March 2011 to 26 May 2017}}
+|-
+| [[HCLTech]]
+| HCLTECH
+| Information Technology
+| 28 October 2002
+|-
+| [[HDFC Bank]]
+| HDFCBANK
+| Financial Services
+| 22 April 1996
+|-
+| [[HDFC Life]]
+| HDFCLIFE
+| Financial Services
+| 31 July 2020
+|-
+| [[Hindalco Industries]]
+| HINDALCO
+| Metals & Mining
+| 22 April 1996
+|-
+| [[Hindustan Unilever]]
+| HINDUNILVR
+| Fast Moving Consumer Goods
+| 22 April 1996
+|-
+| [[ICICI Bank]]
+| ICICIBANK
+| Financial Services
+| 25 January 2002
+|-
+| [[IndiGo]]
+| INDIGO
+| Services
+| 30 September 2025
+|-
+| [[Infosys]]
+| INFY
+| Information Technology
+| 7 October 1998
+|-
+| [[ITC Limited|ITC]]
+| ITC
+| Fast Moving Consumer Goods
+| 22 April 1996
+|-
+| [[Jio Financial Services]]
+| JIOFIN
+| Financial Services
+| 28 March 2025
+|-
+| [[JSW Steel]]
+| JSWSTEEL
+| Metals & Mining
+| 28 September 2018
+|-
+| [[Kotak Mahindra Bank]]
+| KOTAKBANK
+| Financial Services
+| 8 April 2010
+|-
+| [[Larsen & Toubro]]
+| LT
+| Construction
+| 10 December 2004{{efn|Larsen & Toubro was also a constituent of Nifty 50 from 22 April 1996 to 24 May 2004}}
+|-
+| [[Mahindra & Mahindra]]
+| M&M
+| Automobile and Auto Components
+| 18 September 1996
+|-
+| [[Maruti Suzuki]]
+| MARUTI
+| Automobile and Auto Components
+| 1 March 2004
+|-
+| [[Max Healthcare]]
+| MAXHEALTH
+| Healthcare
+| 30 September 2025
+|-
+| [[Nestlé India]]
+| NESTLEIND
+| Fast Moving Consumer Goods
+| 27 September 2019{{efn|Nestlé India was also a constituent of Nifty 50 from 18 September 1996 to 4 August 2003}}
+|-
+| [[NTPC Limited|NTPC]]
+| NTPC
+| Power
+| 24 September 2007
+|-
+| [[Oil and Natural Gas Corporation]]
+| ONGC
+| Oil, Gas & Consumable Fuels
+| 12 April 2004
+|-
+| [[PowerGrid Corporation of India|Power Grid]]
+| POWERGRID
+| Power
+| 14 March 2008
+|-
+| [[Reliance Industries]]
+| RELIANCE
+| Oil, Gas & Consumable Fuels
+| 22 April 1996
+|-
+| [[SBI Life Insurance Company]]
+| SBILIFE
+| Financial Services
+| 25 September 2020
+|-
+| [[Shriram Finance]]
+| SHRIRAMFIN
+| Financial Services
+| 28 March 2024
+|-
+| [[State Bank of India]]
+| SBIN
+| Financial Services
+| 22 April 1996
+|-
+| [[Sun Pharma]]
+| SUNPHARMA
+| Healthcare
+| 17 January 2002
+|-
+| [[Tata Consultancy Services]]
+| TCS
+| Information Technology
+| 25 February 2005
+|-
+| [[Tata Consumer Products]]
+| TATACONSUM
+| Fast Moving Consumer Goods
+| 31 March 2021{{efn|Tata Consumer Products was also a constituent of Nifty 50 from 22 April 1996 to 1 September 2006}}
+|-
+| [[Tata Motors Passenger Vehicles]]
+| TMPV
+| Automobile and Auto Components
+| 22 April 1996
+|-
+| [[Tata Steel]]
+|TATASTEEL
+| Metals & Mining
+| 22 April 1996
+|-
+| [[Tech Mahindra]]
+| TECHM
+| Information Technology
+| 28 March 2014
+|-
+| [[Titan Company]]
+| TITAN
+| Consumer Durables
+| 2 April 2018
+|-
+| [[Trent Limited|Trent]]
+| TRENT
+| Consumer Services
+| 30 September 2024
+|-
+| [[UltraTech Cement]]
+| ULTRACEMCO
+| Construction Materials
+| 28 September 2012
+|-
+|}
+
+==Index changes==
+Changes in index constituents since Nifty 50 since 2005:
+{| class="wikitable mw-collapsible mw-collapsed" id="constituents" style="font-size:95%"
+! colspan="5" | List of replacements since 2005
+|-
+! colspan="5" |
+|-
+! Constituent excluded !!Constituent included 
+!Date of replacement !!Reason for exclusion
+!Ref
+|-
+|[[Indian Hotels Company]]
+|[[Tata Consultancy Services]]
+|25 February 2005
+| rowspan="8" |Inadequate market capitalization
+|<ref>{{cite web |title=Change in indices w.e.f. Feb. 25, 2005 |url=https://www.niftyindices.com/Press_Release/ind_prs12012005.pdf |publisher=Nifty Indices |access-date=7 December 2025}}</ref>
+|-
+|[[Colgate-Palmolive|Colgate-Palmolive India]]
+|[[Jet Airways]]
+|26 September 2005
+|<ref name="inclexcl"/>
+|-
+|[[Shipping Corporation of India]]
+|[[Siemens|Siemens India]]
+| rowspan="2" |27 June 2006
+| rowspan="3" | <ref>{{cite news |title=Reliance Comm to replace Tata Tea on Nifty |url=https://www.rediff.com/money/report/nifty/20060720.htm |access-date=16 May 2025 |work=Rediff |language=en}}</ref>
+|-
+|[[Tata Chemicals]]
+|[[Suzlon]]
+|-
+|[[Tata Tea]]
+|[[Reliance Communications]]
+|1 September 2006
+|-
+|[[Jet Airways]]
+|[[Reliance Petroleum]]
+| rowspan="2" |4 April 2007
+| rowspan="2" |<ref>{{cite web |title=India Index Services & Products Limited |url=https://www.niftyindices.com/Press_Release/ind_prs20022007.pdf |publisher=Nifty Indices |access-date=16 May 2025}}</ref>
+|-
+|[[Oriental Bank of Commerce]]
+|[[Sterlite Industries]]
+|-
+|[[Dabur]]
+|[[NTPC Limited|NTPC]]
+|24 September 2007
+|<ref>{{cite news |title=NTPC replaces Dabur India on Nifty, CNX 100 indices |url=https://economictimes.indiatimes.com/ntpc-replaces-dabur-india-on-nifty-cnx-100-indices/articleshow/2272508.cms |access-date=16 May 2025 |work=The Economic Times |date=10 August 2007}}</ref>
+|-
+|[[Indian Petrochemicals Corporation Limited|IPCL]]
+|[[Unitech Group|Unitech]]
+|5 October 2007
+|Merger
+|<ref>{{cite news |title=Unitech to replace IPCL on Nifty |url=https://indianexpress.com/article/news-archive/unitech-to-replace-ipcl-on-nifty/?ref=archive_pg |access-date=16 May 2025 |work=The Indian Express}}</ref>
+|-
+|[[Hindustan Petroleum]]
+|[[Cairn India]]
+|rowspan="2" |12 December 2007
+|rowspan="2" |Inadequate market capitalization
+| rowspan="2" |<ref>{{cite news |title=Cairn, Idea replace HPCL, MTNL in Nifty |url=https://economictimes.indiatimes.com/markets/stocks/news/cairn-idea-replace-hpcl-mtnl-in-nifty/articleshow/2503980.cms |access-date=16 May 2025 |work=The Economic Times}}</ref>
+|-
+|[[MTNL]]
+|[[Idea Cellular]]
+|-
+|[[Bajaj Auto]]
+|[[DLF (company)|DLF]]
+|rowspan="2" |14 March 2008
+| Demerger
+| rowspan="2" | <ref name="inclexcl"/>
+|-
+|[[GlaxoSmithKline Pharmaceuticals]]
+|[[PowerGrid Corporation of India|Power Grid]]
+|rowspan="2" |Inadequate market capitalization
+|-
+|[[Dr. Reddy's Laboratories]]
+|[[Reliance Power]]
+|10 September 2008
+|<ref>{{cite news |title=Reliance Power to replace Dr Reddy's in Nifty from Sept 10 |url=https://economictimes.indiatimes.com/markets/stocks/news/reliance-power-to-replace-dr-reddys-in-nifty-from-sept-10/articleshow/3302934.cms |access-date=16 May 2025 |work=The Economic Times |date=29 July 2008}}</ref>
+|-
+|[[Mahindra Satyam|Satyam Computer Services]]
+|[[Reliance Capital]]
+|12 January 2009
+|Corporate scandal
+|<ref>{{cite news |title=NSE removes Satyam from Nifty; replaced by Rel Capital |url=https://economictimes.indiatimes.com/markets/stocks/news/nse-removes-satyam-from-nifty-replaced-by-rel-capital/articleshow/3949095.cms |access-date=16 May 2025 |work=The Economic Times}}</ref>
+|-
+|[[Zee Entertainment Enterprises]]
+|[[Axis Bank]]
+|27 March 2009
+|Inadequate market capitalization
+|<ref>{{cite news |title=Axis Bank to replace Zee Ent in Nifty index |url=https://www.business-standard.com/article/markets/axis-bank-to-replace-zee-ent-in-nifty-index-109021000203_1.html |access-date=16 May 2025 |work=Business Standard |date=10 February 2009}}</ref>
+|-
+|[[Reliance Petroleum]]
+|[[Jindal Steel & Power]]
+|17 June 2009
+|Merger
+|<ref>{{cite news |title=NSE to exclude Reliance Petroleum from Nifty |url=https://economictimes.indiatimes.com/nse-to-exclude-reliance-petroleum-from-nifty/articleshow/4552644.cms |access-date=16 May 2025 |work=The Economic Times |date=19 May 2009}}</ref>
+|-
+|[[National Aluminium Company|NALCO]]
+|[[Infrastructure Development Finance Company|IDFC]]
+|rowspan="2" |20 October 2009
+|rowspan="2" | Inadequate market capitalization
+|rowspan="2" |<ref>{{cite news |title=Jaiprakash Associates, IDFC to be included in CNX Nifty index |url=https://www.livemint.com/Money/bIquZgPzZk73vbCTj3wJFJ/Jaiprakash-Associates-IDFC-to-be-included-in-CNX-Nifty-inde.html |access-date=16 May 2025 |work=Mint |agency=PTI |date=4 September 2009}}</ref>
+|-
+|[[Tata Communications]]
+|[[Jaiprakash Associates]]
+|-
+|[[Grasim Industries]]
+|[[Kotak Mahindra Bank]]
+|8 April 2010
+| Demerger
+|<ref>{{cite news |last=Bhayani |first=Rajesh |date=21 January 2013 |title=Nifty, Sensex a long way from truly representing the economy |url=https://www.business-standard.com/article/markets/nifty-sensex-a-long-way-from-truly-representing-the-economy-110041400036_1.html |url-status=live |archive-url=https://web.archive.org/web/20240224134057/https://www.business-standard.com/article/markets/nifty-sensex-a-long-way-from-truly-representing-the-economy-110041400036_1.html |archive-date=24 February 2024 |access-date=13 February 2024 |work=[[Business Standard]]}}</ref>
+|-
+|[[ABB|ABB India]]
+|[[Bajaj Auto]]
+| rowspan="3" |1 October 2010
+| rowspan="10" | Inadequate market capitalization
+| rowspan="3" |<ref>{{cite news |date=30 September 2010 |title=Nifty-50 to include Sesa Goa, Bajaj Auto, Dr Reddy's from Oct 1 |url=https://www.business-standard.com/article/economy-policy/nifty-50-to-include-sesa-goa-bajaj-auto-dr-reddy-s-from-oct-1-110093000206_1.html |url-status=live |archive-url=https://web.archive.org/web/20211221102618/https://www.business-standard.com/article/economy-policy/nifty-50-to-include-sesa-goa-bajaj-auto-dr-reddy-s-from-oct-1-110093000206_1.html |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[Business Standard]]}}</ref>
+|-
+|[[Idea Cellular]]
+|[[Dr. Reddy's Laboratories]]
+|-
+|[[Unitech Group|Unitech]]
+|[[Sesa Goa]]
+|-
+|[[Suzlon]]
+|[[Grasim Industries]]
+|25 March 2011
+|<ref>{{cite news |date=10 February 2011 |title=Grasim replaces Suzlon in Nifty |url=https://www.thehindubusinessline.com/markets/stock-markets/Grasim-replaces-Suzlon-in-Nifty/article20093044.ece |url-status=live |archive-url=https://web.archive.org/web/20211221102617/https://www.thehindubusinessline.com/markets/stock-markets/Grasim-replaces-Suzlon-in-Nifty/article20093044.ece |archive-date=21 December 2021 |access-date=22 December 2021 |work=[[Business Line]] |language=en}}</ref>
+|-
+|[[Reliance Capital]]
+|[[Coal India]]
+|10 October 2011
+|<ref>{{cite news |date=25 August 2011 |title=Coal India to replace Reliance Capital stock in Nifty 50 from Oct 10 |url=https://economictimes.indiatimes.com/markets/stocks/news/coal-india-to-replace-reliance-capital-stock-in-nifty-50-from-oct-10/articleshow/9737210.cms |url-status=live |archive-url=https://web.archive.org/web/20211221060557/https://economictimes.indiatimes.com/markets/stocks/news/coal-india-to-replace-reliance-capital-stock-in-nifty-50-from-oct-10/articleshow/9737210.cms |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Reliance Communications]]
+|[[Asian Paints]]
+| rowspan="2" |27 April 2012
+| rowspan="2" |<ref>{{cite news |date=14 November 2017 |title=RCom, RPower to go out of Nifty-50 from April 27 |url=https://www.thehindubusinessline.com/markets/stock-markets/RCom-RPower-to-go-out-of-Nifty-50-from-April-27/article20408576.ece |url-status=live |archive-url=https://web.archive.org/web/20240609183101/https://www.thehindubusinessline.com/markets/stock-markets/RCom-RPower-to-go-out-of-Nifty-50-from-April-27/article20408576.ece |archive-date=9 June 2024 |access-date=21 December 2021 |work=[[Business Line]] |language=en}}</ref>
+|-
+|[[Reliance Power]]
+|[[Bank of Baroda]]
+|-
+|[[Steel Authority of India]]
+|[[Lupin Limited|Lupin]]
+| rowspan="2" |28 September 2012
+| rowspan="2" |<ref>{{cite news |date=27 September 2012 |title=SAIL, Sterlite make way for UltraTech, Lupin on Nifty |url=https://www.hindustantimes.com/business/sail-sterlite-make-way-for-ultratech-lupin-on-nifty/story-4D5OeIPcwEZiOqdaqFGWfP.html |url-status=live |archive-url=https://web.archive.org/web/20211221055230/https://www.hindustantimes.com/business/sail-sterlite-make-way-for-ultratech-lupin-on-nifty/story-4D5OeIPcwEZiOqdaqFGWfP.html |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[Hindustan Times]] |language=en}}</ref>
+|-
+|[[Sterlite Copper|Sterlite Industries]]
+|[[UltraTech Cement]]
+|-
+|[[Siemens|Siemens India]]
+|[[IndusInd Bank]]
+| rowspan="2" |1 April 2013
+| rowspan="2" |<ref>{{cite news |last1=Shah |first1=Ami |date=14 February 2013 |title=Wipro, Siemens to be excluded from Nifty from 1 April |url=https://www.livemint.com/Money/ZDerOoTnc1lSYIVcoHMsDN/Wipro-Siemens-shares-fall-after-removal-from-NSE-index.html |url-status=live |archive-url=https://web.archive.org/web/20240224134057/https://www.livemint.com/Money/ZDerOoTnc1lSYIVcoHMsDN/Wipro-Siemens-shares-fall-after-removal-from-NSE-index.html |archive-date=24 February 2024 |access-date=27 January 2024 |work=[[Mint (newspaper)|Mint]] |language=en}}</ref>
+|-
+|[[Wipro]]
+|[[National Mineral Development Corporation|NMDC]]
+|Demerger
+|-
+|[[Reliance Infrastructure]]
+|[[Wipro]]
+|27 September 2013
+| rowspan="3" | Inadequate market capitalization
+|<ref>{{cite news |date=27 August 2013 |title=Wipro to enter Nifty from September 27; Reliance Infrastructure to exit |url=https://economictimes.indiatimes.com/markets/stocks/news/wipro-to-enter-nifty-from-september-27-reliance-infrastructure-to-exit/articleshow/22100423.cms |url-status=live |archive-url=https://web.archive.org/web/20211221054006/https://economictimes.indiatimes.com/markets/stocks/news/wipro-to-enter-nifty-from-september-27-reliance-infrastructure-to-exit/articleshow/22100423.cms |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Jaypee Group|JP Associates]]
+|[[Tech Mahindra]]
+| rowspan="2" |28 March 2014
+| rowspan="2" |<ref>{{cite news |date=27 February 2014 |title=Ranbaxy, JP Associates to exit Nifty from Mar 28 |url=https://www.business-standard.com/article/pti-stories/ranbaxy-jp-associates-to-exit-nifty-from-mar-28-114022700872_1.html |url-status=live |archive-url=https://web.archive.org/web/20211221071918/https://www.business-standard.com/article/pti-stories/ranbaxy-jp-associates-to-exit-nifty-from-mar-28-114022700872_1.html |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[Business Standard]]}}</ref>
+|-
+|[[Ranbaxy Laboratories]]
+|[[United Spirits]]
+|-
+|[[United Spirits]]
+|[[Zee Entertainment Enterprises]]
+|19 September 2014
+| Exclusion from F&O segment
+|<ref name="autogenerated1">{{cite news |date=20 August 2014 |title=Zee Entertainment to Replace United Spirits in Nifty From September 19 |url=https://www.ndtv.com/business/zee-entertainment-to-replace-united-spirits-in-nifty-from-september-19-651117 |url-status=live |archive-url=https://web.archive.org/web/20211220144030/https://www.ndtv.com/business/zee-entertainment-to-replace-united-spirits-in-nifty-from-september-19-651117 |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[NDTV]]}}</ref>
+|-
+|[[DLF (company)|DLF]]
+|[[Idea Cellular]]
+| rowspan="2" |27 March 2015
+| rowspan="2" | Inadequate market capitalization
+| rowspan="2" |<ref name="indiatimes1">{{cite news |date=23 February 2015 |title=DLF, JSPL shares fall on exit from Nifty from March 27 |url=https://economictimes.indiatimes.com/markets/stocks/news/dlf-jspl-shares-fall-on-exit-from-nifty-from-march-27/articleshow/46344723.cms |url-status=live |archive-url=https://web.archive.org/web/20211220144859/https://economictimes.indiatimes.com/markets/stocks/news/dlf-jspl-shares-fall-on-exit-from-nifty-from-march-27/articleshow/46344723.cms |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Jindal Steel & Power]]
+|[[Yes Bank]]
+|-
+|[[Infrastructure Development Finance Company|IDFC]]
+|[[Robert Bosch GmbH|Bosch India]]
+|29 May 2015
+| Demerger
+|<ref>{{cite news |date=29 April 2014 |title=IDFC to exit Nifty index; Bosch new replacement |url=https://economictimes.indiatimes.com/markets/stocks/news/idfc-to-exit-nifty-index-bosch-new-replacement/articleshow/47100058.cms |url-status=live |archive-url=https://web.archive.org/web/20240224134057/https://economictimes.indiatimes.com/markets/stocks/news/idfc-to-exit-nifty-index-bosch-new-replacement/articleshow/47100058.cms |archive-date=24 February 2024 |access-date=27 January 2024 |work=[[The Economic Times]]}}</ref>
+|-
+|[[National Mineral Development Corporation|NMDC]]
+|[[Adani Ports & SEZ]]
+|28 September 2015
+| Inadequate market capitalization
+|<ref>{{cite news |date=12 August 2015 |title=Adani Ports to replace NMDC on Nifty from September 28 |url=https://economictimes.indiatimes.com/markets/stocks/news/adani-ports-to-replace-nmdc-on-nifty-from-september-28/articleshow/48455761.cms |url-status=live |archive-url=https://web.archive.org/web/20211220142546/https://economictimes.indiatimes.com/markets/stocks/news/adani-ports-to-replace-nmdc-on-nifty-from-september-28/articleshow/48455761.cms |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Cairn India]]
+|[[Aurobindo Pharma]]
+| rowspan="3" |1 April 2016
+| Merger
+| rowspan="3" |<ref>{{cite news |date=23 February 2016 |title=NSE exchange to add 4 companies, drop Cairn India, Vedanta, PNB from index |url=https://economictimes.indiatimes.com/markets/stocks/news/nse-exchange-to-add-4-companies-drop-cairn-india-vedanta-pnb-from-index/articleshow/51094595.cms |url-status=live |archive-url=https://web.archive.org/web/20211220142541/https://economictimes.indiatimes.com/markets/stocks/news/nse-exchange-to-add-4-companies-drop-cairn-india-vedanta-pnb-from-index/articleshow/51094595.cms |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Punjab National Bank]]
+|[[Bharti Infratel]]
+| Inadequate market capitalization
+|-
+|[[Vedanta Limited|Vedanta]]
+|[[Eicher Motors]]
+| Merger
+|-
+|[[Bharat Heavy Electricals Limited|BHEL]]
+|[[Indiabulls|Indiabulls Housing Finance]]
+| rowspan="2" |31 March 2017
+| rowspan="2" | Inadequate market capitalization
+| rowspan="2" |<ref>{{cite news |date=16 February 2017 |title=IOC, IBHFL to replace Idea, BHEL in NSE Nifty50 from March 31 |url=https://www.business-standard.com/article/markets/ioc-ibhfl-to-replace-idea-bhel-in-nse-nifty50-from-march-31-117021600934_1.html |url-status=live |archive-url=https://web.archive.org/web/20211220144255/https://www.business-standard.com/article/markets/ioc-ibhfl-to-replace-idea-bhel-in-nse-nifty50-from-march-31-117021600934_1.html |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[Business Standard]]}}</ref>
+|-
+|[[Idea Cellular]]
+|[[Indian Oil Corporation]]
+|-
+|[[Grasim Industries]]
+|[[Vedanta Limited|Vedanta]]
+|26 May 2017
+|Demerger
+|<ref>{{cite news |date=12 January 2018 |title=Grasim out, Vedanta in Nifty 50 index |url=https://www.thehindubusinessline.com/markets/stock-markets/grasim-out-vedanta-in-nifty-50-index/article9712683.ece |url-status=live |archive-url=https://web.archive.org/web/20211221054007/https://www.thehindubusinessline.com/markets/stock-markets/grasim-out-vedanta-in-nifty-50-index/article9712683.ece |archive-date=21 December 2021 |access-date=21 December 2021 |work=[[Business Line]] |language=en}}</ref>
+|-
+|[[ACC (company)|ACC]]
+|[[Bajaj Finance]]
+| rowspan="3" |29 September 2017
+| rowspan="9" | Inadequate market capitalization
+| rowspan="3" |<ref name="bloombergquint1">{{cite news |date=20 August 2020 |title=Divi's Labs And SBI Life Enter Nifty 50, Zee And Bharti Infratel Out |url=https://www.ndtvprofit.com/markets/divis-labs-and-sbi-life-enter-nifty-50-zee-and-bharti-infratel-out-9914249 |url-status=live |archive-url=https://web.archive.org/web/20200925160944/https://www.bloombergquint.com/markets/divis-labs-and-sbi-life-enter-nifty-50-zee-and-bharti-infratel-out |archive-date=25 September 2020 |access-date=15 September 2020 |work=[[BloombergQuint]] |language=en}}</ref>
+|-
+|[[Bank of Baroda]]
+|[[Hindustan Petroleum]]
+|-
+|[[Tata Power]]
+|[[UPL (company)|UPL]]
+|-
+|[[Ambuja Cements]]
+|[[Bajaj Finserv]]
+| rowspan="3" |2 April 2018
+| rowspan="3" |<ref>{{cite news |date=22 February 2018 |title=Nifty Rejig: Ambuja, Aurobindo & Bosch Out; Grasim, Titan & Bajaj Finserv Included |url=https://www.moneycontrol.com/news/business/markets/nifty-rejig-ambuja-aurobindo-grasim-titan-bajaj-finserv-included-2513249.html |url-status=live |archive-url=https://web.archive.org/web/20211220142541/https://www.moneycontrol.com/news/business/markets/nifty-rejig-ambuja-aurobindo-grasim-titan-bajaj-finserv-included-2513249.html |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[Moneycontrol]] |language=en}}</ref>
+|-
+|[[Aurobindo Pharma]]
+|[[Grasim Industries]]
+|-
+|[[Robert Bosch GmbH|Bosch India]]
+|[[Titan Company]]
+|-
+|[[Lupin Limited|Lupin]]
+|[[JSW Steel]]
+|28 September 2018
+|<ref>{{cite news |last1=Burugula |first1=Pavan |date=29 August 2018 |title=JSW Steel to replace pharma firm Lupin in Nifty 50 from September 28 |url=https://www.business-standard.com/article/markets/jsw-steel-to-replace-pharma-firm-lupin-in-nifty-50-from-september-28-118082900021_1.html |url-status=live |archive-url=https://web.archive.org/web/20211220135535/https://www.business-standard.com/article/markets/jsw-steel-to-replace-pharma-firm-lupin-in-nifty-50-from-september-28-118082900021_1.html |archive-date=20 December 2021 |access-date=20 December 2021 |work=[[Business Standard]]}}</ref>
+|-
+|[[Hindustan Petroleum]]
+|[[Britannia Industries]]
+|29 March 2019
+|<ref>{{cite web |date=25 February 2019 |title=Britannia to replace Hindustan Petroleum in Nifty 50 from 29 March |url=https://www.livemint.com/market/stock-market-news/britannia-to-replace-hindustan-petroleum-in-nifty-50-from-29-march-1551116705011.html |url-status=live |archive-url=https://web.archive.org/web/20190927073624/https://www.livemint.com/market/stock-market-news/britannia-to-replace-hindustan-petroleum-in-nifty-50-from-29-march-1551116705011.html |archive-date=27 September 2019 |access-date=27 September 2019 |website=[[Mint (newspaper)|Mint]]}}</ref>
+|-
+|[[Indiabulls|Indiabulls Housing Finance]]
+|[[Nestlé India]]
+|27 September 2019
+|<ref>{{cite web |author=Staff Writer |date=28 August 2019 |title=Nestle India to be included in NSE Nifty 50 Index |url=https://www.livemint.com/market/stock-market-news/nestle-india-to-be-included-in-nse-nifty-50-index-1566995646655.html |url-status=live |archive-url=https://web.archive.org/web/20190927073626/https://www.livemint.com/market/stock-market-news/nestle-india-to-be-included-in-nse-nifty-50-index-1566995646655.html |archive-date=27 September 2019 |access-date=27 September 2019 |website=[[Mint (newspaper)|Mint]]}}</ref>
+|-
+|[[Yes Bank]]
+|[[Shree Cement]]
+|19 March 2020
+| Reconstruction scheme
+|<ref>{{cite news |date=16 March 2020 |title=Yes Bank to be excluded from Nifty 50, Nifty bank from Thursday |url=https://www.livemint.com/market/stock-market-news/yes-bank-to-be-excluded-from-nifty-50-nifty-bank-from-thursday-11584336228738.html |url-status=live |archive-url=https://web.archive.org/web/20211220140917/https://www.livemint.com/market/stock-market-news/yes-bank-to-be-excluded-from-nifty-50-nifty-bank-from-thursday-11584336228738.html |archive-date=20 December 2021 |access-date=20 December 2021 |website=[[Mint (newspaper)|Mint]] |language=en}}</ref>
+|-
+|[[Vedanta Limited|Vedanta]]
+|[[HDFC Life]]
+|31 July 2020
+| Proposed delisting
+|<ref>{{Cite news |title=HDFC Life replaces Vedanta in Nifty; SBI Card enters 5 indices |url=https://economictimes.indiatimes.com/markets/stocks/news/hdfc-life-replaces-vedanta-in-nifty-sbi-cards-enters-5-indices/articleshow/76752708.cms |url-status=live |archive-url=https://web.archive.org/web/20211024231327/https://economictimes.indiatimes.com/markets/stocks/news/hdfc-life-replaces-vedanta-in-nifty-sbi-cards-enters-5-indices/articleshow/76752708.cms |archive-date=24 October 2021 |access-date=2 March 2022 |newspaper=[[The Economic Times]]}}</ref>
+|-
+|[[Zee Entertainment Enterprises]]
+|[[SBI Life Insurance Company]]
+| rowspan="2" |25 September 2020
+| Inadequate market capitalization
+| rowspan="2" |<ref name="bloombergquint1"/>
+|-
+|[[Bharti Infratel]]
+|[[Divi's Laboratories]]
+|Merger
+|-
+|[[GAIL]]
+|[[Tata Consumer Products]]
+|31 March 2021
+| rowspan="3" | Inadequate market capitalization
+|<ref>{{cite web |title=Tata Consumer Products To Replace GAIL In Nifty 50 From March 31 |url=https://www.ndtvprofit.com/markets/tata-consumer-to-replace-gail-in-nifty-50-from-march-31-10231779 |url-status=live |archive-url=https://web.archive.org/web/20210624200219/https://www.bloombergquint.com/markets/tata-consumer-to-replace-gail-in-nifty-50-from-march-31 |archive-date=24 June 2021 |access-date=18 June 2021 |website=[[BloombergQuint]] |language=en}}</ref>
+|-
+|[[Indian Oil Corporation]]
+|[[Apollo Hospitals]]
+|31 March 2022
+|<ref>{{cite web |title=Apollo Hospitals To Replace Indian Oil In Nifty 50 From March 31 |url=https://www.ndtvprofit.com/markets/apollo-hospitals-to-replace-indian-oil-in-nifty-50-from-march-31-10131450 |url-status=live |archive-url=https://web.archive.org/web/20220320003036/https://www.bloombergquint.com/markets/apollo-hospitals-to-replace-indian-oil-in-nifty-50-from-march-31 |archive-date=20 March 2022 |access-date=17 March 2022 |website=[[BloombergQuint]] |language=en}}</ref>
+|-
+|[[Shree Cement]]
+|[[Adani Enterprises]]
+|30 September 2022
+|<ref>{{cite news |date=1 September 2022 |title=Adani Enterprises to be included in Nifty 50, replaces Shree Cement |url=https://www.businesstoday.in/markets/company-stock/story/adani-enterprises-to-be-included-in-nifty-50-replaces-shree-cement-346175-2022-09-01 |url-status=live |archive-url=https://web.archive.org/web/20221028141650/https://www.businesstoday.in/markets/company-stock/story/adani-enterprises-to-be-included-in-nifty-50-replaces-shree-cement-346175-2022-09-01 |archive-date=28 October 2022 |access-date=28 October 2022 |work=[[Business Today (India)|Business Today]] |language=en}}</ref>
+|-
+|[[Housing Development Finance Corporation|HDFC]]
+|[[LTIMindtree]]
+|13 July 2023
+| Merger
+|<ref>{{cite news |date=4 July 2023 |title=NSE to replace HDFC with LTIMindtree in Nifty 50 index |url=https://timesofindia.indiatimes.com/business/india-business/nse-to-replace-hdfc-with-ltimindtree-in-nifty-50-index/articleshow/101492566.cms |url-status=live |archive-url=https://web.archive.org/web/20230712120224/https://timesofindia.indiatimes.com/business/india-business/nse-to-replace-hdfc-with-ltimindtree-in-nifty-50-index/articleshow/101492566.cms |archive-date=12 July 2023 |access-date=16 September 2023 |work=[[The Times of India]]}}</ref>
+|-
+|[[UPL (company)|UPL]]
+|[[Shriram Finance]]
+|28 March 2024
+| rowspan="7" | Inadequate market capitalization
+|<ref>{{cite news |date=29 February 2024 |title=Shriram Finance to replace UPL in Nifty from March 28 |url=https://economictimes.indiatimes.com/markets/stocks/news/shriram-finance-to-replace-upl-in-nifty-from-march-28/articleshow/108086752.cms |url-status=live |archive-url=https://web.archive.org/web/20240609183056/https://economictimes.indiatimes.com/markets/stocks/news/shriram-finance-to-replace-upl-in-nifty-from-march-28/articleshow/108086752.cms |archive-date=9 June 2024 |access-date=27 March 2024 |work=[[The Economic Times]]}}</ref>
+|-
+|[[Divi's Laboratories]]
+|[[Bharat Electronics]]
+| rowspan="2" |30 September 2024
+| rowspan="2" |<ref>{{Cite news |last=Kumar |first=Shivendra |date=23 August 2024 |title=Nifty50 rejig: Trent, Bharat Electronics enter, LTIMindtree, Divi's Labs make exit |url=https://economictimes.indiatimes.com/markets/stocks/news/nifty50-rejig-trent-bharat-electronics-added-ltimindtree-divis-exit-index/articleshow/112742982.cms |url-status=live |archive-url=https://web.archive.org/web/20240824015738/https://economictimes.indiatimes.com/markets/stocks/news/nifty50-rejig-trent-bharat-electronics-added-ltimindtree-divis-exit-index/articleshow/112742982.cms |archive-date=24 August 2024 |access-date=25 August 2024 |work=[[The Economic Times]] |issn=0013-0389}}</ref>
+|-
+|[[LTIMindtree]]
+|[[Trent Limited|Trent]]
+|-
+|[[Bharat Petroleum]]
+|[[Jio Financial Services]]
+| rowspan="2" |28 March 2025
+| rowspan="2" |<ref>{{cite news |last1=Narayanan |first1=KS Badri |title=Jio Financial, Zomato to enter Nifty from March 28 |url=https://www.thehindubusinessline.com/markets/jio-financial-zomato-to-enter-nifty-from-march-28/article69248637.ece |access-date=28 March 2025 |work=BusinessLine |date=21 February 2025 |language=en}}</ref>
+|-
+|[[Britannia Industries]]
+|[[Eternal Limited|Eternal]]
+|-
+|[[Hero MotoCorp]]
+|[[IndiGo]]
+| rowspan="2" |30 September 2025
+| rowspan="2" |<ref>{{cite news |last1=Kochuveedan |first1=Benn |title=Nifty rejig: Indigo, Max Health in; Indusind, Hero out |url=https://www.newindianexpress.com/business/2025/Aug/23/nifty-rejig-indigo-max-health-in-indusind-hero-out |access-date=29 September 2025 |work=The New Indian Express |date=23 August 2025 |language=en}}</ref>
+|-
+|[[IndusInd Bank]]
+|[[Max Healthcare]]
+|-
+|[[Wipro]]
+|[[Bombay Stock Exchange|BSE]]
+|30 September 2026
+|<ref>{{cite web |title=Replacements in indices |url=https://niftyindices.com/Press_Release/ind_prs10082026.pdf |publisher=NSE Indices |date=10 August 2026 |access-date=11 October 2026}}</ref>
+|-
+|}
+
+==Statistics==
+
+=== Record values ===
+{| class="wikitable"
+! rowspan=2 | Category
+! colspan=2 | All-time highs<ref>{{Cite web |date=20 September 2024 |title=Share Market Highlights 20th September 2024: Sexsex rises by 1.63%, Nifty gains and closes at 25,790.95 |url=https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-20-september-2024/article68660098.ecehttps://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-20-september-2024/article68660098.ece |url-status=live |archive-url=https://web.archive.org/web/20240921081151/https://www.thehindubusinessline.com/markets/share-market-nifty-sensex-highlights-20-september-2024/article68660098.ece |archive-date=21 September 2024 |access-date=22 September 2024 |website=[[Business Line]] |language=en-IN}}</ref>
+|-
+! Value
+! Date
+|-
+! Closing
+| 26,328.55
+| Friday, 2 January 2026
+|-
+! [[Intraday]]
+| 26,340.00
+| Friday, 2 January 2026
+|-
+|}
+'''Milestones'''
+{| class="wikitable"
+|+
+!Milestone value
+!First touch
+|-
+|1,000
+|2 December 1999
+|-
+|2,000
+|2 December 2004
+|-
+|3,000
+|30 January 2006
+|-
+|4,000
+|1 December 2006
+|-
+|5,000
+|27 September 2007
+|-
+|10,000
+|25 July 2017
+|-
+|15,000
+|5 February 2021
+|-
+|20,000
+|11 September 2023
+|-
+|25,000
+|1 August 2024
+|-
+|26,000
+|24 September 2024 
+|}
+
+===Major single day falls===
+The following table lists some of the notable single-day falls of the NIFTY 50 index.
+{| class="wikitable"
+|+
+! width="15%" |Date
+! width="25%" |Fall
+! width="60%" |Probable reason
+|-
+|31 March 1997
+|89.50 points (8.46%)
+|[[Indian National Congress|Congress]] withdraws support to the [[United Front (India, 1996)|United Front]] coalition government.<ref>{{cite news |title=Shares fall 11 % in worst intraday plunge, trading halted |url=https://economictimes.indiatimes.com/shares-fall-11-in-worst-intraday-plunge-trading-halted/articleshow/2720110.cms |access-date=14 April 2024 |work=The Economic Times |date=22 January 2008}}</ref><ref>{{cite news |title=Indian exchanges fall as world stocks tumble |url=https://www.rediff.com/business/oct/28crash.htm |access-date=14 April 2024 |work=Rediff}}</ref>
+|-
+|28 October 1997
+|88.20 points (7.87%)
+|[[1997 Asian financial crisis|Asian financial crisis]].<ref>{{Cite news |date=29 October 1997 |title=Nifty Sheds 88 Pts, 181 Scrips At 52-Week Lows |url=https://www.business-standard.com/article/specials/nifty-sheds-88-pts-181-scrips-at-52-week-lows-197102901036_1.html |url-status=live |archive-url=https://web.archive.org/web/20240604164152/https://www.business-standard.com/article/specials/nifty-sheds-88-pts-181-scrips-at-52-week-lows-197102901036_1.html |archive-date=4 June 2024 |access-date=4 June 2024 |work=[[Business Standard]]}}</ref>
+|-
+|17 April 1999
+|77.50 points (7.42%)
+|Vajpayee loses a [[Motion of no confidence|no-confidence motion]] by one vote after [[AIADMK]] withdraws support to the [[Second Vajpayee ministry|NDA]] coalition government.<ref>{{cite news |title=One trust vote savages Sensex by 246 points, crashes 6.8 pc to 3326.98 |url=https://www.rediff.com/business/1999/apr/17bse.htm |access-date=19 March 2025 |work=Rediff |date=17 April 1999}}</ref>
+|-
+|4 April 2000
+|106.65 points (6.90%)
+|[[Dot-com bubble]] burst.<ref>{{cite news |title=Second-biggest fall in Sensex as panic grips bourses |url=https://www.rediff.com/business/2000/apr/04bourse.htm |access-date=14 September 2024 |work=Rediff |date=4 April 2000}}</ref>
+|-
+|14 May 2004
+|135.10 points (7.87%)
+|[[2004 Indian general election]] results.
+|-
+|17 May 2004
+|196.90 points (12.24%)
+|2004 Indian general election results.<ref>{{cite news |title=UBS barred for 1 year |url=https://www.business-standard.com/article/markets/ubs-barred-for-1-year-105051801013_1.html |access-date=14 September 2024 |work=Business Standard |date=18 May 2005}}</ref>
+|-
+|21 January 2008
+|496.50 points (8.70%)
+|US [[subprime mortgage crisis]].<ref>{{cite news |title=Investors lose $170 billion as Indian equities crash |url=https://www.indiatoday.in/latest-headlines/story/investors-lose-170-billion-as-indian-equities-crash-22392-2008-01-21 |access-date=14 September 2024 |work=India Today |date=21 January 2008 |language=en}}</ref>
+|-
+|22 January 2008
+|309.50 points (5.94%)
+|US subprime mortgage crisis.
+|-
+|24 October 2008
+|386 points (13.11%)
+|[[Global financial crisis in October 2008|Global financial crisis]].<ref>{{cite news |title=Hopes shattered; Nifty ends 13% down |url=https://economictimes.indiatimes.com/hopes-shattered-nifty-ends-13-down/articleshow/3639471.cms |access-date=14 September 2024 |work=The Economic Times |date=24 October 2008}}</ref>
+|-
+|7 January 2009
+|192.40 points (6.18%)
+|[[Satyam scandal]].<ref>{{cite news |last1=Sabir |first1=Mohammed |title=Satyam fraud cripples Sensex of winning streak |url=https://economictimes.indiatimes.com/satyam-fraud-cripples-sensex-of-winning-streak/articleshow/3947904.cms |access-date=19 March 2025 |work=The Economic Times |date=7 January 2009}}</ref>
+|-
+|6 July 2009
+|258.55 points (5.84%) 
+|[[2009 Union budget of India|Union budget]] announcement.<ref>{{cite news |title=Mkts crash on Budget day; Sensex tanks 869.65 pnts |url=https://www.oneindia.com/2009/07/06/bse-sensex-nse-nifty-market-updates-july-6.html |access-date=29 March 2025 |work=Oneindia |date=6 July 2009 |language=en}}</ref>
+|-
+|24 August 2015
+|490.95 points (5.92%)
+|[[2015–16 Chinese stock market turbulence|Chinese stock market crash]].<ref>{{cite web|url=http://www.moneycontrol.com/news/business/markets/global-mayhem-sensex-crashes-1624-pts-nifty-breaches-7900-1487773.html|title=Global mayhem: Sensex crashes 1624 pts; Nifty breaches 7900|website=Moneycontrol|language=en-US|access-date=21 December 2017}}</ref>
+|-
+|12 March 2020
+|868.25 points (8.30%)
+|[[COVID-19 pandemic]]; [[WHO]] declares it a [[pandemic]].<ref>{{cite web|title=Sensex, Nifty suffer biggest one-day fall amid global sell off|url=https://www.thehindubusinessline.com/markets/stock-markets/stock-market-updates-for-march-12-2020/article31046636.ece|access-date=6 October 2020|website=Thehindubusinessline.com|date=12 March 2020|language=en|archive-date=9 June 2024|archive-url=https://web.archive.org/web/20240609184602/https://www.thehindubusinessline.com/markets/stock-markets/stock-market-updates-for-march-12-2020/article31046636.ece|url-status=live}}</ref>
+|-
+|16 March 2020
+|757.80 points (7.61%)
+|COVID-19 pandemic.<ref>{{Cite news|date=16 March 2020|title=Market Wrap, March 16: Sensex tanks 2,713 pts, Nifty ends at 9,199|work=Business Standard India|url=https://www.business-standard.com/podcast/markets/market-wrap-march-16-sensex-tanks-2-713-pts-nifty-ends-at-9-199-120031600967_1.html|access-date=6 October 2020|archive-date=9 October 2020|archive-url=https://web.archive.org/web/20201009112113/https://www.business-standard.com/podcast/markets/market-wrap-march-16-sensex-tanks-2-713-pts-nifty-ends-at-9-199-120031600967_1.html|url-status=live}}</ref>
+|-
+|23 March 2020
+|1,135.20 points (12.98%)
+|COVID-19 pandemic.<ref>{{cite web|last=Guha|first=Ishita|date=23 March 2020|title=Key indices suffer massive sell-off; Sensex ends down nearly 4,000 points|url=https://www.livemint.com/market/live-blog/live-blog-sensex-nifty-live-today-23-03-2020-nifty-nse-bse-news-updates-11584931654563.html|access-date=6 October 2020|website=Livemint.com|language=en|archive-date=26 November 2020|archive-url=https://web.archive.org/web/20201126095411/https://www.livemint.com/market/live-blog/live-blog-sensex-nifty-live-today-23-03-2020-nifty-nse-bse-news-updates-11584931654563.html|url-status=live}}</ref>
+|-
+|4 June 2024
+|1,379.40 points (5.93%)
+|The [[Second Modi ministry|incumbent government]] secured fewer seats in the [[2024 Indian general elections]] than was predicted by the [[2024 Indian general election#Exit polls|exit polls]].<ref>{{Cite news |last=Deva |first=Pranati |date=4 June 2024 |title=Immediate support for Nifty at 21,200? Experts outline key levels to watch out for after today's market crash |url=https://www.livemint.com/market/stock-market-news/immediate-support-for-nifty-at-22-000-experts-outline-key-levels-to-watch-post-market-crash-11717496540094.html |url-status=live |archive-url=https://web.archive.org/web/20240604120403/https://www.livemint.com/market/stock-market-news/immediate-support-for-nifty-at-22-000-experts-outline-key-levels-to-watch-post-market-crash-11717496540094.html |archive-date=4 June 2024 |access-date=4 June 2024 |work=[[Mint (newspaper)|Mint]]}}</ref>
+|}
+
+===Major single day gains===
+The following table lists some of the notable single-day gains of the NIFTY 50 index.
+{| class="wikitable"
+|+
+! width="20%" |Date
+! width="20%" |Gain
+! width="60%" |Probable reason
+|-
+|18 May 2009
+|651.50 points (17.74%)
+|[[2009 Indian general election]] results caused multiple [[trading curb]]s.<ref>{{cite news |title=Sensex creates history; two upper circuits in one day |url=https://economictimes.indiatimes.com/sensex-creates-history-two-upper-circuits-in-one-day/articleshow/4545975.cms |access-date=14 April 2024 |work=The Economic Times |date=18 May 2009}}</ref>
+|-
+|20 September 2019
+|655.45 points (6.12%)
+|Announcement of corporate tax rate cuts.<ref>{{cite news |title=Nirmala Sitharaman press conference highlights: Corporate tax relief to help stabilise economy, says Tech Mahindra's Gurnani |url=https://www.moneycontrol.com/news/india/nirmala-sitharaman-press-conference-live-updates-economic-slowdown-gst-council-meeting-gst-rate-cut-economic-boost-hotel-outdoor-catering-loan-rates-auto-sector-finance-minister-nirmala-sitharaman-lat-4456871.html |work=Moneycontrol |language=en}}</ref>
+|-
+|25 March 2020
+|516.80 points (6.62%)
+|[[US Senate]] passes a $2.2 trillion [[CARES Act|economic stimulus bill]] in response to the COVID-19 pandemic.<ref>{{cite news |last1=Matkar |first1=Sunil Shankar |title=Stimulus hope helps Sensex post 3rd biggest single-day gain, but experts are not convinced |url=https://www.moneycontrol.com/news/business/markets/stimulus-hope-helps-sensex-post-3rd-biggest-single-day-gain-but-experts-are-not-convinced-5072411.html |access-date=13 September 2024 |work=Moneycontrol |date=25 March 2020}}</ref>
+|-
+|7 April 2020
+|708.40 points (8.76%)
+|Indications that COVID-19 cases were easing around the world.<ref>{{Cite news|last=Shah|first=Ami|date=7 April 2020|title=Sensex, Nifty post biggest single-day gain; Rs 7.9 lakh crore added|newspaper=[[The Economic Times]]|url=https://economictimes.indiatimes.com/markets/stocks/news/sensex-nifty-post-biggest-single-day-gain-rs-7-9-lakh-crore-added/articleshow/75028221.cms|access-date=10 June 2020|archive-date=13 June 2020|archive-url=https://web.archive.org/web/20200613145739/https://economictimes.indiatimes.com/markets/stocks/news/sensex-nifty-post-biggest-single-day-gain-rs-7-9-lakh-crore-added/articleshow/75028221.cms|url-status=live}}</ref>
+|-
+|1 February 2021
+|646.60 points (4.74%) 
+|[[2021 Union budget of India|Union budget]] announcement.<ref>{{cite news |last1=Patil |first1=Rakesh |title=Best Budget-day reaction by the stock market in 22 years as Sensex gains 5% |url=https://www.moneycontrol.com/news/business/markets/best-budget-day-reaction-by-the-stock-market-in-22-years-as-sensex-gains-5-6428221.html |access-date=19 March 2025 |work=Moneycontrol |date=1 February 2021}}</ref>
+|}
+
+=== Annual returns ===
+The following table shows the annual development of the NIFTY 50 since 2000.<ref>{{Cite web |title=India: annual nifty 50 returns 2023 |url=https://www.statista.com/statistics/1461792/india-annual-nifty-50-returns/ |access-date=9 June 2024 |website=Statista |language=en}}</ref><ref>{{Cite web |date=9 September 2020 |title=Nifty 50 returns - 20 years worth of powerful, downloadable data |url=https://primeinvestor.in/nifty-50-returns/ |access-date=9 June 2024 |language=en-US}}</ref> The historical daily returns data can be accessed from the [https://www1.nseindia.com/products/content/equities/indices/historical_index_data.htm NSE website].<ref>{{cite web |title=NSE - Historical Index Data |url=https://www1.nseindia.com/products/content/equities/indices/historical_index_data.htm |url-status=live |archive-url=https://web.archive.org/web/20210111231247/https://www1.nseindia.com/products/content/equities/indices/historical_index_data.htm |archive-date=11 January 2021 |access-date= |website=[[National Stock Exchange of India]]}}</ref>
+{| class="wikitable sortable" style="text-align:right"
+|-
+!Year
+!Closing level
+!Change in Index<br />in Points
+!Change in Index<br />in %
+|-
+|2000
+|1,263.55
+|−216.90||style="color:red"|−14.65
+|-
+|2001
+|1,059.05
+|−204.50||style="color:red"|−13.94
+|-
+|2002
+|1,093.50
+|34.45
+|3.25
+|-
+|2003
+|1,879.75
+|786.25
+|71.90
+|-
+|2004
+|2,080.50
+|200.75
+|10.68
+|-
+|2005
+|2,836.55
+|756.05
+|36.34
+|-
+|2006
+|3,966.40
+|1,129.85
+|39.83
+|-
+|2007
+|6,138.60
+|2,172.20
+|54.77
+|-
+|2008
+|2,959.15
+|−3,179.45||style="color:red"|−51.79
+|-
+|2009
+|5,201.05
+|2,241.90
+|75.76
+|-
+|2010
+|6,134.50
+|933.45
+|17.95
+|-
+|2011
+|4,624.30
+|−1,510.20||style="color:red"|−24.62
+|-
+|2012
+|5,905.10
+|1,280.80
+|27.70
+|-
+|2013
+|6,304.00
+|398.90
+|6.76
+|-
+|2014
+|8,282.70
+|1,978.70
+|31.39
+|-
+|2015
+|7,964.35
+|−336.35|| style="color:red" |−4.06
+|-
+|2016
+|8,185.80
+|239.45
+|3.01
+|-
+|2017
+|10,530.70
+|2,344.90
+|28.65
+|-
+|2018
+|10,862.55
+|331.85
+|3.15
+|-
+|2019
+|12,168.45
+|1,305.90
+|12.02
+|-
+|2020
+|13,981.75
+|1,813.30
+|14.90
+|-
+|2021
+|17,354.05
+|3,372.30
+|24.12
+|-
+|2022
+|18,105.30
+|751.25
+|4.33
+|-
+|2023
+|21,731.40 
+|3,621.10
+|20.03
+|-
+|2024
+|23,644.80
+|1,913.40
+|8.80
+|-
+|2025
+|26129.60
+|2484.80
+|10.51<ref>{{Cite web |title=Market 2025 wrap: NIFTY50 gains 10%, SENSEX rises 9% despite FII sell-off, Trump tariff jitters; PSU Bank, metal stocks outshine |url=https://upstox.com/news/market-news/stocks/market-2025-wrap-nifty-50-gains-10-sensex-rises-9-despite-fii-sell-off-trump-tariff-jitters-psu-bank-metal-stocks-outshine/article-187042/ |access-date=2026-03-31 |website=upstox.com |language=en}}</ref>
+|}
+
+==Derivatives==
+Trading in futures and options on the NIFTY 50 is offered by the [[National Stock Exchange of India|NSE]] and NSE International Exchange (NSEIX).<ref>{{cite web |date=1 April 2013 |title=National Stock Exchange of India Ltd. |url=https://www.nseindia.com/products/content/derivatives/equities/contract_specifitns.htm |url-status=live |archive-url=https://web.archive.org/web/20190816215703/https://www.nseindia.com/products/content/derivatives/equities/contract_specifitns.htm |archive-date=16 August 2019 |access-date=28 June 2020 |website=[[National Stock Exchange of India]]}}</ref><ref name="SGX-Derivatives">{{cite web |title=SGX Derivatives Products Nifty Indices Futures and Options Product Information |url=https://www2.sgx.com/derivatives/products/nifty?cc=IN#Product%20Information |url-status=live |archive-url=https://web.archive.org/web/20200805031352/https://www.sgx.com/derivatives/products/nifty?cc=IN#Product%20Information |archive-date=5 August 2020 |access-date=16 August 2019 |website=Singapore Exchange Ltd.}}</ref> NSE offers weekly as well as monthly expiry options.<ref>{{Cite web |date=April 2022 |title=WFE Derivatives Report 2021 |url=https://www.world-exchanges.org/storage/app/media/2021%20Annual%20Derivatives%20Report.pdf |url-status=unfit |archive-url=https://web.archive.org/web/20231004115815/https://www.world-exchanges.org/storage/app/media/2021%20Annual%20Derivatives%20Report.pdf |archive-date=4 October 2023 |website=[[World Federation of Exchanges]]}}</ref>
+
+NSE allows international traders to trade on the NIFTY 50 by [[GIFT Nifty|GIFT NIFTY]]. The same index had previously operated under the name SGX Nifty, and was traded on the [[Singapore Exchange]]. It was rebranded to GIFT Nifty on 3 July 2023; trading was then moved to the NSE International Exchange (NSEIX), situated in [[GIFT City]], Gandhinagar.<ref name=":2">{{Cite web |last=Bhadoria |first=Sharmila |date=2 July 2023 |title=Explained: SGX Nifty to become GIFT Nifty from tomorrow; what it means for India |url=https://www.livemint.com/market/stock-market-news/explained-sgx-nifty-to-become-gift-nifty-from-tomorrow-what-does-it-mean-india-gift-city-gandhinagar-gujarat-nse-ix-11688272033035.html |url-status=live |archive-url=https://web.archive.org/web/20230702054802/http://www.livemint.com/market/stock-market-news/explained-sgx-nifty-to-become-gift-nifty-from-tomorrow-what-does-it-mean-india-gift-city-gandhinagar-gujarat-nse-ix-11688272033035.html |archive-date=2 July 2023 |access-date=12 April 2024 |website=[[Mint (newspaper)|The Mint]] |language=en}}</ref><ref name=":1" /><ref name=":3">{{Cite news |last=Sharma |first=Ajaya |date=17 May 2023 |title=Shift of SGX Nifty to NSE-IFSC exchange to be a watershed moment in history of India: V Balasubramaniam |url=https://economictimes.indiatimes.com/markets/expert-view/shift-of-sgx-nifty-to-nse-ifsc-exchange-to-be-a-watershed-moment-in-history-of-india-v-balasubramaniam/articleshow/100300165.cms |url-status=live |archive-url=https://web.archive.org/web/20230721235140/https://economictimes.indiatimes.com/markets/expert-view/shift-of-sgx-nifty-to-nse-ifsc-exchange-to-be-a-watershed-moment-in-history-of-india-v-balasubramaniam/articleshow/100300165.cms |archive-date=21 July 2023 |access-date=12 April 2024 |work=The Economic Times |issn=0013-0389}}</ref> The CEO of NSEIX called it a watershed moment since it was the first time India got back an international contract which had previously been exported.<ref name=":3" /><ref name=":2" />
+
+==NIFTY Next 50==
+{{main|NIFTY Next 50}}
+NIFTY Next 50, also called NIFTY Junior, is an index of 50 companies whose free float market capitalisation comes after that of the companies in NIFTY 50. NIFTY Next 50 constituents are thus potential candidates for future inclusion in NIFTY 50.<ref>{{Cite web |date=28 March 2024 |title=Nifty Next 50 Factsheet - NSE Indices |url=https://www.niftyindices.com/Factsheet/ind_next50.pdf |url-status=live |archive-url=https://web.archive.org/web/20240412173338/https://www.niftyindices.com/Factsheet/ind_next50.pdf |archive-date=12 April 2024 |access-date=13 April 2024 |website=[[NSE Indices]]}}</ref>
+
+==See also==
+* [[GIFT Nifty]]
+* [[NSE Indices]]
+* [[BSE SENSEX]]
+* [[List of companies listed on the National Stock Exchange of India]]
+
+== Notes ==
+{{Notelist}}
+
+==References==
+{{reflist}}
+
+==External links==
+* [https://www.bloomberg.com/apps/quote?ticker=NIFTY:IND Bloomberg page for NIFTY:IND]
+*[https://www.nseindia.com/products/content/equities/indices/nifty_50.htm NSE official site]
+
+{{Stock Market Indices}}
+{{Nifty 200 companies}}
+{{India topics}}
+
+[[Category:NIFTY 50| ]]
+[[Category:Indian stock market indices]]
+[[Category:National Stock Exchange of India]]
+[[Category:1996 establishments in Maharashtra]]

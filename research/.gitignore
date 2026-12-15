@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# third-party price downloads (re-fetch with scripts/fetch_constituent_prices.py; hashes in docs/DATA_PROVENANCE.md)
+data/raw/yahoo/
+# regenerable derived data (deterministic from code + seeds + the files above)
+data/derived/

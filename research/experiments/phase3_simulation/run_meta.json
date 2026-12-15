@@ -1,0 +1,118 @@
+{
+ "config_file": "/home/vaishakh/Projects/PortfolyoIQ/research/configs/phase3_simulation.json",
+ "config": {
+  "experiment": "phase3_simulation",
+  "constituent_generator": {
+   "mode": "constituent",
+   "n_samples": 30000,
+   "seed": 20260804,
+   "horizon": 21,
+   "elapsed_range": [
+    5,
+    170
+   ],
+   "risk_aversion": 45.0,
+   "cost": 0.0035,
+   "cov_window": 126,
+   "cov_shrink": 0.3
+  },
+  "factor_dataset": "data/derived/dataset_v2_factor.csv.gz",
+  "dataset_out": "data/derived/dataset_v3_constituent.csv.gz",
+  "split": {
+   "train": [
+    "2011-01-01",
+    "2019-12-31"
+   ],
+   "validation": [
+    "2020-01-01",
+    "2022-12-31"
+   ],
+   "test": [
+    "2023-01-01",
+    "2026-12-31"
+   ],
+   "embargo": 10,
+   "purge": true
+  },
+  "costs": [
+   0.001,
+   0.002,
+   0.0035,
+   0.005
+  ],
+  "risk_aversions": [
+   0.0,
+   10.0,
+   25.0,
+   45.0,
+   75.0,
+   100.0
+  ],
+  "baseline": {
+   "risk_aversion": 45.0,
+   "cost": 0.0035
+  },
+  "C": 1.0,
+  "bootstrap": {
+   "n_boot": 500,
+   "seed": 20260804
+  }
+ },
+ "generator_config": {
+  "mode": "constituent",
+  "n_samples": 30000,
+  "seed": 20260804,
+  "horizon": 21,
+  "elapsed_range": [
+   5,
+   170
+  ],
+  "calendar_ratio": 1.4,
+  "basket_shares": {
+   "whole_universe": 0.1,
+   "broad": 0.22,
+   "mid": 0.22,
+   "single_sector": 0.16,
+   "focused": 0.18,
+   "dominant_position": 0.12
+  },
+  "selection_tilt": 0.0,
+  "risk_aversion": 45.0,
+  "cost": 0.0035,
+  "sector_shock_scale": 0.6,
+  "idio_shock_scale": 1.1,
+  "reversion_sensitivity": 0.07,
+  "reversion_clamp": [
+   -0.0945,
+   0.21
+  ],
+  "vol_pivot": 0.009,
+  "vol_scale": 0.005,
+  "dd_pivot": -0.05,
+  "dd_scale": 0.08,
+  "growth_floor": 0.01,
+  "cov_window": 126,
+  "cov_shrink": 0.3,
+  "date_range": [
+   null,
+   null
+  ],
+  "client": null
+ },
+ "dataset_sha256": "9e33f09fb509ff514a71055225e466765eb3de9fb96f9c54faac9c23c18c01f2",
+ "factor_dataset_sha256": "c34055d70e6b4be7bb9d0d2d1ac85ba79a6ab65185637be40cf20263ccfd0712",
+ "prices_sha256": "9aadeaf466d3d08c8f8c8be13bae7289a82fb52ac2b671e642a527e59747cc1d",
+ "membership_sha256": "07cab1bc1312709b807e2162f17cafdbed3dbbc8eff1208d5a3a6ecc4184bf0b",
+ "environment": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2",
+  "git_commit": "deadb708c7fe5309f2784a660ddf2c8e1dd63971",
+  "git_dirty": true,
+  "utc": "2026-12-15T07:07:02Z"
+ },
+ "runtime_s": 21.866040229797363
+}

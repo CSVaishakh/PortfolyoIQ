@@ -1,0 +1,25 @@
+{
+  "experiment": "phase1_temporal",
+  "generator": {
+    "mode": "factor",
+    "n_samples": 30000,
+    "seed": 20260804,
+    "horizon": 21,
+    "elapsed_range": [5, 170],
+    "risk_aversion": 45.0,
+    "cost": 0.0035
+  },
+  "split": {
+    "train": ["2011-01-01", "2019-12-31"],
+    "validation": ["2020-01-01", "2022-12-31"],
+    "test": ["2023-01-01", "2026-12-31"],
+    "embargo": 10,
+    "purge": true
+  },
+  "embargo_sensitivity": [0, 10, 21, 42],
+  "walk_forward_test_years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "model": {"C": 1.0, "threshold": 0.5},
+  "comparators_seed": 20260804,
+  "bootstrap": {"n_boot": 1000, "seed": 20260804},
+  "dataset_out": "data/derived/dataset_v2_factor.csv.gz"
+}

@@ -1,0 +1,1306 @@
+{
+ "universe": {
+  "symbols_with_prices": 87,
+  "symbols_missing": [
+   "CAIRN",
+   "HDFC",
+   "IDFC",
+   "JPASSOCIAT",
+   "RANBAXY",
+   "RELCAPITAL",
+   "STER"
+  ],
+  "eligible_members_per_session": {
+   "min": 43,
+   "mean": 48.205002718868954
+  }
+ },
+ "modes": {
+  "factor": {
+   "rows": 30000,
+   "positive_rate": 0.5722666666666667,
+   "split": {
+    "train": 15986,
+    "validation": 6155,
+    "test": 7278
+   },
+   "positive_rate_by_partition": {
+    "train": 0.5688727636682097,
+    "validation": 0.6196588139723802,
+    "test": 0.5401209123385545
+   },
+   "validation": {
+    "n": 6155,
+    "positive_rate": 0.6196588139723802,
+    "auc": 0.6542596835732111,
+    "pr_auc": 0.7342652901113271,
+    "accuracy": 0.6469536961819659,
+    "precision": 0.6601600624634003,
+    "recall": 0.8867330886208705,
+    "f1": 0.7568535302674275,
+    "mcc": 0.1858778953114697,
+    "balanced_accuracy": 0.5715169074031307,
+    "brier": 0.22465858924925636,
+    "ece": 0.05429356552439738
+   },
+   "test": {
+    "n": 7278,
+    "positive_rate": 0.5401209123385545,
+    "auc": 0.6337908241941947,
+    "pr_auc": 0.6692513298389211,
+    "accuracy": 0.5983786754602913,
+    "precision": 0.6186440677966102,
+    "recall": 0.668532180106843,
+    "f1": 0.6426213473529772,
+    "mcc": 0.18655262154542307,
+    "balanced_accuracy": 0.5922583219028389,
+    "brier": 0.2348014969188961,
+    "ece": 0.013106123074007832
+   },
+   "test_auc_block_bootstrap_by_date": {
+    "n_groups": 850,
+    "n_boot": 500,
+    "auc_mean": 0.6339619802651039,
+    "auc_ci95": [
+     0.6199832018999137,
+     0.648615164775183
+    ]
+   },
+   "coef": [
+    0.019875127579346796,
+    0.03155549798352729,
+    -0.15702570024329623,
+    0.058638866012518616,
+    0.6026932644630911,
+    0.06968464906212482,
+    0.03556208882207917,
+    -0.02595535806671553,
+    0.10033874809780972,
+    0.13734070783992358,
+    -0.16003457304177438,
+    -0.08959816870791346
+   ],
+   "intercept": 0.3055773877116456,
+   "scaler_mean": [
+    12.831727761791567,
+    0.2711722207359124,
+    0.5290386006532147,
+    0.4013371514478229,
+    0.05087608804318545,
+    0.008920721731371732,
+    0.47709455844805837,
+    122.11097210058801,
+    0.014387796960304802,
+    0.008487037625207576,
+    -0.037911887813988084,
+    0.6911672713624422
+   ],
+   "scaler_std": [
+    10.059784221404353,
+    0.22773752921037196,
+    0.31399633493762236,
+    0.3391310291027784,
+    0.09252954700186952,
+    0.009482387780893786,
+    0.29157417334034036,
+    67.60232159932254,
+    0.04660607141707037,
+    0.0026395476085806493,
+    0.036413004297283495,
+    0.4620119850825091
+   ],
+   "rule_label_test_auc": 0.9845067599884133,
+   "degeneracy_gap": 0.35071593579421856,
+   "feature_means": {
+    "num_stocks": 12.8839,
+    "max_stock_weight": 0.27287071353920467,
+    "top3_concentration": 0.5298998792123347,
+    "total_weight_drift": 0.4067164529474663,
+    "portfolio_return": 0.05516088956012254,
+    "portfolio_volatility": 0.01096330183740343,
+    "sector_concentration": 0.47810906421800625,
+    "days_since_last_rebalance": 122.33603333333333,
+    "market_return_30d": 0.014354827461249678,
+    "market_volatility_30d": 0.008903086003465592,
+    "market_drawdown_90d": -0.04127586230248863,
+    "market_trend": 0.674
+   },
+   "feature_stds": {
+    "num_stocks": 10.115052518730028,
+    "max_stock_weight": 0.229734127735212,
+    "top3_concentration": 0.3145953710106165,
+    "total_weight_drift": 0.34215805588646175,
+    "portfolio_return": 0.10875266966628377,
+    "portfolio_volatility": 0.01743297495597297,
+    "sector_concentration": 0.29156146657436105,
+    "days_since_last_rebalance": 67.57705464824745,
+    "market_return_30d": 0.05470102462161339,
+    "market_volatility_30d": 0.004508076405050452,
+    "market_drawdown_90d": 0.047501071251164796,
+    "market_trend": 0.4687472666586974
+   },
+   "ce_component_means": {
+    "ce_return_gain": 0.0008133536783523484,
+    "ce_variance_gain": 2.5631167755214625e-07,
+    "turnover_l1": 0.07111710696600149
+   }
+  },
+  "constituent": {
+   "rows": 30000,
+   "positive_rate": 0.4656,
+   "split": {
+    "train": 16109,
+    "validation": 6112,
+    "test": 7250
+   },
+   "positive_rate_by_partition": {
+    "train": 0.4293872990253895,
+    "validation": 0.5608638743455497,
+    "test": 0.46441379310344827
+   },
+   "validation": {
+    "n": 6112,
+    "positive_rate": 0.5608638743455497,
+    "auc": 0.7571556107587727,
+    "pr_auc": 0.774076207624538,
+    "accuracy": 0.6865183246073299,
+    "precision": 0.7585499316005472,
+    "recall": 0.647024504084014,
+    "f1": 0.6983627204030227,
+    "mcc": 0.381484810737524,
+    "balanced_accuracy": 0.6919921328169698,
+    "brier": 0.20389139257760583,
+    "ece": 0.07959599182006791
+   },
+   "test": {
+    "n": 7250,
+    "positive_rate": 0.46441379310344827,
+    "auc": 0.6237820062182668,
+    "pr_auc": 0.589711411999415,
+    "accuracy": 0.5991724137931035,
+    "precision": 0.5874099355328024,
+    "recall": 0.46005346005346004,
+    "f1": 0.5159893404397069,
+    "mcc": 0.18646081640741935,
+    "balanced_accuracy": 0.5899288675492642,
+    "brier": 0.23995387328213705,
+    "ece": 0.034775575174909513
+   },
+   "test_auc_block_bootstrap_by_date": {
+    "n_groups": 851,
+    "n_boot": 500,
+    "auc_mean": 0.6238813298448498,
+    "auc_ci95": [
+     0.6060984087391682,
+     0.6395104738911008
+    ]
+   },
+   "coef": [
+    -0.009389652174649788,
+    0.0812217564769866,
+    0.018713701897026053,
+    -0.014452694656788785,
+    0.8992655488224033,
+    -0.1506393977198884,
+    0.07212163633486908,
+    -0.3184672691003871,
+    -0.0005631734186170554,
+    -0.009228293205163562,
+    -0.05099204079267144,
+    -0.015288768705130887
+   ],
+   "intercept": -0.3113814317313935,
+   "scaler_mean": [
+    12.804208827363585,
+    0.2721589339182313,
+    0.528937732363482,
+    0.4149366291602112,
+    0.055687326720981555,
+    0.017236069095121955,
+    0.46003896382661386,
+    123.30119808802533,
+    0.014200201101873061,
+    0.008515124409943129,
+    -0.03839748060869132,
+    0.6817307095412503
+   ],
+   "scaler_std": [
+    9.858696478080413,
+    0.22762171446858626,
+    0.308544837934613,
+    0.337985387302614,
+    0.12039982075731895,
+    0.020188741023535097,
+    0.3019199009042467,
+    67.04850986195228,
+    0.046973829518907044,
+    0.0026402628576624745,
+    0.03676608507954805,
+    0.4658046255777651
+   ],
+   "rule_label_test_auc": 0.9866856680161943,
+   "degeneracy_gap": 0.36290366179792743,
+   "feature_means": {
+    "num_stocks": 12.824066666666667,
+    "max_stock_weight": 0.27197761990345287,
+    "top3_concentration": 0.5293131005078213,
+    "total_weight_drift": 0.4146172103274827,
+    "portfolio_return": 0.06817665020647433,
+    "portfolio_volatility": 0.018917588021587953,
+    "sector_concentration": 0.4649045528137193,
+    "days_since_last_rebalance": 122.94956666666667,
+    "market_return_30d": 0.014418587434028863,
+    "market_volatility_30d": 0.00889729696323468,
+    "market_drawdown_90d": -0.04130481978440642,
+    "market_trend": 0.6700666666666667
+   },
+   "feature_stds": {
+    "num_stocks": 9.91103328596749,
+    "max_stock_weight": 0.2267195247065767,
+    "top3_concentration": 0.30823756560247506,
+    "total_weight_drift": 0.33703100430689653,
+    "portfolio_return": 0.14059763334785505,
+    "portfolio_volatility": 0.027197729036088535,
+    "sector_concentration": 0.30067677556421857,
+    "days_since_last_rebalance": 67.04753654295502,
+    "market_return_30d": 0.05477332337826078,
+    "market_volatility_30d": 0.004458394510088682,
+    "market_drawdown_90d": 0.047020703186874964,
+    "market_trend": 0.4701886099097774
+   },
+   "ce_component_means": {
+    "ce_return_gain": 0.0002939420854723229,
+    "ce_variance_gain": -5.047248369878223e-05,
+    "turnover_l1": 0.08921252037092542
+   }
+  }
+ },
+ "sensitivity": [
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.5483666666666667,
+   "positive_rate_train": 0.5432878768922808,
+   "positive_rate_test": 0.540945314646881,
+   "test_auc": 0.5960857464965454,
+   "test_mcc": 0.13519527299157913,
+   "test_brier": 0.24061777611008694,
+   "test_ece": 0.022005535785726494,
+   "val_auc": 0.6452686734517854,
+   "predicted_rebalance_rate_test": 0.5350370981038747,
+   "agreement_with_baseline_label": 0.7295666666666667
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.5273,
+   "positive_rate_train": 0.5224571500062555,
+   "positive_rate_test": 0.5156636438582028,
+   "test_auc": 0.6024800963012097,
+   "test_mcc": 0.17366155239536096,
+   "test_brier": 0.24094959450310688,
+   "test_ece": 0.02041793360754424,
+   "val_auc": 0.6521892904007074,
+   "predicted_rebalance_rate_test": 0.4615278922780984,
+   "agreement_with_baseline_label": 0.7255666666666667
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4944,
+   "positive_rate_train": 0.49011635180783186,
+   "positive_rate_test": 0.4758175322890904,
+   "test_auc": 0.6110499725803845,
+   "test_mcc": 0.1827914259307971,
+   "test_brier": 0.23948215694473393,
+   "test_ece": 0.016930742745936585,
+   "val_auc": 0.6644449873001453,
+   "predicted_rebalance_rate_test": 0.35737840065952187,
+   "agreement_with_baseline_label": 0.7146
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.46126666666666666,
+   "positive_rate_train": 0.457212560990867,
+   "positive_rate_test": 0.437757625721352,
+   "test_auc": 0.6231464453170303,
+   "test_mcc": 0.19265206148881392,
+   "test_brier": 0.23470248486963805,
+   "test_ece": 0.012568791345715721,
+   "val_auc": 0.6733143721718238,
+   "predicted_rebalance_rate_test": 0.2798845836768343,
+   "agreement_with_baseline_label": 0.7025333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.5728333333333333,
+   "positive_rate_train": 0.5698110846991117,
+   "positive_rate_test": 0.5568837592745259,
+   "test_auc": 0.5850272264587242,
+   "test_mcc": 0.08763922759823294,
+   "test_brier": 0.2414038392823136,
+   "test_ece": 0.022767146430573162,
+   "val_auc": 0.6232381134471014,
+   "predicted_rebalance_rate_test": 0.6823303105248695,
+   "agreement_with_baseline_label": 0.8103666666666667
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.5516,
+   "positive_rate_train": 0.547854372576004,
+   "positive_rate_test": 0.5309150865622424,
+   "test_auc": 0.5887057282096252,
+   "test_mcc": 0.1229144066387193,
+   "test_brier": 0.24305754065039423,
+   "test_ece": 0.015033109670677608,
+   "val_auc": 0.6258884497608573,
+   "predicted_rebalance_rate_test": 0.5714482000549601,
+   "agreement_with_baseline_label": 0.8071333333333334
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.5182333333333333,
+   "positive_rate_train": 0.5147003628174652,
+   "positive_rate_test": 0.4932673811486672,
+   "test_auc": 0.5951252726602578,
+   "test_mcc": 0.1478329409542833,
+   "test_brier": 0.2431805318472713,
+   "test_ece": 0.01199109585350116,
+   "val_auc": 0.6328166371871147,
+   "predicted_rebalance_rate_test": 0.42236878263259137,
+   "agreement_with_baseline_label": 0.7994333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.48756666666666665,
+   "positive_rate_train": 0.48486175403478043,
+   "positive_rate_test": 0.4569936795823028,
+   "test_auc": 0.6045173622860982,
+   "test_mcc": 0.15599341704174072,
+   "test_brier": 0.2399820768436426,
+   "test_ece": 0.009980689325382961,
+   "val_auc": 0.6413021079708757,
+   "predicted_rebalance_rate_test": 0.31629568562791976,
+   "agreement_with_baseline_label": 0.7885666666666666
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.5947666666666667,
+   "positive_rate_train": 0.5905792568497436,
+   "positive_rate_test": 0.5761198131354768,
+   "test_auc": 0.5926187081115744,
+   "test_mcc": 0.09497138449388781,
+   "test_brier": 0.2381663235017152,
+   "test_ece": 0.019647341620691733,
+   "val_auc": 0.6261235667468315,
+   "predicted_rebalance_rate_test": 0.7460840890354493,
+   "agreement_with_baseline_label": 0.9085666666666666
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.5745333333333333,
+   "positive_rate_train": 0.570123858376079,
+   "positive_rate_test": 0.5523495465787304,
+   "test_auc": 0.5942943355658784,
+   "test_mcc": 0.12071551304502723,
+   "test_brier": 0.24070041547751783,
+   "test_ece": 0.015069536234439303,
+   "val_auc": 0.6284620621263552,
+   "predicted_rebalance_rate_test": 0.6499038197306952,
+   "agreement_with_baseline_label": 0.9092666666666667
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.5457333333333333,
+   "positive_rate_train": 0.5419116727136244,
+   "positive_rate_test": 0.5159384446276449,
+   "test_auc": 0.5991154947911254,
+   "test_mcc": 0.14473108682690866,
+   "test_brier": 0.24211661172755816,
+   "test_ece": 0.013174883975368774,
+   "val_auc": 0.6297597681349629,
+   "predicted_rebalance_rate_test": 0.5219840615553724,
+   "agreement_with_baseline_label": 0.9055333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.516,
+   "positive_rate_train": 0.5126986112848743,
+   "positive_rate_test": 0.4793899422918384,
+   "test_auc": 0.6042793620276704,
+   "test_mcc": 0.15736759071139406,
+   "test_brier": 0.24085556490757698,
+   "test_ece": 0.011891548677972583,
+   "val_auc": 0.6319945661549078,
+   "predicted_rebalance_rate_test": 0.39337730145644406,
+   "agreement_with_baseline_label": 0.893
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.6129333333333333,
+   "positive_rate_train": 0.6104091079694733,
+   "positive_rate_test": 0.5915086562242374,
+   "test_auc": 0.6372127310720995,
+   "test_mcc": 0.16355915736913998,
+   "test_brier": 0.2281729690308404,
+   "test_ece": 0.009735977956725081,
+   "val_auc": 0.6604676486947956,
+   "predicted_rebalance_rate_test": 0.7715031602088486,
+   "agreement_with_baseline_label": 0.9593333333333334
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.5972666666666666,
+   "positive_rate_train": 0.5950206430626799,
+   "positive_rate_test": 0.5706237977466337,
+   "test_auc": 0.6368935420178186,
+   "test_mcc": 0.1675881771175798,
+   "test_brier": 0.23130475480517257,
+   "test_ece": 0.01663612021388813,
+   "val_auc": 0.6574010428552752,
+   "predicted_rebalance_rate_test": 0.7062379774663369,
+   "agreement_with_baseline_label": 0.975
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.5722666666666667,
+   "positive_rate_train": 0.5688727636682097,
+   "positive_rate_test": 0.5401209123385545,
+   "test_auc": 0.6337908241941947,
+   "test_mcc": 0.18655262154542307,
+   "test_brier": 0.2348014969188961,
+   "test_ece": 0.013106123074007832,
+   "val_auc": 0.6542596835732111,
+   "predicted_rebalance_rate_test": 0.5836768342951361,
+   "agreement_with_baseline_label": 1.0
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.5480333333333334,
+   "positive_rate_train": 0.5444764168647567,
+   "positive_rate_test": 0.510717230008244,
+   "test_auc": 0.6360092373685966,
+   "test_mcc": 0.20478150101700765,
+   "test_brier": 0.23575201525892167,
+   "test_ece": 0.01609949691309014,
+   "val_auc": 0.6513036691222491,
+   "predicted_rebalance_rate_test": 0.478565539983512,
+   "agreement_with_baseline_label": 0.9757666666666667
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.6256666666666667,
+   "positive_rate_train": 0.6245464781683974,
+   "positive_rate_test": 0.6041494916185766,
+   "test_auc": 0.6901753009629092,
+   "test_mcc": 0.23671201850038426,
+   "test_brier": 0.21484247544531568,
+   "test_ece": 0.022558958726066666,
+   "val_auc": 0.6998792722830022,
+   "predicted_rebalance_rate_test": 0.7761747732893652,
+   "agreement_with_baseline_label": 0.9039333333333334
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.6134,
+   "positive_rate_train": 0.6126610784436382,
+   "positive_rate_test": 0.5883484473756526,
+   "test_auc": 0.6851404394712177,
+   "test_mcc": 0.24325726981275778,
+   "test_brier": 0.21863162872100797,
+   "test_ece": 0.02163155231949207,
+   "val_auc": 0.6954403092724021,
+   "predicted_rebalance_rate_test": 0.7463588898048914,
+   "agreement_with_baseline_label": 0.9101333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.5954,
+   "positive_rate_train": 0.5956461904166145,
+   "positive_rate_test": 0.5645781808189063,
+   "test_auc": 0.681898542409465,
+   "test_mcc": 0.2499482976654277,
+   "test_brier": 0.22240769590920917,
+   "test_ece": 0.0224962017076781,
+   "val_auc": 0.6897824926307693,
+   "predicted_rebalance_rate_test": 0.6813685078318219,
+   "agreement_with_baseline_label": 0.917
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.5763666666666667,
+   "positive_rate_train": 0.5761916677092456,
+   "positive_rate_test": 0.5406705138774388,
+   "test_auc": 0.681303913694758,
+   "test_mcc": 0.26006959265376955,
+   "test_brier": 0.2246640116401429,
+   "test_ece": 0.022128610370918414,
+   "val_auc": 0.6877621635591026,
+   "predicted_rebalance_rate_test": 0.5981038746908491,
+   "agreement_with_baseline_label": 0.9207
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.6299666666666667,
+   "positive_rate_train": 0.6298010759414487,
+   "positive_rate_test": 0.6082715031602088,
+   "test_auc": 0.7067491130325955,
+   "test_mcc": 0.26026888932657827,
+   "test_brier": 0.21002558497451757,
+   "test_ece": 0.03071576946276085,
+   "val_auc": 0.719186172849209,
+   "predicted_rebalance_rate_test": 0.7760373729046441,
+   "agreement_with_baseline_label": 0.8690333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.6209,
+   "positive_rate_train": 0.620105091955461,
+   "positive_rate_test": 0.5965924704589173,
+   "test_auc": 0.7055582034422039,
+   "test_mcc": 0.26762220511900614,
+   "test_brier": 0.21229633211389043,
+   "test_ece": 0.0332144352510098,
+   "val_auc": 0.7181092076843876,
+   "predicted_rebalance_rate_test": 0.7533663094256664,
+   "agreement_with_baseline_label": 0.8707
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.6067333333333333,
+   "positive_rate_train": 0.60584261228575,
+   "positive_rate_test": 0.5773564165979664,
+   "test_auc": 0.7027249238550718,
+   "test_mcc": 0.2816975623845767,
+   "test_brier": 0.2158031341222958,
+   "test_ece": 0.030460999395402127,
+   "val_auc": 0.7127018083156442,
+   "predicted_rebalance_rate_test": 0.7124209947787854,
+   "agreement_with_baseline_label": 0.8759333333333333
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.5906666666666667,
+   "positive_rate_train": 0.5904541473789566,
+   "positive_rate_test": 0.5568837592745259,
+   "test_auc": 0.7014055240925948,
+   "test_mcc": 0.2921112376374357,
+   "test_brier": 0.2185948476426118,
+   "test_ece": 0.031224325550400098,
+   "val_auc": 0.7074545653547234,
+   "predicted_rebalance_rate_test": 0.6596592470458917,
+   "agreement_with_baseline_label": 0.8792
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.5069,
+   "positive_rate_train": 0.5058662859271215,
+   "positive_rate_test": 0.5017931034482759,
+   "test_auc": 0.5189638776614753,
+   "test_mcc": 0.03470046860578106,
+   "test_brier": 0.2510203896272435,
+   "test_ece": 0.032056885116144136,
+   "val_auc": 0.5470765283455152,
+   "predicted_rebalance_rate_test": 0.3491034482758621,
+   "agreement_with_baseline_label": 0.6910333333333334
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.49323333333333336,
+   "positive_rate_train": 0.4940095598733627,
+   "positive_rate_test": 0.4856551724137931,
+   "test_auc": 0.5188527114141569,
+   "test_mcc": 0.045793994748100135,
+   "test_brier": 0.25079518600812983,
+   "test_ece": 0.024922842920429136,
+   "val_auc": 0.5472307210123322,
+   "predicted_rebalance_rate_test": 0.2746206896551724,
+   "agreement_with_baseline_label": 0.6915
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4733,
+   "positive_rate_train": 0.4758209696442982,
+   "positive_rate_test": 0.4630344827586207,
+   "test_auc": 0.5272654316184018,
+   "test_mcc": 0.05329311479634423,
+   "test_brier": 0.24882485676933255,
+   "test_ece": 0.017516014010898796,
+   "val_auc": 0.5520964691046658,
+   "predicted_rebalance_rate_test": 0.1870344827586207,
+   "agreement_with_baseline_label": 0.6908333333333333
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.4555666666666667,
+   "positive_rate_train": 0.4582531504128127,
+   "positive_rate_test": 0.44510344827586207,
+   "test_auc": 0.5346552026806507,
+   "test_mcc": 0.04753779633548956,
+   "test_brier": 0.24653220841467643,
+   "test_ece": 0.017069160509446988,
+   "val_auc": 0.5588245521806455,
+   "predicted_rebalance_rate_test": 0.1317241379310345,
+   "agreement_with_baseline_label": 0.6908333333333333
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.5023666666666666,
+   "positive_rate_train": 0.48879508349369916,
+   "positive_rate_test": 0.5013793103448276,
+   "test_auc": 0.5368338784028797,
+   "test_mcc": 0.06902216214520257,
+   "test_brier": 0.25157571644801074,
+   "test_ece": 0.03473066828943318,
+   "val_auc": 0.6062968300146734,
+   "predicted_rebalance_rate_test": 0.3835862068965517,
+   "agreement_with_baseline_label": 0.8107666666666666
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.48946666666666666,
+   "positive_rate_train": 0.4770625116394562,
+   "positive_rate_test": 0.48413793103448277,
+   "test_auc": 0.5333545104133339,
+   "test_mcc": 0.07538170988603975,
+   "test_brier": 0.25161003520295777,
+   "test_ece": 0.03787001664981566,
+   "val_auc": 0.6068592002675259,
+   "predicted_rebalance_rate_test": 0.32841379310344826,
+   "agreement_with_baseline_label": 0.8122
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4710666666666667,
+   "positive_rate_train": 0.4604879260040971,
+   "positive_rate_test": 0.4616551724137931,
+   "test_auc": 0.5327661583663781,
+   "test_mcc": 0.07546105333474933,
+   "test_brier": 0.25030403632271525,
+   "test_ece": 0.040431802943143365,
+   "val_auc": 0.6092870786807569,
+   "predicted_rebalance_rate_test": 0.25489655172413794,
+   "agreement_with_baseline_label": 0.8122666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.4530666666666667,
+   "positive_rate_train": 0.4440995716680117,
+   "positive_rate_test": 0.44248275862068964,
+   "test_auc": 0.5337606935160861,
+   "test_mcc": 0.08220086292114753,
+   "test_brier": 0.24832350188864208,
+   "test_ece": 0.04249028854087889,
+   "val_auc": 0.6099244336594537,
+   "predicted_rebalance_rate_test": 0.2,
+   "agreement_with_baseline_label": 0.8115333333333333
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.49423333333333336,
+   "positive_rate_train": 0.4667577130796449,
+   "positive_rate_test": 0.5,
+   "test_auc": 0.5855847800237812,
+   "test_mcc": 0.13385768605386378,
+   "test_brier": 0.2472079130565207,
+   "test_ece": 0.03436151484547451,
+   "val_auc": 0.7119564149012415,
+   "predicted_rebalance_rate_test": 0.4267586206896552,
+   "agreement_with_baseline_label": 0.9196333333333333
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.48473333333333335,
+   "positive_rate_train": 0.4589980756099075,
+   "positive_rate_test": 0.4863448275862069,
+   "test_auc": 0.5871251491909419,
+   "test_mcc": 0.13806893300163883,
+   "test_brier": 0.2464325611657586,
+   "test_ece": 0.03649101525283967,
+   "val_auc": 0.7118543151330037,
+   "predicted_rebalance_rate_test": 0.3993103448275862,
+   "agreement_with_baseline_label": 0.9208
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4689333333333333,
+   "positive_rate_train": 0.44329256937115896,
+   "positive_rate_test": 0.46648275862068966,
+   "test_auc": 0.5887532205599693,
+   "test_mcc": 0.14560560543237777,
+   "test_brier": 0.24499238399559356,
+   "test_ece": 0.034814731146398936,
+   "val_auc": 0.7107560509015408,
+   "predicted_rebalance_rate_test": 0.3376551724137931,
+   "agreement_with_baseline_label": 0.9208
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.4533333333333333,
+   "positive_rate_train": 0.42907691352660005,
+   "positive_rate_test": 0.44551724137931037,
+   "test_auc": 0.5901070498898695,
+   "test_mcc": 0.14870195573599904,
+   "test_brier": 0.2427580622862848,
+   "test_ece": 0.03516259314581772,
+   "val_auc": 0.7098060409161837,
+   "predicted_rebalance_rate_test": 0.2906206896551724,
+   "agreement_with_baseline_label": 0.9213333333333333
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.48593333333333333,
+   "positive_rate_train": 0.44844496865106465,
+   "positive_rate_test": 0.49351724137931036,
+   "test_auc": 0.6203658036098111,
+   "test_mcc": 0.19050362197275636,
+   "test_brier": 0.24249248945048416,
+   "test_ece": 0.03992603982810511,
+   "val_auc": 0.7602033758632122,
+   "predicted_rebalance_rate_test": 0.4377931034482759,
+   "agreement_with_baseline_label": 0.9796666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.47813333333333335,
+   "positive_rate_train": 0.440809485380843,
+   "positive_rate_test": 0.4820689655172414,
+   "test_auc": 0.6212355104972102,
+   "test_mcc": 0.19155401371815178,
+   "test_brier": 0.24183902237692043,
+   "test_ece": 0.038284327776126705,
+   "val_auc": 0.7597817092376924,
+   "predicted_rebalance_rate_test": 0.40551724137931033,
+   "agreement_with_baseline_label": 0.9874666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4656,
+   "positive_rate_train": 0.4293872990253895,
+   "positive_rate_test": 0.46441379310344827,
+   "test_auc": 0.6237820062182668,
+   "test_mcc": 0.18646081640741935,
+   "test_brier": 0.23995387328213705,
+   "test_ece": 0.034775575174909513,
+   "val_auc": 0.7571556107587727,
+   "predicted_rebalance_rate_test": 0.3637241379310345,
+   "agreement_with_baseline_label": 1.0
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.45436666666666664,
+   "positive_rate_train": 0.41995157986218884,
+   "positive_rate_test": 0.44841379310344825,
+   "test_auc": 0.6238340575608375,
+   "test_mcc": 0.1822973271141024,
+   "test_brier": 0.23845487888915648,
+   "test_ece": 0.035459695190427125,
+   "val_auc": 0.758069292495522,
+   "predicted_rebalance_rate_test": 0.33806896551724136,
+   "agreement_with_baseline_label": 0.9887666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.4779333333333333,
+   "positive_rate_train": 0.4323049227140108,
+   "positive_rate_test": 0.4929655172413793,
+   "test_auc": 0.6481936705245781,
+   "test_mcc": 0.22588635300732562,
+   "test_brier": 0.2366593913763791,
+   "test_ece": 0.04668460215389735,
+   "val_auc": 0.7771725956268796,
+   "predicted_rebalance_rate_test": 0.41779310344827586,
+   "agreement_with_baseline_label": 0.9386666666666666
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.47246666666666665,
+   "positive_rate_train": 0.42777329443168416,
+   "positive_rate_test": 0.4844137931034483,
+   "test_auc": 0.6493471592010149,
+   "test_mcc": 0.22797644227124592,
+   "test_brier": 0.23590871104417643,
+   "test_ece": 0.043856311266462854,
+   "val_auc": 0.77598629714422,
+   "predicted_rebalance_rate_test": 0.4006896551724138,
+   "agreement_with_baseline_label": 0.94
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4651,
+   "positive_rate_train": 0.4216276615556521,
+   "positive_rate_test": 0.4726896551724138,
+   "test_auc": 0.6521997880993214,
+   "test_mcc": 0.224965395524615,
+   "test_brier": 0.23430283534949495,
+   "test_ece": 0.03874132629092349,
+   "val_auc": 0.7757054626799368,
+   "predicted_rebalance_rate_test": 0.3795862068965517,
+   "agreement_with_baseline_label": 0.9409666666666666
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.45626666666666665,
+   "positive_rate_train": 0.413681792786641,
+   "positive_rate_test": 0.45848275862068966,
+   "test_auc": 0.6580314335054096,
+   "test_mcc": 0.22699805464197778,
+   "test_brier": 0.23145153268717816,
+   "test_ece": 0.03563783775031352,
+   "val_auc": 0.7745409545142127,
+   "predicted_rebalance_rate_test": 0.35572413793103447,
+   "agreement_with_baseline_label": 0.9396
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.001,
+   "positive_rate_all": 0.4755,
+   "positive_rate_train": 0.42808367993047364,
+   "positive_rate_test": 0.49117241379310345,
+   "test_auc": 0.6669442894694634,
+   "test_mcc": 0.2510267120841443,
+   "test_brier": 0.23124119796079623,
+   "test_ece": 0.04577376764067441,
+   "val_auc": 0.7811362611080007,
+   "predicted_rebalance_rate_test": 0.412551724137931,
+   "agreement_with_baseline_label": 0.9123
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.002,
+   "positive_rate_all": 0.4707,
+   "positive_rate_train": 0.4240486684462102,
+   "positive_rate_test": 0.48344827586206895,
+   "test_auc": 0.6688929223748641,
+   "test_mcc": 0.25056904376796474,
+   "test_brier": 0.23031592078272128,
+   "test_ece": 0.04201840056327256,
+   "val_auc": 0.781079457772166,
+   "predicted_rebalance_rate_test": 0.39655172413793105,
+   "agreement_with_baseline_label": 0.9131666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.0035,
+   "positive_rate_all": 0.4643,
+   "positive_rate_train": 0.4185238065677572,
+   "positive_rate_test": 0.4726896551724138,
+   "test_auc": 0.6709491283426432,
+   "test_mcc": 0.2514192904915031,
+   "test_brier": 0.22890683199664455,
+   "test_ece": 0.03950097139668639,
+   "val_auc": 0.7802714942025815,
+   "predicted_rebalance_rate_test": 0.38082758620689655,
+   "agreement_with_baseline_label": 0.9141666666666667
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.005,
+   "positive_rate_all": 0.45753333333333335,
+   "positive_rate_train": 0.41275063629027253,
+   "positive_rate_test": 0.4623448275862069,
+   "test_auc": 0.6728152005005932,
+   "test_mcc": 0.2534967813577241,
+   "test_brier": 0.22769022197718564,
+   "test_ece": 0.035484614309316154,
+   "val_auc": 0.7803356846049957,
+   "predicted_rebalance_rate_test": 0.36482758620689654,
+   "agreement_with_baseline_label": 0.9143333333333333
+  }
+ ],
+ "transfer": [
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.49653997482194306
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.4979467206376742
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.49318733255395275
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 0.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.48948555477624184
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.5349101918953708
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.5348317608289337
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.5379337639502353
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 10.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.539509288856537
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.5870903926085036
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.589490698746904
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.591746608647076
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 25.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.5898933124737469
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.6334922158505137
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6356439007946063
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6337908241941947
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 45.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.6348789312249397
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.670262936050952
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6694551945019016
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6706955408322948
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 75.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.6717677819456993
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.6775536456917498
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6795647073072468
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6808548037995406
+  },
+  {
+   "mode": "factor",
+   "risk_aversion": 100.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.6814928553258472
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.45165624389290604
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.45059543516588857
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.4513726240073592
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 0.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.45263279680726437
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.5184861335448926
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.5169484437131496
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.517589259899133
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 10.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.5184434232331098
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.5771587728894173
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.5790590902749133
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.5810783043266345
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 25.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.5826953467954346
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.6210493715528569
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6216284629554489
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6237820062182668
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 45.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.6237457549561183
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.6539168295019099
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6549524156876798
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6574283049144058
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 75.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.662317019493604
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.001,
+   "baseline_model_auc_on_these_labels": 0.6737696083950334
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.002,
+   "baseline_model_auc_on_these_labels": 0.6752622326678082
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.0035,
+   "baseline_model_auc_on_these_labels": 0.6771949393886358
+  },
+  {
+   "mode": "constituent",
+   "risk_aversion": 100.0,
+   "cost": 0.005,
+   "baseline_model_auc_on_these_labels": 0.6784016434595307
+  }
+ ],
+ "cross_mode": {
+  "factor_model_on_constituent_test": {
+   "n": 7250,
+   "positive_rate": 0.46441379310344827,
+   "auc": 0.6130311767705535,
+   "pr_auc": 0.5769162748146592,
+   "accuracy": 0.5550344827586207,
+   "precision": 0.5142395475661482,
+   "recall": 0.7561627561627562,
+   "f1": 0.612166386150517,
+   "mcc": 0.14661000688882198,
+   "balanced_accuracy": 0.568398143468965,
+   "brier": 0.25446417971489943,
+   "ece": 0.11749745705503048
+  }
+ }
+}

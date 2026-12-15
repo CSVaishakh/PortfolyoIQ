@@ -1,0 +1,98 @@
+[    10s] iid seed 1 done
+[    12s] iid seed 2 done
+[    14s] iid seed 3 done
+[    16s] profile seed 1 done
+[    18s] profile seed 2 done
+[    21s] profile seed 3 done
+[    23s] dirichlet_0.1 seed 1 done
+[    25s] dirichlet_0.1 seed 2 done
+[    27s] dirichlet_0.1 seed 3 done
+[    30s] dirichlet_0.5 seed 1 done
+[    32s] dirichlet_0.5 seed 2 done
+[    34s] dirichlet_0.5 seed 3 done
+[    36s] dirichlet_1.0 seed 1 done
+[    38s] dirichlet_1.0 seed 2 done
+[    41s] dirichlet_1.0 seed 3 done
+[    43s] dirichlet_10.0 seed 1 done
+[    45s] dirichlet_10.0 seed 2 done
+[    47s] dirichlet_10.0 seed 3 done
+[    70s] sweeps iid seed 1 done
+[    94s] sweeps iid seed 2 done
+[   118s] sweeps iid seed 3 done
+[   142s] sweeps profile seed 1 done
+[   166s] sweeps profile seed 2 done
+[   190s] sweeps profile seed 3 done
+{
+ "iid/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "iid/local": {
+  "auc": 0.6201,
+  "mcc": 0.1705
+ },
+ "iid/fedavg": {
+  "auc": 0.6241,
+  "mcc": 0.1771
+ },
+ "profile/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "profile/local": {
+  "auc": 0.6009,
+  "mcc": 0.1397
+ },
+ "profile/fedavg": {
+  "auc": 0.624,
+  "mcc": 0.1766
+ },
+ "dirichlet_0.1/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "dirichlet_0.1/local": {
+  "auc": 0.5286,
+  "mcc": 0.0285
+ },
+ "dirichlet_0.1/fedavg": {
+  "auc": 0.6101,
+  "mcc": 0.1468
+ },
+ "dirichlet_0.5/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "dirichlet_0.5/local": {
+  "auc": 0.5449,
+  "mcc": 0.0628
+ },
+ "dirichlet_0.5/fedavg": {
+  "auc": 0.618,
+  "mcc": 0.1397
+ },
+ "dirichlet_1.0/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "dirichlet_1.0/local": {
+  "auc": 0.5663,
+  "mcc": 0.0745
+ },
+ "dirichlet_1.0/fedavg": {
+  "auc": 0.623,
+  "mcc": 0.1625
+ },
+ "dirichlet_10.0/centralized": {
+  "auc": 0.6241,
+  "mcc": 0.1763
+ },
+ "dirichlet_10.0/local": {
+  "auc": 0.6116,
+  "mcc": 0.1498
+ },
+ "dirichlet_10.0/fedavg": {
+  "auc": 0.6239,
+  "mcc": 0.1761
+ }
+}

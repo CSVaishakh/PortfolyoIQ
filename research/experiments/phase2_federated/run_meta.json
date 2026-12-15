@@ -1,0 +1,198 @@
+{
+ "config_file": "/home/vaishakh/Projects/PortfolyoIQ/research/configs/phase2_federated.json",
+ "config": {
+  "experiment": "phase2_federated",
+  "data_seed_base": 20260900,
+  "samples_per_client": 6000,
+  "generator_defaults": {
+   "mode": "factor",
+   "horizon": 21,
+   "risk_aversion": 45.0,
+   "cost": 0.0035
+  },
+  "clients": [
+   {
+    "name": "conservative_diversified",
+    "basket_shares": {
+     "whole_universe": 0.35,
+     "broad": 0.45,
+     "mid": 0.2
+    },
+    "selection_tilt": -1.5,
+    "elapsed_range": [
+     20,
+     170
+    ]
+   },
+   {
+    "name": "high_volatility",
+    "basket_shares": {
+     "broad": 0.2,
+     "mid": 0.3,
+     "focused": 0.3,
+     "single_sector": 0.2
+    },
+    "selection_tilt": 2.0,
+    "elapsed_range": [
+     5,
+     170
+    ]
+   },
+   {
+    "name": "concentrated",
+    "basket_shares": {
+     "focused": 0.35,
+     "dominant_position": 0.4,
+     "single_sector": 0.25
+    },
+    "selection_tilt": 0.0,
+    "elapsed_range": [
+     5,
+     170
+    ]
+   },
+   {
+    "name": "high_turnover",
+    "basket_shares": {
+     "whole_universe": 0.1,
+     "broad": 0.22,
+     "mid": 0.22,
+     "single_sector": 0.16,
+     "focused": 0.18,
+     "dominant_position": 0.12
+    },
+    "selection_tilt": 0.0,
+    "elapsed_range": [
+     5,
+     30
+    ]
+   },
+   {
+    "name": "mixed",
+    "basket_shares": {
+     "whole_universe": 0.1,
+     "broad": 0.22,
+     "mid": 0.22,
+     "single_sector": 0.16,
+     "focused": 0.18,
+     "dominant_position": 0.12
+    },
+    "selection_tilt": 0.0,
+    "elapsed_range": [
+     5,
+     170
+    ]
+   }
+  ],
+  "split": {
+   "train": [
+    "2011-01-01",
+    "2019-12-31"
+   ],
+   "validation": [
+    "2020-01-01",
+    "2022-12-31"
+   ],
+   "test": [
+    "2023-01-01",
+    "2026-12-31"
+   ],
+   "embargo": 10,
+   "purge": true
+  },
+  "C": 1.0,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "fedavg_main": {
+   "rounds": 200,
+   "participation": 1.0,
+   "local_epochs": 1,
+   "batch_size": 64,
+   "lr": 0.05,
+   "lr_decay": 0.02,
+   "clip_l2": 5.0
+  },
+  "report_rounds": [
+   10,
+   25,
+   50,
+   100,
+   200
+  ],
+  "partitions": [
+   "iid",
+   "profile",
+   "dirichlet_0.1",
+   "dirichlet_0.5",
+   "dirichlet_1.0",
+   "dirichlet_10.0"
+  ],
+  "dirichlet_group_by": [
+   "basket",
+   "rebalancing_label"
+  ],
+  "sweeps": {
+   "partitions": [
+    "iid",
+    "profile"
+   ],
+   "participation": [
+    0.4,
+    0.6,
+    1.0
+   ],
+   "local_epochs": [
+    1,
+    5,
+    10
+   ],
+   "clip_l2": [
+    0.01,
+    0.05,
+    0.25,
+    5.0
+   ]
+  },
+  "attack": {
+   "partition": "profile",
+   "malicious_client": 2,
+   "scale": -20.0,
+   "clip_l2": [
+    1000000000.0,
+    5.0,
+    0.25
+   ]
+  },
+  "contract_demo": {
+   "partition": "profile",
+   "stale_contract_clients": [
+    3
+   ],
+   "rounds": 50
+  },
+  "convergence_tolerance": 0.001
+ },
+ "dataset_sha256": "96052992fe415cfcf3091ee2b7a4fd9a0863e265b740cd147fbcfb56687160ee",
+ "client_sizes": {
+  "conservative_diversified": 6000,
+  "high_volatility": 6000,
+  "concentrated": 6000,
+  "high_turnover": 6000,
+  "mixed": 6000
+ },
+ "environment": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2",
+  "git_commit": "deadb708c7fe5309f2784a660ddf2c8e1dd63971",
+  "git_dirty": true,
+  "utc": "2026-12-15T07:03:51Z"
+ },
+ "runtime_s": 208.91301226615906
+}

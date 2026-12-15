@@ -1,0 +1,15 @@
+[   19s] factor: test AUC 0.6338
+[   22s] constituent: test AUC 0.6238
+{
+ "factor": {
+  "test_auc": 0.6338,
+  "pos": 0.5723,
+  "gap": 0.3507
+ },
+ "constituent": {
+  "test_auc": 0.6238,
+  "pos": 0.4656,
+  "gap": 0.3629
+ }
+}
+cross 0.613

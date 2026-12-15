@@ -1,0 +1,65 @@
+{
+ "config": {
+  "train": [
+   "2011-01-01",
+   "2019-12-31"
+  ],
+  "validation": [
+   "2020-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2026-12-31"
+  ],
+  "embargo": 10,
+  "purge": true
+ },
+ "bounds": {
+  "train": [
+   "2011-08-01",
+   "2019-12-31"
+  ],
+  "validation": [
+   "2020-01-01",
+   "2022-12-30"
+  ],
+  "test": [
+   "2023-01-02",
+   "2026-07-31"
+  ]
+ },
+ "partitions": {
+  "train": {
+   "in_period": 16308,
+   "purged_outcome_overlap": 166,
+   "embargoed": 0,
+   "kept": 16142,
+   "positive_rate": 0.5527196134308017,
+   "first_decision": "2011-12-19",
+   "last_decision": "2019-11-29",
+   "last_label_end": "2019-12-31"
+  },
+  "validation": {
+   "in_period": 6526,
+   "purged_outcome_overlap": 193,
+   "embargoed": 92,
+   "kept": 6241,
+   "positive_rate": 0.6021470918122096,
+   "first_decision": "2020-01-15",
+   "last_decision": "2022-12-01",
+   "last_label_end": "2022-12-30"
+  },
+  "test": {
+   "in_period": 7166,
+   "purged_outcome_overlap": 0,
+   "embargoed": 79,
+   "kept": 7087,
+   "positive_rate": 0.5110766191618457,
+   "first_decision": "2023-01-16",
+   "last_decision": "2026-07-02",
+   "last_label_end": "2026-07-31"
+  }
+ },
+ "outside_all_periods": 0
+}
