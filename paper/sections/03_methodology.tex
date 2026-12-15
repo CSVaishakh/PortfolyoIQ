@@ -38,13 +38,13 @@ part of the versioned contract rather than fitted per run, since federated
 averaging is coherent only when every participant occupies the same input
 space. This carries a disclosed defect: the shipped constants derive from a
 legacy 5{,}000-row dataset rather than the 30{,}000-row training split used
-here (largest discrepancy on \texttt{num\_stocks}, $|\Delta\mu|{=}3.9504$); the
+here (largest discrepancy on \textbf{num\_stocks}, $|\Delta\mu|{=}3.9504$); the
 defect is disclosed rather than repaired, and
 Section~\ref{sec:implementation} quantifies its cost at $+0.0001$ test AUC.
 
 No public dataset pairs portfolio states with realized rebalancing outcomes,
 so the corpus is constructed --- generated data is established practice in
-financial machine learning where labelled outcomes are unobtainable
+financial machine learning where labeled outcomes are unobtainable
 \cite{mashrur2020}. The generator emits $30{,}000$ states under seed
 $20260804$; each row is one simulated decision on a real trading day. The
 \emph{market leg is real}: NIFTY~50 daily closes over $3{,}706$ sessions
@@ -78,7 +78,7 @@ y = \mathbf{1}\{\Delta\mathrm{CE} > 0\},
 with risk aversion $A{=}45.0$ and round-trip cost $c{=}0.0035$ ($35$ basis
 points): a \emph{return gain}, a \emph{risk gain} priced through ex-ante
 variance, and an \emph{implementation cost}. Because cost scales with
-turnover, \eqref{eq:e23} reproduces no-trade-band behaviour without any band
+turnover, \eqref{eq:e23} reproduces no-trade-band behavior without any band
 being coded. Over $30{,}000$ rows it yields a positive rate of $0.5009$
 obtained structurally, without resampling. The elapsed-time feature $\tau$ is
 deliberately absent from \eqref{eq:e23}; it influences the label only through
@@ -100,7 +100,7 @@ P(y=1\mid x) = \sigma\bigl(\langle \mathbf{w}, z \rangle + b\bigr), \quad
 \hat{y} = \mathbf{1}\{P \geq 0.5\},
 \end{equation}
 fitted by $L_2$-regularized maximum likelihood ($C{=}1$, lbfgs,
-\texttt{max\_iter}$=1000$). The $30{,}000$ rows split
+\textbf{max\_iter}${}=1000$). The $30{,}000$ rows split
 $60/20/20$ by source row order into $18{,}000$/$6{,}000$/$6{,}000$, described as
 row-order rather than temporal since the corpus carries no market-time index.
 
@@ -124,15 +124,13 @@ clients that refuse a contract mismatch, fitted locally in the browser
 so the local optimum is a displacement of the global model), and uploaded ---
 twelve coefficients, an intercept, the sample count $n_k$ and the contract
 versions, nothing else --- validated for shape, finiteness and contract match
-before storage (mismatches rejected as HTTP 409). This scope is stated
-without ambiguity: this path is \textbf{implemented, validated and
+before storage (mismatches rejected as HTTP 409). This path is \emph{implemented, validated and
 unit-tested, but disabled by default in the shipped product and not
 experimentally evaluated in this paper} --- no federated accuracy, convergence
 or robustness result is claimed, and every number in
 Section~\ref{sec:implementation} comes from centralized training. Transmitting
-updates instead of holdings is data minimisation, not a privacy guarantee;
-neither differential privacy nor secure aggregation is implemented. Both
-statements are repeated once in Section~\ref{sec:conclusion}.
+updates instead of holdings is data minimization, not a privacy guarantee;
+neither differential privacy nor secure aggregation is implemented.
 
 Aggregation operates on displacements. Let $W_{\mathrm{g}}$ be the active
 global model; each admitted update is expressed as a delta and clipped in
@@ -177,8 +175,8 @@ secret, cleartext transport, non-cryptographic identity) are recorded rather
 than mitigated, and discussed in Section~\ref{sec:conclusion}.
 
 Federated averaging across two runtimes presupposes they compute the same
-function. Two versioned artefacts enforce this: \texttt{feature-spec.json}
-fixes the feature order and constants of~\eqref{eq:e16}; \texttt{parity-fixtures.json}
+function. Two versioned artifacts enforce this: \textbf{feature-spec.json}
+fixes the feature order and constants of~\eqref{eq:e16}; \textbf{parity-fixtures.json}
 pins five reference vectors and their expected standardized forms, logits and
 probabilities, asserted by both test suites at $10^{-12}$ (float64) and
 $10^{-5}$ (browser float32). The platform refuses to store or aggregate any

@@ -2,7 +2,7 @@
 \label{sec:introduction}
 
 A portfolio left untouched does not stay where it was put: differential asset
-returns drift realised weights away from the risk--return position that was
+returns drift realized weights away from the risk--return position that was
 chosen~\cite{markowitz1952,sharpe1966}. Rebalancing restores that position, but
 every restoration pays spread, brokerage and impact costs and liquidates
 positions whose recent strength may persist~\cite{jegadeesh1993}, so the
@@ -17,7 +17,7 @@ on our data, a 90-day calendar rule and a drift-band rule attain test AUC
 $0.5167$ and $0.5146$, both close to chance. Fig.~\ref{fig:f1} shows the
 system in which we replace such a rule with a learned detector.
 
-The data this decision needs cannot reasonably be centralised: holdings
+The data this decision needs cannot reasonably be centralized: holdings
 disclose wealth, leverage and trading history and remain identifying long
 after any label is stripped, while a single participant produces too few
 rebalancing states to learn a market-wide regularity alone. Federated
@@ -25,7 +25,7 @@ averaging resolves this cleanly for a linear detector, since its
 parameters --- a twelve-element weight vector and intercept --- are exactly
 the object federated averaging is defined over~\cite{mcmahan2017}, needing no
 distillation step. Transmitting updates instead of holdings is data
-minimisation, not a privacy guarantee; no differential privacy or secure
+minimization, not a privacy guarantee; no differential privacy or secure
 aggregation is implemented anywhere in this paper.
 
 Supervised rebalancing has no naturally observable label, and the expedient

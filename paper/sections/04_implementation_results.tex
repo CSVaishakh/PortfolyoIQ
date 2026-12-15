@@ -46,7 +46,7 @@ aggregability and calibration argued in Section~\ref{sec:methodology}.
 \subsection{Findings and Comparison with Existing Approaches}
 
 The central finding is a matched negative control that varies the label
-function and nothing else. The same $30{,}000$ feature rows are relabelled by
+function and nothing else. The same $30{,}000$ feature rows are relabeled by
 the legacy heuristic scoring rule in place of the backtested
 certainty-equivalent criterion~\eqref{eq:e23}; rows, features, standardization,
 split, model class and evaluation code are identical across both arms.
@@ -55,11 +55,11 @@ against $0.6489$ under backtested labels, a gap of $0.3401$ attributable to
 the label alone. The mechanism is directly observable: elapsed time correlates
 $0.6074$ with the heuristic label, which reads it as an input, and $0.0256$
 with the backtested label, which contains no elapsed-time term; the two
-labellings agree on only $0.5221$ of rows. The figure $0.9890$ is a degeneracy
+labelings agree on only $0.5221$ of rows. The figure $0.9890$ is a degeneracy
 exhibit, not an achievement --- it is the score returned when the oracle
 scored against is the rule the model was given to imitate --- and $0.6489$ is
 the honest difficulty of the task once that oracle is replaced by a forward,
-net-of-cost outcome. A separate $5{,}000$-row corpus labelled by the same
+net-of-cost outcome. A separate $5{,}000$-row corpus labeled by the same
 heuristic reaches test AUC $0.9310$ and is reported only as corroboration,
 since its corpus and class balance differ and the shipped scaler is in-sample
 for it.
@@ -83,9 +83,9 @@ path is pursued; were federation abandoned, a non-federated nonlinear model
 would be the correct choice on this data.
 
 The fitted coefficients (Table~\ref{tab:t2}) are dominated by
-\texttt{market\_volatility\_30d} ($+1.0835$) and \texttt{portfolio\_return}
+\textbf{market\_volatility\_30d} ($+1.0835$) and \textbf{portfolio\_return}
 ($+1.0661$), following directly from the structure of~\eqref{eq:e23}, while
-\texttt{top3\_concentration} carries a negative coefficient despite a positive
+\textbf{top3\_concentration} carries a negative coefficient despite a positive
 univariate correlation --- the signature of a concentration family correlated
 at $0.91$--$0.92$. No economic reading is claimed for the small coefficients.
 
@@ -94,6 +94,6 @@ under outcome labels, not a ceiling --- no Bayes-rate estimate was computed, and
 Table~\ref{tab:t6} already shows nonlinear learners exceeding it, so the claim
 is task hardness, not optimality. This evaluation reports classification
 metrics only: no path-based backtest was performed, so no Sharpe ratio,
-Sortino ratio, maximum drawdown, turnover or annualised return is reported
+Sortino ratio, maximum drawdown, turnover or annualized return is reported
 anywhere in this paper, and no federated experiment was run --- both are
 future work.

@@ -1,8 +1,5 @@
 % T7 --- deterministic baselines and paired significance tests
 \begin{table}[tb]
-\caption{Deterministic baselines on the same 6{,}000 test rows, and paired
-McNemar tests against the logistic detector}
-\label{tab:t7}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -22,11 +19,15 @@ B5 & logistic (ours) & \textbf{0.6489} & \textbf{0.6022} & 0.6250 & 0.5212 & 0.2
 \multicolumn{2}{@{}l}{ours vs.\ gradient boosting} & 438 & 580 & \multicolumn{3}{r@{}}{$9.60\times10^{-6}$} \\
 \bottomrule
 \end{tabular}
+\vspace{1mm}
+\caption{Deterministic baselines on the same 6{,}000 test rows, and paired
+McNemar tests against the logistic detector}
+\label{tab:t7}
 
 \vspace{0.5mm}
 \raggedright\footnotesize
-B2 fires when \texttt{total\_weight\_drift}~$>0.20$ and
-\texttt{max\_stock\_weight}~$>0.35$; B3 is the legacy scoring rule of
+\textit{Note:} B2 fires when \textbf{total\_weight\_drift}~$>0.20$ and
+\textbf{max\_stock\_weight}~$>0.35$; B3 is the legacy scoring rule of
 Section~\ref{sec:methodology}; B1--B3 emit hard decisions, so their AUC equals
 balanced accuracy. McNemar tests against B0/B1/B2/B3 give
 $p=4.48\times10^{-24}$, $3.43\times10^{-21}$, $2.38\times10^{-25}$,

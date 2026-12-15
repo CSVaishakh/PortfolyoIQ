@@ -34,8 +34,8 @@ INK, MUTED, GRID = "#1a1a1a", "#5c5c5c", "#d5d5d5"
 plt.rcParams.update(
     {
         "font.family": "serif",
-        "font.serif": ["DejaVu Serif"],
-        "mathtext.fontset": "dejavuserif",
+        "font.serif": ["STIXGeneral"],
+        "mathtext.fontset": "stix",
         "font.size": 7.5,
         "axes.labelsize": 7.5,
         "axes.titlesize": 8,
@@ -269,16 +269,16 @@ def f11_negative_control():
         ax.text(x, v + 0.016, f"{v:.4f}", ha="center", fontsize=7)
     # chance reference: the dotted line is named in the caption, not on-plot
     ax.axhline(0.5, color=MUTED, lw=0.9, ls=":", zorder=2)
-    # gap-centred delta arrow, label stacked above it so nothing overlaps a bar
+    # gap-centred delta arrow, label beside its midpoint so nothing overlaps a value
     ax.annotate("", xy=(0.5, vals[1]), xytext=(0.5, vals[0]),
                 arrowprops=dict(arrowstyle="<->", lw=0.8, color=INK))
-    ax.text(0.5, vals[0] + 0.030, f"$\\Delta$ {vals[0] - vals[1]:.3f}",
-            fontsize=6.8, va="bottom", ha="center")
+    ax.text(0.56, (vals[0] + vals[1]) / 2, f"$\\Delta$ {vals[0] - vals[1]:.3f}",
+            fontsize=6.8, va="center", ha="left")
     ax.set_ylabel("test ROC-AUC")
-    ax.set_ylim(0.4, 1.04)
+    ax.set_ylim(0.4, 1.06)
     ax.set_xlim(-0.6, 1.6)
     ax.set_xticks(xs)
-    ax.set_xticklabels(labs)
+    ax.set_xticklabels(labs, linespacing=0.95)
     tidy(ax)
 
     cv = [abs(mc["corr_days_label"]),
@@ -289,10 +289,10 @@ def f11_negative_control():
     for x, v in zip(xs, cv):
         ax2.text(x, v + 0.013, f"{v:.4f}", ha="center", fontsize=7)
     ax2.set_ylabel(r"$|\mathrm{corr}(\mathrm{days},\,y)|$")
-    ax2.set_ylim(0, 0.50)
+    ax2.set_ylim(0, 0.70)
     ax2.set_xlim(-0.6, 1.6)
     ax2.set_xticks(xs)
-    ax2.set_xticklabels(labs)
+    ax2.set_xticklabels(labs, linespacing=0.95)
     tidy(ax2)
     save(fig, "f11_negative_control")
 

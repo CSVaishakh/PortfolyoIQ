@@ -1,7 +1,5 @@
 % T14 --- literature comparison matrix (double column, Literature Survey)
 \begin{table*}[t]
-\caption{Positioning of the present work against the surveyed literature}
-\label{tab:t14}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -21,13 +19,16 @@ This work & \textbf{Rebalancing necessity} & Logistic detector with FedAvg & Imp
   & \textbf{Forward net-of-cost outcome} & Yes \\
 \bottomrule
 \end{tabular}
+\vspace{1mm}
+\caption{Positioning of the present work against the surveyed literature}
+\label{tab:t14}
 
 \vspace{0.5mm}
 \raggedright\footnotesize
-The two columns that isolate the gap are the last two. No surveyed work poses
+\textit{Note:} The two columns that isolate the gap are the last two. No surveyed work poses
 rebalancing necessity as a supervised binary decision, and none derives its labels
 from a forward, net-of-cost outcome; where labels exist they are engineered
-targets or reinforcement rewards. The federated column is reported honestly: the
+targets or reinforcement rewards. In the federated column, the
 aggregation path of this work is implemented and unit-tested but is not
 experimentally evaluated here, whereas \cite{noseda2025} and \cite{yu2022fedrl}
 report federated experiments.
