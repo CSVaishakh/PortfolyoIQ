@@ -1,0 +1,52 @@
+[   40s] thresholds: factor 0.95 constituent 0.65
+[   54s] test done
+[   80s] sensitivity c=0.001 A=45.0 thr=0.65
+[  107s] sensitivity c=0.002 A=45.0 thr=0.65
+[  134s] sensitivity c=0.0035 A=45.0 thr=0.65
+[  160s] sensitivity c=0.005 A=45.0 thr=0.65
+[  186s] sensitivity c=0.0035 A=10.0 thr=0.85
+[  212s] sensitivity c=0.0035 A=100.0 thr=0.6
+{
+ "A_buy_and_hold": {
+  "sharpe": 0.5812,
+  "cagr": 0.1474,
+  "max_drawdown": -0.2222,
+  "n_rebalances": 0.0
+ },
+ "B_calendar_90": {
+  "sharpe": 0.5986,
+  "cagr": 0.1494,
+  "max_drawdown": -0.2134,
+  "n_rebalances": 9.0
+ },
+ "C_drift_band": {
+  "sharpe": 0.5797,
+  "cagr": 0.1465,
+  "max_drawdown": -0.2221,
+  "n_rebalances": 329.21
+ },
+ "C2_target_band": {
+  "sharpe": 0.6023,
+  "cagr": 0.1506,
+  "max_drawdown": -0.2135,
+  "n_rebalances": 1.4967
+ },
+ "D_factor": {
+  "sharpe": 0.5937,
+  "cagr": 0.1485,
+  "max_drawdown": -0.2131,
+  "n_rebalances": 1.4967
+ },
+ "D_constituent": {
+  "sharpe": 0.5993,
+  "cagr": 0.1494,
+  "max_drawdown": -0.2137,
+  "n_rebalances": 1.76
+ },
+ "D_constituent_p0.50_unselected": {
+  "sharpe": 0.5866,
+  "cagr": 0.1469,
+  "max_drawdown": -0.2141,
+  "n_rebalances": 361.8633
+ }
+}

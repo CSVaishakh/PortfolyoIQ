@@ -62,12 +62,14 @@ const VOLATILITY_THRESHOLD = 0.005;
 // near 0. Unscaled features mean gradient magnitude is proportional to raw feature
 // magnitude, so `days` (and to a lesser extent `total_weight_drift`) swamps every
 // other signal and the model collapses onto those two. We standardize every
-// feature with a fixed, deterministic transform derived from the seed dataset so
+// feature with a fixed, deterministic transform (scalerVersion 2) fitted on the
+// chronological TRAINING partition (2011–2019 decisions) of the dated corpus
+// apps/model-service/dataset-v2.csv — see feature-spec.json "provenance" — so
 // that:
 //   1. no feature dominates by raw magnitude,
 //   2. the browser (TF.js) and the model-service (sklearn) provably operate in the
 //      same space — their weights are directly comparable under FedAvg.
-// The constants below are mirrored verbatim in apps/model-service/app/main.py.
+// Both runtimes load these constants from packages/model-contract/feature-spec.json.
 export const SCALER_MEAN = FEATURE_SPEC.scalerMean;
 export const SCALER_STD = FEATURE_SPEC.scalerStd;
 

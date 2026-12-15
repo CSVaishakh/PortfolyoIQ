@@ -1,0 +1,116 @@
+{
+ "config_file": "/home/vaishakh/Projects/PortfolyoIQ/research/configs/phase1_temporal.json",
+ "config": {
+  "experiment": "phase1_temporal",
+  "generator": {
+   "mode": "factor",
+   "n_samples": 30000,
+   "seed": 20260804,
+   "horizon": 21,
+   "elapsed_range": [
+    5,
+    170
+   ],
+   "risk_aversion": 45.0,
+   "cost": 0.0035
+  },
+  "split": {
+   "train": [
+    "2011-01-01",
+    "2019-12-31"
+   ],
+   "validation": [
+    "2020-01-01",
+    "2022-12-31"
+   ],
+   "test": [
+    "2023-01-01",
+    "2026-12-31"
+   ],
+   "embargo": 10,
+   "purge": true
+  },
+  "embargo_sensitivity": [
+   0,
+   10,
+   21,
+   42
+  ],
+  "walk_forward_test_years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "model": {
+   "C": 1.0,
+   "threshold": 0.5
+  },
+  "comparators_seed": 20260804,
+  "bootstrap": {
+   "n_boot": 1000,
+   "seed": 20260804
+  },
+  "dataset_out": "data/derived/dataset_v2_factor.csv.gz"
+ },
+ "generator_config": {
+  "mode": "factor",
+  "n_samples": 30000,
+  "seed": 20260804,
+  "horizon": 21,
+  "elapsed_range": [
+   5,
+   170
+  ],
+  "calendar_ratio": 1.4,
+  "basket_shares": {
+   "whole_universe": 0.1,
+   "broad": 0.22,
+   "mid": 0.22,
+   "single_sector": 0.16,
+   "focused": 0.18,
+   "dominant_position": 0.12
+  },
+  "selection_tilt": 0.0,
+  "risk_aversion": 45.0,
+  "cost": 0.0035,
+  "sector_shock_scale": 0.6,
+  "idio_shock_scale": 1.1,
+  "reversion_sensitivity": 0.07,
+  "reversion_clamp": [
+   -0.0945,
+   0.21
+  ],
+  "vol_pivot": 0.009,
+  "vol_scale": 0.005,
+  "dd_pivot": -0.05,
+  "dd_scale": 0.08,
+  "growth_floor": 0.01,
+  "cov_window": 126,
+  "cov_shrink": 0.3,
+  "date_range": [
+   null,
+   null
+  ],
+  "client": null
+ },
+ "environment": {
+  "python": "3.11.15",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.7.2",
+  "git_commit": "deadb708c7fe5309f2784a660ddf2c8e1dd63971",
+  "git_dirty": true,
+  "utc": "2026-12-15T06:54:14Z"
+ },
+ "runtime_s": 42.23982357978821
+}

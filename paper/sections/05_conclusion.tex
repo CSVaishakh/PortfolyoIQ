@@ -1,47 +1,35 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper treated whether a drifted portfolio should be rebalanced now as a
-detection problem trained on forward, net-of-cost outcome labels rather than
-on the heuristic the detector replaces. The detector was not designed first
-and federated afterwards: because holdings cannot reasonably be centralized
-and no single participant holds enough decision states, the linear detector
-and the aggregation design were developed together with the labeling work.
+A rebalancing detector trained on its predecessor's labels looks nearly perfect
+and learns nothing useful. On forward, net-of-cost outcome labels it is
+moderately predictive, well calibrated and stable over time. Most of that skill
+is risk arithmetic known at decision time rather than return forecasting. As a
+trading rule with a validated threshold, it matches calendar rebalancing at a
+quarter of the cost but does not beat simple rules over 2023--26. Federated
+averaging with a consistent objective reproduces centralized accuracy, but it
+needs robust aggregation and a privacy mechanism before deployment. Sharing
+model updates instead of holdings is data minimization, not a privacy
+guarantee. The broader lesson concerns evaluation: on this task, the choice of
+labels, data and thresholds moved the headline numbers far more than the choice
+of learner did.
 
-The central result is a matched-control measurement of rule-oracle
-degeneracy: holding the rows, features, scaler, split, model class and
-evaluation code identical and varying only the label function, the same
-pipeline attains test AUC $0.9890$ under heuristic labels and $0.6489$ under
-backtested labels, a gap of $0.3401$ attributable to the label rather than the
-learner (Section~\ref{sec:implementation}). Against backtested outcomes the
-deterministic policies this work replaces carry little information --- the
-heuristic itself predicts realized benefit at only $0.5278$ --- while the
-detector is calibrated (ECE $0.0214$) and stable under 5-fold cross-validation
-($0.6519\pm0.0094$).
-
-The federated half is a design contribution of equal standing: updates are
-$L_2$-clipped and combined by a sample-weighted mean, gated by a minimum
-participant count, an upload cap and a per-account throttle, with
-contract-version admission and atomic activation, and browser/server
-implementations required to agree to $10^{-12}$. This path is implemented and
-unit-tested, but it is disabled by default and not experimentally evaluated in
-this paper; sharing model updates instead of raw holdings is data
-minimization, and no privacy guarantee is claimed.
-
-The limits of the evidence are stated plainly: the cross-section is generated
-rather than observed, so no external validity is claimed; costs are a flat
-$35$ basis points with no market impact; the $60/20/20$ split is row order
-with no market-regime holdout; no path-based backtest exists, so no Sharpe,
-Sortino, drawdown or turnover figure is available; no federated experiment
-was run; elapsed time is exact here but would be estimated from transaction
-history for a real user; and the dataset generator resides on an unmerged
-branch that must ship alongside the reproduction script and pinned
-dependencies.
-
-Future work follows directly: outcome-derived labels, a market-regime
-holdout, a multi-factor cross-section and a path-based backtest with turnover
-and impact modeling would together establish whether the structure learned
-here survives outside the generator that produced it, and a federated
-simulation over independent and non-independent partitions, extended to
-poisoning robustness, should precede any evaluation of differential privacy
-or secure aggregation.
+The evidence has clear limits.
+\begin{itemize}
+\item \textbf{Synthetic portfolios.} Portfolios are generated from basket
+profiles. There are no real holdings, cash flows or taxes, and elapsed time is
+exact here but would have to be estimated in deployment.
+\item \textbf{One market path.} The test covers 882 sessions of one market, so
+differences below roughly half a percentage point a year cannot be resolved.
+\item \textbf{Data sources.} Point-in-time membership comes from a Wikipedia
+change table that has not been verified against NSE circulars. Seven delisted
+stocks lack price history, which leaves mild survivorship bias before 2017.
+\item \textbf{Simplified frictions.} Costs are a flat proportional rate, and the
+risk-free rate is held constant.
+\item \textbf{Simulated federation.} The federated clients are simulated, so
+their heterogeneity is controlled rather than natural.
+\end{itemize}
+Future work should use real portfolios with cash flows, a richer cost model,
+robust aggregation with a stated threat model, and more than one market path.
+Code, configurations and data provenance accompany the paper so that every
+number can be regenerated, and none of this constitutes investment advice.

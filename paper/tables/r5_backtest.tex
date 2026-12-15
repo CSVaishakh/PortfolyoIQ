@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Strategy & CAGR \% & Vol.\ \% & Sharpe & Sortino & MDD \% & Calmar & Rebal. & Turnover & Costs \% & Final value \\
+\midrule
+A Buy \& hold & 14.74 & 16.10 & 0.581 & 0.823 & $-$22.2 & 0.713 & 0.0 & 0.00 & 0.00 & 1.6359 \\
+B Calendar 90 & 14.94 & 16.01 & 0.599 & 0.852 & $-$21.3 & 0.764 & 9.0 & 0.72 & 0.36 & 1.6468 \\
+C Drift band & 14.65 & 16.11 & 0.580 & 0.822 & $-$22.2 & 0.716 & 329.2 & 2.14 & 1.06 & 1.6319 \\
+C$'$ Target band & 15.06 & 16.06 & 0.602 & 0.856 & $-$21.3 & 0.768 & 1.5 & 0.31 & 0.16 & 1.6527 \\
+D factor ($\theta{=}0.95$) & 14.85 & 15.96 & 0.594 & 0.844 & $-$21.3 & 0.759 & 1.5 & 0.24 & 0.13 & 1.6416 \\
+\textbf{D constituent} ($\theta{=}0.65$) & 14.94 & 15.93 & 0.599 & 0.852 & $-$21.4 & 0.759 & 1.8 & 0.15 & 0.08 & 1.6459 \\
+D constituent, $\theta{=}0.50^\dagger$ & 14.69 & 16.00 & 0.587 & 0.834 & $-$21.4 & 0.754 & 361.9 & 2.51 & 1.23 & 1.6335 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Test backtest, 2023-01-02 to 2026-07-31 (882 sessions), 300 portfolios of
+point-in-time NIFTY~50 members, real adjusted closes, next-session execution,
+$c{=}35$\,bps, $r_f{=}6\%$. Means across portfolios. Thresholds were selected
+on a separate 2020--22 validation backtest and frozen.
+$^\dagger$Not selected; shown to isolate the effect of thresholding.}
+\label{tab:r5}
+\end{table*}

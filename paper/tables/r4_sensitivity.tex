@@ -1,0 +1,23 @@
+\begin{table}[tb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Factor (simulated returns)} & \multicolumn{2}{c}{Constituent (real returns)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$A$ & test pos.\ rate & test AUC & test pos.\ rate & test AUC \\
+\midrule
+0 & 0.476 & 0.611 & 0.463 & 0.527 \\
+10 & 0.493 & 0.595 & 0.462 & 0.533 \\
+25 & 0.516 & 0.599 & 0.466 & 0.589 \\
+45 & 0.540 & 0.634 & 0.464 & 0.624 \\
+75 & 0.565 & 0.682 & 0.473 & 0.652 \\
+100 & 0.577 & 0.703 & 0.473 & 0.671 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Label and detector sensitivity to risk aversion $A$ at $c{=}35$\,bps
+(model retrained per setting). With real returns and $A{=}0$ the task is near chance.}
+\label{tab:r4}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Original} (paper) & \textbf{Revised}, Phase 1 & \textbf{Revised}, Phase 3 \\
+\midrule
+Corpus & v1, undated & v2 factor, dated & v3 constituent, dated \\
+Split & row order 60/20/20 & chrono.\ + purge + embargo & chrono.\ + purge + embargo \\
+Scaler & legacy 5k rows & train partition & train partition \\
+Positive rate & 0.5009 & 0.5723 & 0.4656 \\
+Validation AUC & 0.6585 & 0.6543 & 0.7572 \\
+\textbf{Test AUC} & \textbf{0.6489} & \textbf{0.6338} & \textbf{0.6238} \\
+Test AUC 95\% CI & [0.6342, 0.6622]$^a$ & [0.6208, 0.6479]$^b$ & [0.6061, 0.6395]$^b$ \\
+Test MCC & 0.2079 & 0.1866 & 0.1865 \\
+Test Brier & 0.2336 & 0.2348 & 0.2400 \\
+Test ECE & 0.0214 & 0.0131 & 0.0348 \\
+Rule-label test AUC & 0.9890 & 0.9845 & 0.9867 \\
+Degeneracy gap & 0.3401 & 0.3507 & 0.3629 \\
+Random forest test AUC & 0.6790 & 0.6463 & --- \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+\caption{Original against revised evaluation of the same detector (LR, $C{=}1$,
+12 features, label \eqref{eq:e23}). The original column is reproduced
+bit-for-bit from the original pipeline; the revised columns are new
+measurements, not corrections of the old numbers.}
+\label{tab:r1}
+\vspace{0.5mm}
+\raggedright\scriptsize
+$^a$ i.i.d.\ row bootstrap. $^b$ block bootstrap over decision dates (500 resamples).
+\end{table*}

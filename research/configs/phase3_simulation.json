@@ -1,0 +1,15 @@
+{
+  "experiment": "phase3_simulation",
+  "constituent_generator": {"mode": "constituent", "n_samples": 30000, "seed": 20260804, "horizon": 21,
+                            "elapsed_range": [5, 170], "risk_aversion": 45.0, "cost": 0.0035,
+                            "cov_window": 126, "cov_shrink": 0.3},
+  "factor_dataset": "data/derived/dataset_v2_factor.csv.gz",
+  "dataset_out": "data/derived/dataset_v3_constituent.csv.gz",
+  "split": {"train": ["2011-01-01", "2019-12-31"], "validation": ["2020-01-01", "2022-12-31"],
+            "test": ["2023-01-01", "2026-12-31"], "embargo": 10, "purge": true},
+  "costs": [0.0010, 0.0020, 0.0035, 0.0050],
+  "risk_aversions": [0.0, 10.0, 25.0, 45.0, 75.0, 100.0],
+  "baseline": {"risk_aversion": 45.0, "cost": 0.0035},
+  "C": 1.0,
+  "bootstrap": {"n_boot": 500, "seed": 20260804}
+}

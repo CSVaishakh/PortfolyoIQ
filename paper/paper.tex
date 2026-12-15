@@ -8,8 +8,10 @@
 %    Abstract / I Introduction / II Literature Survey / III Methodology /
 %    IV Implementation and Result / V Conclusion
 %
-%  Every numeric claim is reproduced by scripts/reproduce.py under the pinned
-%  environment (scikit-learn 1.7.2, numpy 2.2.6, pandas 2.3.3).
+%  Every numeric claim is generated: tables/r*.tex and numbers.tex are written by
+%  scripts/make_tables.py from research/experiments/*/results.json (see
+%  research/docs/REPRODUCTION.md). Rebuild: make_tables.py, then latexmk.
+%  The pre-revision manuscript is in git history (commit deadb70).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
@@ -39,6 +41,7 @@
 \setlength{\belowcaptionskip}{2pt}
 
 \graphicspath{{figures/}}
+\input{numbers}
 
 \begin{document}
 
@@ -92,62 +95,43 @@ Necessity Detection}
 
 \begin{abstract}
 \boldmath
-Portfolio rebalancing is usually governed by fixed calendar or drift-band rules
-that ignore the market state in which the decision is taken, and the machine
-learning systems proposed to replace those rules are commonly trained on labels
-emitted by the very heuristics they are meant to supersede. Because such a label
-is a deterministic function of the input features, the resulting classifier
-recovers the rule rather than the decision, an effect this paper names rule-oracle
-degeneracy and measures directly. We present a federated learning-based system
-that treats rebalancing as binary necessity detection over a versioned twelve
-feature portfolio and market contract, labeled by the sign of a 21-trading-day,
-net-of-cost certainty-equivalent gain evaluated over 3{,}706 NIFTY~50 sessions
-spanning 2011 to 2026. Detection and federation are developed as equal parts of
-one design: a logistic detector whose parameters are a twelve-element weight
-vector, and a sample-weighted federated averaging protocol with $L_2$-clipped
-updates, contract gating and atomic activation, in which model updates rather
-than holdings leave the client. The detector attains a test ROC-AUC of 0.6489
-(five-fold cross-validation $0.6519 \pm 0.0094$) with an expected calibration
-error of 0.0214. Relabeling the identical 30{,}000 states with the project's own
-heuristic, changing nothing but the label function, raises test ROC-AUC to 0.9890,
-a gap of 0.3401 attributable to the label and not to the learner, across which the
-correlation between elapsed time and the label rises from 0.0256 to 0.6074. That
-heuristic predicts realized net-of-cost benefit at 0.5278, and calendar and band
-rules at 0.5167 and 0.5146, all close to chance. The aggregation path is
-implemented and unit-tested but disabled by default and not experimentally
-evaluated here, and no privacy guarantee is claimed.
+Learned rebalancing models are often trained on the output of the rule they
+are meant to replace and evaluated with random splits and classification
+metrics alone. We present a federated logistic detector that decides whether a
+drifted portfolio should be rebalanced now. It reads a versioned twelve-feature
+portfolio and NIFTY~50 market contract, and it is labeled by the sign of a
+forward 21-session, net-of-cost certainty-equivalent gain. We evaluate it under
+a protocol built to remove common shortcuts: 30{,}000 portfolio states dated on
+real sessions, a chronological split (2011--19 / 2020--22 / 2023--26) with
+purging and embargo, point-in-time index constituents with real prices, and a
+portfolio backtest with next-session execution and a threshold frozen on
+validation. On identical rows, heuristic labels give test ROC-AUC
+\NewRuleAUC{} against \NewAUC{} for outcome labels, while the heuristic itself
+predicts outcomes at only \NewHeurAUC: we call this gap of \NewGap{}
+\emph{rule-oracle degeneracy}. Other shortcuts are smaller but real. Row-order
+splits add about 0.02 AUC, and simulated returns create return-timing skill
+that real prices do not show (AUC \ConAzero{} at zero risk aversion). The
+default 0.5 threshold produces \RebDhalf{} rebalances in 882 sessions. Under
+the honest protocol, the detector matches a 90-session calendar rule (Sharpe
+\SharpeD{} against \SharpeB) at \CostRatio\% of its trading cost, but it does
+not significantly outperform calendar or target-band rebalancing. Federated
+averaging with a consistent objective matches centralized training
+(AUC \FedIID), stays well above isolated training under strong client skew, and
+is not robust to a persistent malicious client. No formal privacy guarantee is
+claimed.
 \end{abstract}
 
 \begin{IEEEkeywords}
-portfolio rebalancing, necessity detection, federated learning, federated
-averaging, logistic regression, model calibration, NIFTY 50
+portfolio rebalancing, necessity detection, federated learning, temporal
+validation, backtesting, logistic regression, NIFTY 50
 \end{IEEEkeywords}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%  Compressed toward the 6-page conference limit (builds at 7 pages): 3
-%  figures, 4 tables, 7 core equations. Tables t1_dataset, t3_profiles,
-%  t4_generator, t5_hyperparams, t9_ablations, t10_fedavg, t12_statistical,
-%  t13_threshold and figures f2_generation, f3_label, f4_label_balance,
-%  f5_feature_corr, f6_roc, f7_pr, f8_calibration, f9_corr_heatmap,
-%  f10_coefficients, f13_aggregation, f14_cv_folds remain in the repository as
-%  supplementary detail; their content is merged into the surviving floats or
-%  condensed to prose. See compression_plan.md.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{tables/r7_shortcuts}
 \input{sections/01_introduction}
-\input{figures/f1_architecture}
-
 \input{sections/02_literature_survey}
 \input{tables/t14_literature}
-
 \input{sections/03_methodology}
-\input{tables/t2_features}
-\input{figures/f12_fedavg}
-
 \input{sections/04_implementation_results}
-\input{tables/t6_models}
-\input{figures/f11_negative_control}
-\input{tables/t7_baselines}
-
 \input{sections/05_conclusion}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

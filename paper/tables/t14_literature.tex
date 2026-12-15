@@ -15,8 +15,8 @@ Noseda \emph{et al.} \cite{noseda2025} & Volatility forecasting & LSTM with FedA
 Javeed \emph{et al.} \cite{javeed2024} & Recommender privacy & Survey (threat model) & Yes, as subject & --- & Survey only \\
 Yu \emph{et al.} \cite{yu2022fedrl} & Portfolio management & Federated reinforcement learning & Yes, evaluated & Reinforcement reward & Yes \\
 \midrule
-This work & \textbf{Rebalancing necessity} & Logistic detector with FedAvg & Implemented, not evaluated
-  & \textbf{Forward net-of-cost outcome} & Yes \\
+This work & \textbf{Rebalancing necessity} & Logistic detector with FedAvg & Yes, simulated (5 clients)
+  & \textbf{Forward net-of-cost outcome} & Yes, incl.\ backtest \\
 \bottomrule
 \end{tabular}
 \vspace{1mm}
@@ -28,8 +28,8 @@ This work & \textbf{Rebalancing necessity} & Logistic detector with FedAvg & Imp
 \textit{Note:} The two columns that isolate the gap are the last two. No surveyed work poses
 rebalancing necessity as a supervised binary decision, and none derives its labels
 from a forward, net-of-cost outcome; where labels exist they are engineered
-targets or reinforcement rewards. In the federated column, the
-aggregation path of this work is implemented and unit-tested but is not
-experimentally evaluated here, whereas \cite{noseda2025} and \cite{yu2022fedrl}
-report federated experiments.
+targets or reinforcement rewards. In the federated column,
+this work evaluates FedAvg on five simulated clients under IID, profile and
+Dirichlet partitions; \cite{noseda2025} and \cite{yu2022fedrl} report federated
+experiments on their own tasks.
 \end{table*}
