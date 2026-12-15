@@ -7,6 +7,8 @@ interface LogisticRegressionParams {
   fit_intercept?: boolean;
   /** Learning rate for the Adam optimizer (no direct sklearn equivalent). */
   lr?: number;
+  /** Minibatch size for local training (default 32). */
+  batchSize?: number;
 }
 
 export type EpochCallback = (epoch: number, logs?: tf.Logs) => void;
@@ -20,7 +22,10 @@ class LogisticRegression {
 
   // ── Internal ───────────────────────────────────────────────────────────
   private lr: number;
+  private batchSize: number;
   private model: tf.Sequential | null;
+  /** Sample count the kernel penalty was built for (see build()). */
+  private penaltyN = 1;
 
   // ── Post-fit attributes (sklearn naming, null until fit() is called) ──
   /** Weight matrix, shape (1, n_features). */
@@ -40,24 +45,36 @@ class LogisticRegression {
     tol           = 1e-4,
     fit_intercept = true,
     lr            = 0.1,
+    batchSize     = 32,
   }: LogisticRegressionParams = {}) {
     this.C             = C;
     this.max_iter      = max_iter;
     this.tol           = tol;
     this.fit_intercept = fit_intercept;
     this.lr            = lr;
+    this.batchSize     = batchSize;
     this.model         = null;
   }
 
-  private build(nFeatures: number): void {
+  /**
+   * Shared objective (research/docs/METHODOLOGY.md §5, identical to sklearn's
+   * LogisticRegression(C) up to the factor 1/(C n)):
+   *     J = mean log-loss + (lambda/2) ||w||^2,  lambda = 1 / (C n)
+   * Keras adds l2 * sum(w^2) to the batch-mean loss, so l2 = 1 / (2 C n) makes every
+   * minibatch loss an unbiased estimate of J and the local optimum coincide with the
+   * server's. (The previous l2 = 1/C penalised n*2 times too strongly, so client and
+   * server optimised different objectives and their average had no defined optimum.)
+   */
+  private build(nFeatures: number, nSamples = 1): void {
     if (this.model) this.model.dispose();
+    this.penaltyN = nSamples;
 
     this.model = tf.sequential();
     this.model.add(tf.layers.dense({
       units:              1,
       inputShape:         [nFeatures],
       activation:         'sigmoid',
-      kernelRegularizer:  tf.regularizers.l2({ l2: 1 / this.C }),
+      kernelRegularizer:  tf.regularizers.l2({ l2: 1 / (2 * this.C * nSamples) }),
       kernelInitializer:  'glorotUniform',
       biasInitializer:    'zeros',
       useBias:            this.fit_intercept,
@@ -86,7 +103,12 @@ class LogisticRegression {
     // Only (re)build if no model exists yet or the input dimension changed.
     // Preserves previously loaded global weights so fit() acts as a warm-start.
     if (!this.model || this.coef_?.[0]?.length !== nFeatures) {
-      this.build(nFeatures);
+      this.build(nFeatures, y.length);
+    } else if (this.penaltyN !== y.length) {
+      // Rebuild with the penalty for this sample count, keeping the warm-start weights.
+      const warm = this.getWeights();
+      this.build(nFeatures, y.length);
+      this.setWeights(warm.coef, warm.intercept);
     }
 
     const Xt = tf.tensor2d(X);
@@ -94,7 +116,7 @@ class LogisticRegression {
 
     const history = await this.model!.fit(Xt, yt, {
       epochs:    this.max_iter,
-      batchSize: 32,
+      batchSize: this.batchSize,
       shuffle:   true,
       callbacks: onEpoch ? { onEpochEnd: onEpoch } : undefined,
     });

@@ -6,7 +6,7 @@ import {
   getLatestGlobalModel,
   saveGlobalWeights,
 } from "../queries/client.queries.js";
-import { MODEL_CONTRACT } from "../model-contract.js";
+import { contractPayload, MODEL_CONTRACT } from "../model-contract.js";
 import {
   AggregationRoundInProgressError,
   MIN_PARTICIPANTS,
@@ -76,7 +76,7 @@ export function createHttpModelServiceClient(): ModelServiceClient {
       const response = await fetch(`${modelServiceUrl}/weights`, {
         method: "POST",
         headers,
-        body: JSON.stringify({ coeff: model.coeff, intercept: model.intercept }),
+        body: JSON.stringify({ coeff: model.coeff, intercept: model.intercept, ...contractPayload() }),
       });
       if (!response.ok) throw new Error(`model service rejected the weights (HTTP ${response.status})`);
     },

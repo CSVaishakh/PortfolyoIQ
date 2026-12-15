@@ -2,10 +2,22 @@
 
 PortfolioIQ is an educational portfolio rebalancing prototype. Its live decision is a deterministic, target-relative economics estimate; it is not investment, tax, or broker execution advice. The optional federated model is currently paused until outcome-based labels are available.
 
-The bundled `apps/model-service/demo-dataset.csv` is a 30,000-row **synthetic**
-classification dataset for the accompanying paper/demo. Its reproducible
-random-split metrics demonstrate software behaviour only; they are not evidence
-of real-market performance or portfolio suitability.
+The model service trains on `apps/model-service/dataset-v2.csv`. This is a
+30,000-row **synthetic** corpus in which every row is dated on a real NIFTY 50
+session, labeled by the sign of a forward 21-session net-of-cost
+certainty-equivalent gain, and assigned to a chronological train / validation /
+test partition (2011–19 / 2020–22 / 2023–26, purged and embargoed). The
+standardization constants in `packages/model-contract/feature-spec.json` are
+fitted on the train partition only (contract versions: feature 1, scaler 2,
+model 2, label 2). Its metrics describe a simulation; they are not evidence of
+real-market performance or portfolio suitability. The legacy
+`demo-dataset.csv` (undated, row-order split) is kept only to reproduce the
+original paper.
+
+The research pipeline behind this upgrade, with temporal validation, a
+federated simulation, real-price simulation and a portfolio backtest, lives in
+[`research/`](research/README.md). Its findings are summarized in
+[`research/reports/FINAL_IMPLEMENTATION_REPORT.md`](research/reports/FINAL_IMPLEMENTATION_REPORT.md).
 
 ---
 
@@ -113,7 +125,10 @@ production-promotion decision after validation, not a normal setup step.
 │       │   ├── main.py             # Endpoints
 │       │   └── model.py            # GlobalModel (sklearn wrapper)
 │       ├── tests/                  # Contract + Python half of the parity tests
-│       └── demo-dataset.csv        # Synthetic demo dataset (30,000 rows)
+│       ├── dataset-v2.csv          # Dated, chronologically split training corpus (30,000 rows)
+│       └── demo-dataset.csv        # Legacy undated corpus (original paper only)
+│
+├── research/                       # Reproducible evaluation pipeline (see research/README.md)
 │
 └── packages/
     ├── model-contract/             # Generated, shared across TypeScript and Python
@@ -147,9 +162,17 @@ Each prediction is built from a **12-dimensional feature vector**:
 
 ### Model labels (not a live decision rule)
 
-The bundled model dataset still uses a historical heuristic and is not a source
-of economic truth. It is retained only for protected contract and compatibility
-work while P2 replaces it with outcome-based labels.
+`dataset-v2.csv` is labeled by a forward, net-of-cost outcome:
+
+```
+dCE = (t - w)'f + A [Var(w) - Var(t)] - c ||t - w||_1,   y = 1{dCE > 0}
+A = 45, c = 0.0035, horizon 21 trading sessions
+```
+
+The historical heuristic below is **not** a training label. It survives only as
+the browser's fallback signal when no compatible global model is available, and
+as the negative control in the research (a model trained on it scores AUC ≈ 0.98,
+because it recovers the rule; see `research/reports/phase1_temporal_report.md`):
 
 ```
 t_score = 2.5 × (2 / (1 + exp(-(days - 60) / 40)) - 1)

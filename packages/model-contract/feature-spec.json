@@ -1,9 +1,73 @@
 {
   "featureVersion": 1,
-  "scalerVersion": 1,
-  "modelVersion": 1,
-  "labelVersion": 0,
-  "featureNames": ["num_stocks", "max_stock_weight", "top3_concentration", "total_weight_drift", "portfolio_return", "portfolio_volatility", "sector_concentration", "days_since_last_rebalance", "market_return_30d", "market_volatility_30d", "market_drawdown_90d", "market_trend"],
-  "scalerMean": [8.9524, 0.359684, 0.564518, 0.432519, 0.059413, 0.020793, 0.524913, 125.8444, -0.000101, 0.027868, -0.182608, 0.4986],
-  "scalerStd": [3.763425, 0.166928, 0.250468, 0.237506, 0.208244, 0.011298, 0.226788, 73.296687, 0.069579, 0.015645, 0.138651, 0.500048]
+  "scalerVersion": 2,
+  "modelVersion": 2,
+  "labelVersion": 2,
+  "featureNames": [
+    "num_stocks",
+    "max_stock_weight",
+    "top3_concentration",
+    "total_weight_drift",
+    "portfolio_return",
+    "portfolio_volatility",
+    "sector_concentration",
+    "days_since_last_rebalance",
+    "market_return_30d",
+    "market_volatility_30d",
+    "market_drawdown_90d",
+    "market_trend"
+  ],
+  "scalerMean": [
+    12.831727761791567,
+    0.2711722207359126,
+    0.5290386006532135,
+    0.4013371514478224,
+    0.0508760880431855,
+    0.008920721731371751,
+    0.4770945584480591,
+    122.11097210058801,
+    0.01438779696030486,
+    0.008487037625207536,
+    -0.0379118878139881,
+    0.6911672713624422
+  ],
+  "scalerStd": [
+    10.059784221404044,
+    0.22773752921037194,
+    0.3139963349376216,
+    0.33913102910278003,
+    0.09252954700186948,
+    0.009482387780893777,
+    0.29157417334033847,
+    67.60232159932278,
+    0.04660607141707037,
+    0.0026395476085806493,
+    0.036413004297284085,
+    0.46201198508246344
+  ],
+  "provenance": {
+    "dataset": "apps/model-service/dataset-v2.csv",
+    "datasetSha256": "c8c9752238e45cba8eb3743b643a4bfbdf2bf94ad59320f534ba6a0e89ef83d4",
+    "generator": "research/pfiq/generator.py (mode=factor, seed=20260804)",
+    "scalerFit": "population mean/std over the 'train' partition only (n=15986)",
+    "split": {
+      "train": [
+        "2011-01-01",
+        "2019-12-31"
+      ],
+      "validation": [
+        "2020-01-01",
+        "2022-12-31"
+      ],
+      "test": [
+        "2023-01-01",
+        "2026-12-31"
+      ],
+      "embargo": 10,
+      "purge": true
+    },
+    "label": "y = 1{dCE > 0}, dCE = (t-w)'f + A[Var(w)-Var(t)] - c||t-w||_1, A=45.0, c=0.0035, H=21",
+    "producedBy": "research/scripts/make_contract.py",
+    "supersedes": "scalerVersion 1 (fitted on the legacy 5,000-row heuristic corpus)"
+  }
 }
