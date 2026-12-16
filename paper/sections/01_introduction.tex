@@ -1,27 +1,28 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A portfolio left alone drifts away from its target weights as its assets earn
-different returns~\cite{markowitz1952,sharpe1966}. Rebalancing restores the
-target, but every trade costs money and may sell positions whose strength
-persists~\cite{jegadeesh1993}. Practice relies on fixed rules: rebalance every
-quarter, or whenever drift crosses a band. Machine learning is an obvious
-candidate to replace them, because it can condition on the portfolio and the
-market state together~\cite{adedoyin_ai,kumari2024}.
+Differential asset returns gradually push portfolio weights away from their
+targets~\cite{markowitz1952,sharpe1966}. Returning a portfolio to its target
+curbs tracking error and concentration, yet each rebalance incurs trading costs
+and may trim winning positions too early~\cite{jegadeesh1993}. Institutional
+and retail practice therefore relies on fixed calendar schedules or drift
+bands, motivating machine learning models that condition jointly on portfolio
+state and market conditions~\cite{adedoyin_ai,kumari2024}.
 
-Two obstacles stand in the way. First, the data cannot reasonably be pooled:
-holdings reveal wealth and trading history, and no single investor produces
-enough decision states to learn from. Federated averaging~\cite{mcmahan2017}
-addresses this by sharing model updates instead of holdings. Second, there is
-no public label that records whether rebalancing a given state \emph{would have
-paid}. The easy way out is to label historical states with the output of the
-rule being replaced. The classifier then scores very well, because the label is
-a deterministic function of the features it reads: it recovers the rule, not
-the decision. We call this \emph{rule-oracle degeneracy}. It is one of several
-evaluation shortcuts that make rebalancing models look better than they are.
-Others are random splits over overlapping forward windows, simulated asset
-returns, current index constituents applied to the past, a default 0.5
-threshold, and classification metrics offered as evidence of investment value.
+Building and validating such a model faces two practical hurdles. First,
+holdings and trade histories are private and fragmented across investors, so
+individual accounts rarely generate enough decision states alone; federated
+averaging~\cite{mcmahan2017} avoids pooling raw holdings by exchanging model
+updates instead. Second, no public dataset records whether rebalancing a given
+state would have paid off. A convenient shortcut is to label historical states
+with the output of an existing heuristic rule. Because that rule is computed
+deterministically from the same input features, a classifier trained on it
+achieves high accuracy simply by approximating the rule rather than predicting
+beneficial trades---a failure we call \emph{rule-oracle degeneracy}. Other
+common practices likewise inflate results: random splits over overlapping
+forward windows, simulated asset returns, backward use of current index
+constituents, a default 0.5 cutoff, and treating classification scores as proof
+of investment value.
 
 This paper presents a federated necessity detector, shown in
 Fig.~\ref{fig:f1}, and evaluates it with each of these shortcuts removed. The
@@ -31,17 +32,17 @@ portfolio and the NIFTY~50 market. Its label is the sign of a forward
 
 \subsection{Contributions}
 \begin{itemize}
-\item \textbf{C1: Rule-oracle degeneracy, measured.} On identical rows, changing
-only the label function moves test AUC from \NewAUC{} to \NewRuleAUC, a gap of
-\NewGap. With real stock prices the gap is \ConGap. The rule itself predicts
-real outcomes at only \NewHeurAUC: imitating it and deciding well are almost
-unrelated.
-\item \textbf{C2: The cost of evaluation shortcuts, quantified.} We vary one
-shortcut at a time (Table~\ref{tab:r7}). Split protocol inflates AUC by
-0.01--0.02. Simulated returns create about 0.08 AUC of apparent return-timing
-skill. A simulator-trained model loses its calibration on real data. The
-default threshold produces hundreds of trades, and a standard band rule turns
-out to be mis-specified.
+\item \textbf{Quantifying rule-oracle degeneracy (C1).} Keeping the rows, split,
+and model fixed while switching only the label raises test AUC from \NewAUC{} to
+\NewRuleAUC{} (\NewGap), and from \ConAUC{} to \ConRuleAUC{} (\ConGap) on real
+constituent prices. Against forward outcomes, the heuristic itself scores only
+\NewHeurAUC{}, showing that mimicking the rule does not produce useful trades.
+\item \textbf{Measuring individual evaluation shortcuts (C2).} Varying one
+shortcut at a time in Table~\ref{tab:r7} shows that non-chronological splits add
+0.01--0.02 AUC, factor-simulated returns create about 0.08 AUC of apparent
+return-timing skill and miscalibrate probabilities on real prices, a 0.5
+threshold overtrades, and the equal-weight band rule is mis-specified for
+non-uniform targets.
 \item \textbf{C3: An honest portfolio-level evaluation.} The protocol uses
 point-in-time constituents, real adjusted closes, next-session execution, exact
 costs, a threshold frozen on validation, and a time-block bootstrap. Under it

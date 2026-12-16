@@ -25,11 +25,12 @@ This work & \textbf{Rebalancing necessity} & Logistic detector with FedAvg & Yes
 
 \vspace{0.5mm}
 \raggedright\footnotesize
-\textit{Note:} The two columns that isolate the gap are the last two. No surveyed work poses
-rebalancing necessity as a supervised binary decision, and none derives its labels
-from a forward, net-of-cost outcome; where labels exist they are engineered
-targets or reinforcement rewards. In the federated column,
-this work evaluates FedAvg on five simulated clients under IID, profile and
-Dirichlet partitions; \cite{noseda2025} and \cite{yu2022fedrl} report federated
-experiments on their own tasks.
+\textit{Note:} Key differences appear in the rightmost two columns: prior studies
+either frame rebalancing conceptually or optimize portfolio weights directly,
+whereas we cast rebalancing necessity as a binary classification problem
+supervised by forward net-of-cost outcomes rather than hand-crafted targets or
+reinforcement signals. Regarding federation, \cite{noseda2025} and
+\cite{yu2022fedrl} examine volatility forecasting and portfolio RL
+respectively, while our experiments evaluate FedAvg across five simulated
+clients under IID, profile-based, and Dirichlet data partitions.
 \end{table*}

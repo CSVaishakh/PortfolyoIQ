@@ -22,48 +22,44 @@ scikit-learn 1.7.2).
 
 \subsection{Rule-oracle degeneracy}
 
-On the dated corpus, the detector trained on heuristic labels reaches test AUC
-\NewRuleAUC{}. Trained on outcome labels, it reaches \NewAUC{} (95\% date-block
-CI \NewAUCci), with ECE \NewECE{} and MCC \NewMCC. The gap is
-$\Delta_{\mathrm{deg}}=\NewGap$. With real point-in-time prices the
-corresponding values are \ConRuleAUC, \ConAUC{} and \ConGap. The mechanism is
-visible in the labels themselves:
-\begin{itemize}
-\item elapsed time correlates \CorrDaysRule{} with the heuristic label but
-\CorrDaysOut{} with the outcome label;
-\item the two labels agree on only \Agree{} of rows;
-\item scored as a decision rule against outcomes, the heuristic reaches
-\NewHeurAUC, the calendar rule \NewCalAUC{} and the band rule \NewBandAUC.
-\end{itemize}
-A model trained on the rule therefore inherits a near-chance decision while
-reporting near-perfect accuracy. The same gap appeared under an undated
-row-order protocol (\OldGap), so the finding does not depend on the split. A
-random forest beats the linear detector by \NewRF{} against \NewAUC, a smaller
-margin than under the row-order protocol (\OldRF{} against \OldAUC).
+Trained on heuristic labels from the dated corpus, the logistic detector
+reaches a test AUC of \NewRuleAUC{}, compared with \NewAUC{} (95\% date-block CI
+\NewAUCci, ECE \NewECE{}, MCC \NewMCC) when trained on forward outcome labels---a
+degeneracy gap of $\Delta_{\mathrm{deg}}{=}\NewGap$. With point-in-time
+constituent prices, those AUCs are \ConRuleAUC{} and \ConAUC{}, giving
+$\Delta_{\mathrm{deg}}{=}\ConGap$. The underlying targets explain why: elapsed
+time correlates \CorrDaysRule{} with the heuristic label against only
+\CorrDaysOut{} with outcomes, and the two labels agree on just \Agree{} of
+rows. Scored directly against outcomes, the heuristic achieves \NewHeurAUC{}
+AUC, versus \NewCalAUC{} for the 90-session calendar rule and \NewBandAUC{} for
+the drift band. Supervising on the legacy rule thus preserves a near-chance
+decision rule behind high classification scores. The same gap (\OldGap) holds
+under an undated row-order split, showing the effect is not split-dependent. A
+random forest beats logistic regression only modestly under chronological
+validation (\NewRF{} vs.\ \NewAUC), a smaller margin than under row-order
+splits (\OldRF{} vs.\ \OldAUC).
 
 \subsection{What each shortcut costs}
 
-Table~\ref{tab:r7} varies one shortcut at a time against the honest protocol.
-\begin{itemize}
-\item \textbf{Labels dominate everything else:} switching to heuristic labels
-inflates AUC by \NewGap.
-\item \textbf{Split protocol is the smallest effect.} Row-order and random splits
-inflate AUC by 0.01--0.02. Removing purge and embargo changes the chronological
-estimate by at most 0.003 (\EmbZero{} with no embargo against \EmbFortyTwo{}
-with 42 sessions), so the inflation comes mainly from mixing market regimes,
-not from overlapping labels. Yearly walk-forward AUC is
-\WFMean${}\pm{}$\WFSd, with a range of \WFMin--\WFMax, so regime variation
-exceeds any protocol effect.
-\item \textbf{Simulated returns create apparent skill.} Table~\ref{tab:r4} and
-Fig.~\ref{fig:sens} show that at $A{=}0$, where the label is pure return timing,
-real prices give AUC \ConAzero{}, close to chance. The factor simulator gives
-\FacAzero, and its reversion term is the likely source of the difference. AUC
-rises steadily with $A$, because the variance term is computable at decision
-time. The detector is a \emph{risk-reduction} signal.
-\item \textbf{Simulator-trained probabilities do not transfer.} Served on real
-data, the factor-trained model keeps its ranking (AUC \CrossAUC) but loses its
-calibration (ECE \CrossECE{} against \ConECE{} when retrained).
-\end{itemize}
+Table~\ref{tab:r7} isolates each shortcut relative to the chronological,
+real-price protocol. Label choice dominates: switching to heuristic targets
+inflates test AUC by \NewGap. Split design has a much smaller impact, adding
+0.01--0.02 AUC under row-order or random splits. Dropping purge and embargo
+windows shifts the chronological estimate by at most 0.003 (\EmbZero{} with no
+embargo vs.\ \EmbFortyTwo{} at 42 sessions), meaning split inflation stems
+mostly from mixing market regimes rather than overlapping labels; annual
+walk-forward AUC averages \WFMean${}\pm{}$\WFSd{} (range \WFMin--\WFMax),
+larger than any boundary effect.
+
+Return simulation introduces a sharper distortion. In Table~\ref{tab:r4} and
+Fig.~\ref{fig:sens}, setting risk aversion $A{=}0$ isolates pure return timing,
+where real constituent prices give near-chance AUC (\ConAzero) while the factor
+simulator yields \FacAzero{}, likely from its mean-reversion term. Test AUC
+rises steadily with $A$ as the trailing variance term becomes dominant, showing
+that the detector acts mainly as a risk-reduction signal rather than a return
+forecaster. Simulator-trained probabilities also fail to transfer: applied to
+real data without retraining, the factor model preserves ranking (AUC \CrossAUC)
+but becomes miscalibrated (ECE \CrossECE{} vs.\ \ConECE{} when retrained).
 
 \input{tables/r4_sensitivity}
 \begin{figure}[tb]
@@ -76,33 +72,28 @@ $A$ for four cost levels, with simulated (left) and real (right) returns.}
 
 \subsection{Portfolio backtest}
 
-The validation backtest selects $\theta{=}\ThrCon$ for the detector trained on
-real prices. It selects $\theta{=}\ThrFac$, the top of the grid, for the
-simulator-trained detector, whose probabilities are too high on real data.
-Table~\ref{tab:r5} and Fig.~\ref{fig:bt} show the test period. Three results
-matter.
-\begin{enumerate}
-\item \textbf{The original band rule is mis-specified.} It measures drift from
-\emph{equal} weight, so for unequal targets it stays true after rebalancing.
-It fired in nearly every session for concentrated portfolios (mean \RebC,
-median 0) and never for diversified ones.
-\item \textbf{The threshold, not the classifier, makes the trading rule.} At
-$p\geq0.5$ the same model rebalances \RebDhalf{} times and reaches Sharpe
-\SharpeDhalf. At the validated threshold it rebalances \RebD{} times and reaches
-\SharpeD.
-\item \textbf{The detector is economical but not superior.} It equals the calendar
-rule's Sharpe (\SharpeD{} against \SharpeB) at \CostD\% instead of \CostB\% in
-costs. Table~\ref{tab:r6} gives the paired differences:
-\begin{itemize}
-\item across portfolios, D beats buy-and-hold (\DASharpe{} Sharpe) and the band
-rule, is level with B (\DBSharpe, \DBSharpeCI), and trails C$'$
-(CAGR \DCpCAGR\,pp);
-\item over time, every interval includes zero, for example \DBtime\,pp a year
-against B (\DBtimeCI).
-\end{itemize}
-\end{enumerate}
-The ranking holds across costs of 10--50\,bps. The detector overtakes the
-calendar rule above about 30\,bps, and C$'$ ranks first throughout.
+On the 2020--22 validation backtest, grid search selects $\theta{=}\ThrCon$ for
+the constituent-trained detector and $\theta{=}\ThrFac$ (the upper grid bound)
+for the factor-trained model, whose probabilities skew too high on real prices.
+Table~\ref{tab:r5} and Fig.~\ref{fig:bt} report the 2023--26 test results.
+First, the baseline band rule C is mis-specified for unequal targets: measuring
+drift from \emph{equal} weight keeps the trigger active even right after a
+rebalance, firing on nearly every session for concentrated portfolios (mean
+\RebC{} rebalances, median 0) and never for diversified ones. Second, threshold
+selection drives trading behavior far more than classifier ranking: at the
+default $p\geq0.5$ cutoff, the constituent model triggers \RebDhalf{} rebalances
+(Sharpe \SharpeDhalf), whereas the validated $\theta{=}\ThrCon$ threshold trims
+this to \RebD{} rebalances and lifts Sharpe to \SharpeD.
+
+Third, the validated detector matches the 90-session calendar rule's Sharpe
+(\SharpeD{} vs.\ \SharpeB) while cutting costs from \CostB\% to \CostD\%, yet it
+does not outperform simple rules. In Table~\ref{tab:r6}, strategy D beats
+buy-and-hold (\DASharpe{} Sharpe) and band C across portfolios, sits level with
+calendar rule B (\DBSharpe, 95\% CI \DBSharpeCI), and slightly trails the
+target-relative band C$'$ (CAGR \DCpCAGR\,pp). Under the time-block bootstrap,
+every interval covers zero, including \DBtime\,pp/year against B (\DBtimeCI).
+Across costs of 10--50\,bps the ordering holds, with D passing B above roughly
+30\,bps and C$'$ leading throughout.
 
 \input{tables/r6_paired}
 
@@ -117,19 +108,20 @@ Under strong Dirichlet skew ($\alpha{=}0.1$) it falls to
 \FedDirLow${}\pm{}$\FedDirLowSd, still far above clients training alone
 (\LocalDirLow).
 
-Robustness is a negative result. One client sending sign-flipped updates
-amplified twenty-fold drives AUC to \AttNoClip{} without clipping and to
-\AttClipFive{} at the platform's $L{=}5$. Norm clipping bounds each client's
-influence per round, but it is not robust aggregation. Contract gating works:
-a client with a stale scaler version was rejected in \StaleRejected{} of 50
-rounds, and training continued. No differential privacy or secure aggregation
-is implemented, and no formal privacy guarantee is claimed.
+Adversarial robustness, however, is missing. A single client sending
+$20\times$-scaled sign-flipped gradients drops test AUC to \AttNoClip{} without
+clipping and \AttClipFive{} under the platform's $L{=}5$ norm bound, showing
+that per-round norm clipping alone does not stop poisoning. Contract gating
+works as intended: updates from a client with a stale scaler version were
+rejected in \StaleRejected{} of 50 rounds while training continued. No
+differential privacy or secure aggregation is deployed, and formal privacy is
+not claimed.
 
 \subsection{Checklist for evaluating rebalancing detectors}
 
-The measurements above reduce to a short checklist (Table~\ref{tab:checklist}).
-Each item names the failure it prevents and the size of that failure in this
-study.
+Table~\ref{tab:checklist} summarizes these empirical findings as a compact
+evaluation checklist, linking each requirement to the failure mode it prevents
+and the distortion observed here.
 
 \begin{table}[!tb]
 \centering
