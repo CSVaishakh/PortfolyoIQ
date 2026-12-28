@@ -5,9 +5,10 @@
 \subsection{Decision and outcome label}
 
 At the close of session $d$, a portfolio with target weights $t$ has drifted to
-weights $w$ over $\tau$ sessions. Let $f$ be the realized asset returns over
-$(d,d{+}H]$, with $H{=}21$. Rebalancing now is worthwhile if it raises the
-investor's net certainty equivalent:
+weights $w$ over the $\tau$ sessions since its last rebalance. Let $f$ be the
+realized asset returns over $(d,d{+}H]$, with $H{=}21$. Rebalancing at $d$ is
+worthwhile if it raises the investor's certainty equivalent over that horizon
+after costs:
 \begin{equation}\label{eq:e23}
 \begin{aligned}
 \Delta\mathrm{CE} ={}& (t-w)^{\!\top} f + A\bigl[\mathrm{Var}(w)-\mathrm{Var}(t)\bigr]
@@ -15,9 +16,12 @@ investor's net certainty equivalent:
 y_O ={}& \mathbf{1}\{\Delta\mathrm{CE} > 0\},
 \end{aligned}
 \end{equation}
-with risk aversion $A{=}45$ and cost $c{=}35$\,bps. The three terms are a
-\emph{return gain}, which depends on the future; a \emph{risk gain}, which is
-computable at $d$ from a trailing covariance; and a turnover \emph{cost}.
+with risk aversion $A{=}45$ and cost $c{=}35$\,bps. The first term, the
+\emph{return gain}, depends on future returns and is unknown at $d$. The second,
+the \emph{risk gain}, is computable at $d$ from a trailing covariance. The third
+is the turnover \emph{cost}. Setting $A{=}0$ removes the risk gain, which tests
+how much of the detector's skill comes from the term known in advance
+(Section~\ref{sec:implementation}).
 
 \subsection{Features and versioned contract}
 
@@ -30,68 +34,70 @@ cross-sectional dispersion, and maximum sector weight;
 \item four NIFTY~50 descriptors: 30-session return, 30-session volatility,
 90-session drawdown, and $\mathbf{1}\{\mathrm{MA}_{20}>\mathrm{MA}_{50}\}$.
 \end{itemize}
-To prevent look-ahead leakage, all twelve descriptors rely strictly on market
-and portfolio information available at the close of day $d$; this invariant is
-verified by a unit test that perturbs all subsequent prices and asserts
-bit-identical feature outputs. Together with standardization parameters and four
-version identifiers (covering features, scaler, model, and labels), the feature
-ordering is codified in a shared schema containing five reference fixtures.
-Numerical agreement with these fixtures is enforced within $10^{-5}$ in the
-browser runtime and $10^{-12}$ in Python, and any version mismatch causes the
-client, platform, or model service to reject the request.
+Every feature uses only information available at the close of $d$. A unit test
+enforces this by corrupting all later prices and checking that the features
+are bit-identical. The same model is trained in Python and served in the
+browser, so the feature order, the standardization constants and four version
+numbers (feature, scaler, model and label) are fixed in a shared contract with
+five reference vectors. The browser must reproduce these vectors to within
+$10^{-5}$ and the Python services to within $10^{-12}$, and the client, the
+platform and the model service each reject a request whose contract versions do
+not match.
 
 \subsection{Rule-oracle degeneracy}
 
-Let $y_R=g(x)$ denote the binary decision produced by the system's legacy
-heuristic $g$ over the same feature vector, where $g$ applies a sigmoid
-transform to a logistic time-decay curve combined with bounded offsets for
-drift, concentration, drawdown, market trend, and volatility. Training an
-identical classifier separately on $y_R$ and $y_O$ while keeping the sample
-rows, chronological split, scaling parameters, and scoring pipeline unchanged
-yields the AUC discrepancy
+Let $y_R=g(x)$ be the binary output of the system's original heuristic,
+computed from the same feature vector. The heuristic $g$ applies a sigmoid to a
+logistic function of elapsed time, combined with bounded adjustments for drift,
+concentration, drawdown, market trend and volatility. We train the same
+classifier twice, once on $y_R$ and once on $y_O$, keeping the rows,
+chronological split, scaler and evaluation code fixed, and define the
+degeneracy gap as
 \begin{equation}\label{eq:gap}
 \Delta_{\mathrm{deg}} = \mathrm{AUC}\bigl(\hat p_R;\,y_R\bigr) - \mathrm{AUC}\bigl(\hat p_O;\,y_O\bigr).
 \end{equation}
-Since $y_R$ depends deterministically on $x$, the first term reflects only the
-model's capacity to approximate the heuristic rule rather than its ability to
-predict profitable trades.
+Because $y_R$ is a deterministic function of $x$, the first term measures how
+well the model class can reproduce the rule, not how well it identifies
+beneficial trades.
 
 \subsection{Dated states on real market paths}
 
-We generate 30{,}000 portfolio decision states anchored to actual NIFTY~50
-trading dates spanning August 2011 through July 2026 (3{,}678 sessions). Each
-record specifies the prior rebalance session $t_0{=}d{-}\tau$ (for
-$\tau\in[5,170]$), the evaluation date $d$, and the horizon end $d{+}H$, with
-log-normal target allocations drawn across six portfolio profiles ranging from
-broad index coverage to heavily concentrated baskets. Two alternative
-asset-return generators are evaluated:
+The 30{,}000 decision states are placed on real NIFTY~50 sessions (3{,}678
+sessions from August 2011 to July 2026), so every row has a calendar date and
+the split below can be chronological. Each record stores the last rebalance
+session $t_0{=}d{-}\tau$ with $\tau\in[5,170]$, the decision date $d$ and the
+label end $d{+}H$. Target weights are log-normal and follow six basket
+profiles, from whole-index holdings to a single dominant position. Asset
+returns come from one of two sources, so that simulator effects can be
+isolated:
 \begin{itemize}
-\item \emph{Factor mode:} using current index constituents, individual asset
-returns combine a $\beta_i$-scaled index component with simulated sector noise,
-idiosyncratic shocks, and a regime-sensitive mean-reversion term.
-\item \emph{Constituent mode:} asset paths are taken directly from adjusted
-closing prices of the historical \emph{point-in-time} NIFTY~50 members active
-at $t_0$, assembled from 47 dated index revisions (maintaining 50 constituents
-per interval), with portfolio variance estimated via a diagonally shrunk
-126-session trailing covariance matrix and no simulated return terms.
+\item \emph{Factor mode} uses today's index constituents. Each stock's return is
+its $\beta_i$ times the real index return, plus simulated sector and
+idiosyncratic shocks and a regime-dependent reversion term.
+\item \emph{Constituent mode} uses the real adjusted closes of the
+\emph{point-in-time} index members at $t_0$, reconstructed from 47 dated index
+changes so that every period has exactly 50 members. Portfolio variance comes
+from a trailing 126-session covariance shrunk toward its diagonal, and no
+component is simulated.
 \end{itemize}
 
 \subsection{Chronological split with purge and embargo}
 
 Decision dates are split into train (2011--19), validation (2020--22) and test
-(2023--26). Let $s_k$ be the first session of period $P_k$, and let row $i$
-have decision date $d_i$ and label end $e_i$. We purge rows whose label window
-crosses into a later period, and embargo the first $E$ sessions of each later
-period:
+(2023--26). Each label looks 21 sessions ahead, so a row near the end of one
+period can share future returns with rows in the next. Let $s_k$ be the first
+session of period $P_k$, and let row $i$ have decision date $d_i$ and label end
+$e_i$. We purge rows whose label window reaches into a later period, and
+embargo the first $E$ sessions of each later period:
 \begin{align}
 \text{purge: }& \{i\in P_k: e_i\geq s_{k+1}\},\label{eq:purge}\\
 \text{embargo: }& \{i\in P_k: d_i<s_k+E\},\ k\geq2,\ E{=}10.\label{eq:embargo}
 \end{align}
-This removes \PurgedTrain{} training rows and \PurgedVal{} validation rows, and
-embargoes \EmbTest{} test rows. The standardization constants are fitted on the
-training period only. Because portfolio states sampled on the same session experience identical market
-movements, confidence intervals for test AUC are obtained by bootstrapping over
-distinct decision dates rather than individual rows.
+Purging removes \PurgeTrain{} training and \PurgeVal{} validation rows, and the
+embargo removes \EmbVal{} validation and \EmbTestRows{} test rows. The
+standardization constants are fitted on the training period only. Rows that
+share a decision date share a market path, so confidence intervals for test AUC
+come from a bootstrap over decision dates rather than over rows.
 
 \subsection{Model and shared objective}
 
@@ -100,42 +106,46 @@ $z$. Every trainer, centralized or on a client, minimizes
 \begin{equation}\label{eq:obj}
 J(\theta)=\frac1n\sum_{i}\ell\bigl(y_i,p(x_i)\bigr)+\frac{1}{2Cn}\lVert\mathbf{w}\rVert^2,\quad C{=}1,
 \end{equation}
-whose minimizer equals scikit-learn's \texttt{LogisticRegression}$(C)$. The
-linear model is chosen because its parameters, a weight vector and an
-intercept, are exactly what federated averaging combines, and because its
-probabilities are calibrated.
+whose minimizer equals that of scikit-learn's \texttt{LogisticRegression}$(C)$.
+We use a linear model for two reasons. Its parameters, a weight vector and an
+intercept, are exactly the quantities that federated averaging combines, and
+with the convex objective~\eqref{eq:obj} the federated result can be checked
+against a single centralized optimum. Its probabilities can also be shown to
+users directly; on the test period their expected calibration error is low
+(Section~\ref{sec:implementation}).
 
 \subsection{Federated averaging}
 
-Client heterogeneity is modeled across five simulated participants assigned
-distinct portfolio archetypes: conservative diversified, high volatility,
-concentrated, high turnover, and mixed. In addition to IID and
-profile-segregated splits, we examine non-IID partitions generated via a
-Dirichlet($\alpha$) distribution over basket-by-label strata~\cite{hsu2019noniid}.
-During each communication round, sampled clients perform local SGD updates on
-their local objective $J_k$ (matching~\eqref{eq:obj}) and transmit the
-parameter delta $\Delta_k{=}\theta_k{-}\theta_g$, sample size $n_k$, and
-contract metadata to the coordinator. Any update carrying incompatible contract
-versions is discarded; provided at least two valid updates remain, the server
-applies L2 norm clipping ($L{=}5$) and sample-weighted averaging:
+Five simulated clients hold dated states drawn from different profiles:
+conservative diversified, high volatility, concentrated, high turnover and
+mixed. Data are partitioned IID, by profile, or by a Dirichlet($\alpha$)
+distribution over basket-by-label groups~\cite{hsu2019noniid}, where smaller
+$\alpha$ gives more skewed clients. In each round, every sampled client runs
+local SGD on its own objective $J_k$, of the form~\eqref{eq:obj}, and returns
+its update $\Delta_k=\theta_k-\theta_g$, its sample count $n_k$ and its contract
+versions. The server discards updates with mismatched versions, then clips and
+averages the rest:
 \begin{equation}\label{eq:fedavg}
 \tilde\Delta_k=\Delta_k\min\!\Bigl(1,\tfrac{L}{\lVert\Delta_k\rVert_2}\Bigr),\quad
-\theta_g\leftarrow\theta_g+\sum_{k}\frac{n_k}{\sum_j n_j}\tilde\Delta_k .
+\theta_g\leftarrow\theta_g+\sum_{k}\frac{n_k}{\sum_j n_j}\tilde\Delta_k ,
 \end{equation}
-Because the weighted sum $\sum_k (n_k/n)J_k$ recovers the global objective $J$,
-the centralized minimizer remains a fixed point of the federated procedure. Unit
-tests verify both that full-batch FedAvg matches centralized gradient descent
-within $10^{-12}$ and that the browser trainer converges to the exact solution
-of~\eqref{eq:obj}---a check that caught and corrected an earlier $2n$-fold
-over-penalization bug in the client regularization term.
+with $L{=}5$. A new global model activates only if at least two valid updates
+arrive. Because $\sum_k (n_k/n)J_k=J$, the centralized optimum is a fixed point
+of this procedure, so any remaining gap between federated and centralized
+results comes from heterogeneity, clipping and local optimization rather than
+from mismatched objectives. Two tests check this property. Full-batch FedAvg
+must equal centralized gradient descent to $10^{-12}$, and the browser trainer
+must converge to the exact optimum of~\eqref{eq:obj}. The second test fails on
+the original browser trainer, whose penalty was $2n$ times too strong.
 
 \subsection{Portfolio backtest}
 
-Portfolios are formed on the first session of a period from members eligible on
-that day. Their holdings are then fixed, and a stock that stops trading is held
-at its last price. A signal at the close of session $x$ trades at the close of
-$x{+}1$. Rebalancing holdings $v$ (value $V$) to targets $t$ leaves the value
-$V'$ that solves
+Portfolios are formed on the first session of a period from the members
+eligible on that day. Their holdings are then fixed, and a stock that stops
+trading is held at its last price. A signal computed at the close of session
+$x$ is executed at the close of $x{+}1$, so no trade uses a price that was
+unknown when the signal was formed. Rebalancing holdings $v$ (value $V$) to
+targets $t$ leaves the value $V'$ that solves
 \begin{equation}\label{eq:cost}
 V'=V-c\sum_i|t_iV'-v_i| .
 \end{equation}
@@ -147,17 +157,18 @@ The strategies are:
 \item \textbf{C$'$}: a target-relative band, $\sum_i|w_i-t_i|>0.20$;
 \item \textbf{D}: rebalance when $p(x)\ge\theta$.
 \end{itemize}
-The threshold $\theta$ is chosen on a 2020--22 validation backtest of 200
-portfolios. It maximizes the realized certainty equivalent
+The threshold $\theta$ is chosen on a separate 2020--22 validation backtest of
+200 portfolios to maximize the realized certainty equivalent
 $21\bar r-21A\,\widehat{\mathrm{Var}}(r)$, the label's own objective, and is
 then frozen. The test backtest runs 300 new portfolios from 2023-01 to 2026-07,
-and every strategy sees identical portfolios and prices.
+and every strategy sees the same portfolios and prices.
 
 We report CAGR, volatility, Sharpe and Sortino ratios ($r_f{=}6\%$, 252
 sessions a year), maximum drawdown, Calmar ratio, turnover, costs and the
-number of rebalances. Strategy comparisons report 95\% confidence intervals from two complementary
-resampling schemes so that portfolio-days are never assumed independent: a
-\emph{cross-portfolio} paired bootstrap that quantifies sensitivity to portfolio
-composition, and a 21-session \emph{circular block bootstrap over
-time}~\cite{politis1992} applied to the daily return differences of the
-equal-weighted portfolio average to account for serial market-path dependence.
+number of rebalances. Strategy differences receive 95\% confidence intervals
+from two resampling schemes, neither of which treats portfolio-days as
+independent. A \emph{cross-portfolio} paired bootstrap captures variation in
+portfolio composition but understates path risk, because all portfolios share
+one market path. A 21-session \emph{circular block bootstrap over
+time}~\cite{politis1992}, applied to the average portfolio's daily return
+difference, captures market-path uncertainty.

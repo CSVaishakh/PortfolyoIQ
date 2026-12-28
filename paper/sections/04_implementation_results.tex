@@ -13,53 +13,59 @@ Sharpe ratio. Strategy differences are fractions of a percent of wealth.}
 
 \subsection{Implementation}
 
-The detector runs in the three-tier system of Fig.~\ref{fig:f1}. A browser tier
-computes and standardizes features and runs inference. A platform tier holds
-identity and the aggregation core. A model tier is the authoritative trainer,
-using a dated dataset with a split column. All experiments come from
-configuration files with fixed seeds and run on a CPU (Python 3.11,
+The detector runs in the three-tier system of Fig.~\ref{fig:f1}. The browser
+tier computes and standardizes features and runs inference. The platform tier
+holds identity and the aggregation core. The model tier is the authoritative
+trainer and uses a dated dataset with a split column. Every experiment is
+driven by a configuration file with fixed seeds and runs on a CPU (Python 3.11,
 scikit-learn 1.7.2).
 
 \subsection{Rule-oracle degeneracy}
 
-Trained on heuristic labels from the dated corpus, the logistic detector
-reaches a test AUC of \NewRuleAUC{}, compared with \NewAUC{} (95\% date-block CI
-\NewAUCci, ECE \NewECE{}, MCC \NewMCC) when trained on forward outcome labels---a
-degeneracy gap of $\Delta_{\mathrm{deg}}{=}\NewGap$. With point-in-time
-constituent prices, those AUCs are \ConRuleAUC{} and \ConAUC{}, giving
-$\Delta_{\mathrm{deg}}{=}\ConGap$. The underlying targets explain why: elapsed
-time correlates \CorrDaysRule{} with the heuristic label against only
-\CorrDaysOut{} with outcomes, and the two labels agree on just \Agree{} of
-rows. Scored directly against outcomes, the heuristic achieves \NewHeurAUC{}
-AUC, versus \NewCalAUC{} for the 90-session calendar rule and \NewBandAUC{} for
-the drift band. Supervising on the legacy rule thus preserves a near-chance
-decision rule behind high classification scores. The same gap (\OldGap) holds
-under an undated row-order split, showing the effect is not split-dependent. A
-random forest beats logistic regression only modestly under chronological
-validation (\NewRF{} vs.\ \NewAUC), a smaller margin than under row-order
-splits (\OldRF{} vs.\ \OldAUC).
+Trained on heuristic labels, the logistic detector reaches test AUC
+\NewRuleAUC{} on the dated corpus. Trained on forward outcome labels for the
+same rows, it reaches \NewAUC{} (95\% date-block CI \NewAUCci), with ECE
+\NewECE{} and MCC \NewMCC, so $\Delta_{\mathrm{deg}}{=}\NewGap$. With
+point-in-time constituent prices, the two AUCs are \ConRuleAUC{} and \ConAUC{}
+($\Delta_{\mathrm{deg}}{=}\ConGap$).
+
+The labels themselves show where the gap comes from. Elapsed time correlates
+\CorrDaysRule{} with the heuristic label but only \CorrDaysOut{} with the
+outcome label, and the two labels agree on \Agree{} of rows. Scored directly
+against outcomes, the heuristic reaches AUC \NewHeurAUC, the 90-session calendar
+rule \NewCalAUC{} and the drift band \NewBandAUC. A model trained on the
+heuristic therefore learns a near-chance decision rule while reporting
+near-perfect classification. The gap is \OldGap{} under the original undated
+row-order split, so it does not depend on the split protocol. A random forest
+improves on logistic regression only modestly under chronological validation
+(\NewRF{} against \NewAUC), and by less than under the row-order split
+(\OldRF{} against \OldAUC).
 
 \subsection{What each shortcut costs}
 
-Table~\ref{tab:r7} isolates each shortcut relative to the chronological,
-real-price protocol. Label choice dominates: switching to heuristic targets
-inflates test AUC by \NewGap. Split design has a much smaller impact, adding
-0.01--0.02 AUC under row-order or random splits. Dropping purge and embargo
-windows shifts the chronological estimate by at most 0.003 (\EmbZero{} with no
-embargo vs.\ \EmbFortyTwo{} at 42 sessions), meaning split inflation stems
-mostly from mixing market regimes rather than overlapping labels; annual
-walk-forward AUC averages \WFMean${}\pm{}$\WFSd{} (range \WFMin--\WFMax),
-larger than any boundary effect.
+Table~\ref{tab:r7} changes one shortcut at a time relative to the full
+protocol. The label is by far the largest effect: heuristic labels inflate test
+AUC by \NewGap. The split design matters much less. Row-order and random splits
+add 0.01--0.02 AUC, whereas changing the embargo from 0 to 42 sessions moves
+the chronological estimate by at most 0.003 (\EmbZero{} against
+\EmbFortyTwo). Purging and embargo address overlapping labels, so we attribute
+the inflation from row-order and random splits mainly to mixing market regimes
+between training and test rather than to label overlap. Yearly walk-forward
+AUC, \WFMean${}\pm{}$\WFSd{} (range \WFMin--\WFMax), varies more than any
+protocol effect.
 
-Return simulation introduces a sharper distortion. In Table~\ref{tab:r4} and
-Fig.~\ref{fig:sens}, setting risk aversion $A{=}0$ isolates pure return timing,
-where real constituent prices give near-chance AUC (\ConAzero) while the factor
-simulator yields \FacAzero{}, likely from its mean-reversion term. Test AUC
-rises steadily with $A$ as the trailing variance term becomes dominant, showing
-that the detector acts mainly as a risk-reduction signal rather than a return
-forecaster. Simulator-trained probabilities also fail to transfer: applied to
-real data without retraining, the factor model preserves ranking (AUC \CrossAUC)
-but becomes miscalibrated (ECE \CrossECE{} vs.\ \ConECE{} when retrained).
+Simulated returns produce a larger distortion. Table~\ref{tab:r4} and
+Fig.~\ref{fig:sens} vary the risk aversion $A$. At $A{=}0$ the label measures
+return timing alone. On real constituent prices, test AUC is then \ConAzero,
+close to chance, whereas the factor simulator gives \FacAzero; the simulator's
+reversion term is the likely source of this difference. On real prices, test
+AUC rises with every increase in $A$, to \ConAhundred{} at $A{=}100$, as the
+variance term, which is computable at decision time, gains weight in the label.
+The detector is therefore mainly a risk-reduction signal rather than a return
+forecaster. Probabilities learned on the simulator also do not transfer. Served
+on real data without retraining, the factor-trained model keeps most of its
+ranking (AUC \CrossAUC) but loses its calibration (ECE \CrossECE, against
+\ConECE{} for a model retrained on real prices).
 
 \input{tables/r4_sensitivity}
 \begin{figure}[tb]
@@ -72,28 +78,34 @@ $A$ for four cost levels, with simulated (left) and real (right) returns.}
 
 \subsection{Portfolio backtest}
 
-On the 2020--22 validation backtest, grid search selects $\theta{=}\ThrCon$ for
-the constituent-trained detector and $\theta{=}\ThrFac$ (the upper grid bound)
-for the factor-trained model, whose probabilities skew too high on real prices.
-Table~\ref{tab:r5} and Fig.~\ref{fig:bt} report the 2023--26 test results.
-First, the baseline band rule C is mis-specified for unequal targets: measuring
-drift from \emph{equal} weight keeps the trigger active even right after a
-rebalance, firing on nearly every session for concentrated portfolios (mean
-\RebC{} rebalances, median 0) and never for diversified ones. Second, threshold
-selection drives trading behavior far more than classifier ranking: at the
-default $p\geq0.5$ cutoff, the constituent model triggers \RebDhalf{} rebalances
-(Sharpe \SharpeDhalf), whereas the validated $\theta{=}\ThrCon$ threshold trims
-this to \RebD{} rebalances and lifts Sharpe to \SharpeD.
+On the 2020--22 validation backtest, the threshold search selects
+$\theta{=}\ThrCon$ for the detector trained on real prices and
+$\theta{=}\ThrFac$, the top of the grid, for the simulator-trained detector,
+whose probabilities run too high on real data. Table~\ref{tab:r5} and
+Fig.~\ref{fig:bt} report the 2023--26 test period.
 
-Third, the validated detector matches the 90-session calendar rule's Sharpe
-(\SharpeD{} vs.\ \SharpeB) while cutting costs from \CostB\% to \CostD\%, yet it
-does not outperform simple rules. In Table~\ref{tab:r6}, strategy D beats
-buy-and-hold (\DASharpe{} Sharpe) and band C across portfolios, sits level with
-calendar rule B (\DBSharpe, 95\% CI \DBSharpeCI), and slightly trails the
-target-relative band C$'$ (CAGR \DCpCAGR\,pp). Under the time-block bootstrap,
-every interval covers zero, including \DBtime\,pp/year against B (\DBtimeCI).
-Across costs of 10--50\,bps the ordering holds, with D passing B above roughly
-30\,bps and C$'$ leading throughout.
+First, the original band rule C is mis-specified for unequal targets. It
+measures drift from \emph{equal} weight, so for a concentrated target the
+trigger stays true immediately after a rebalance. It fired in nearly every
+session for concentrated portfolios and never for diversified ones (mean
+\RebC{} rebalances, median 0).
+
+Second, with the classifier held fixed, the threshold alone determines how the
+detector trades. At the default $p\geq0.5$ it rebalances \RebDhalf{} times per
+portfolio, with Sharpe \SharpeDhalf; at the validated $\theta{=}\ThrCon$ it
+rebalances \RebD{} times, with Sharpe \SharpeD.
+
+Third, the validated detector is economical but not superior. It matches the
+calendar rule's Sharpe (\SharpeD{} against \SharpeB) while paying \CostD\%
+rather than \CostB\% in costs. In the paired comparisons of
+Table~\ref{tab:r6}, D beats buy-and-hold (\DASharpe{} Sharpe) and band C across
+portfolios, is level with calendar rule B (\DBSharpe, 95\% CI \DBSharpeCI), and
+trails the target-relative band C$'$ on point estimates (\DCpCAGR\,pp a year).
+Under the time-block bootstrap, which accounts for the shared market path,
+every interval includes zero; against B, for example, the difference is
+\DBtime\,pp a year (\DBtimeCI). When the model is retrained and $\theta$
+re-selected for costs of 10--50\,bps, C$'$ has the highest Sharpe ratio at
+every cost, and D overtakes B only above about 30\,bps, by at most 0.002.
 
 \input{tables/r6_paired}
 
@@ -102,26 +114,25 @@ Across costs of 10--50\,bps the ordering holds, with D passing B above roughly
 \input{tables/r3_federated}
 Table~\ref{tab:r3} reports the federated results. FedAvg matches centralized
 training under IID and profile partitions (\FedIID{} and \FedProfile{} against
-\FedCentral). Under IID data it reaches an objective gap of $10^{-3}$ in
-\FedRounds{} rounds, and 200 rounds cost \FedMBup\,MB of uploads in total.
-Under strong Dirichlet skew ($\alpha{=}0.1$) it falls to
-\FedDirLow${}\pm{}$\FedDirLowSd, still far above clients training alone
-(\LocalDirLow).
+\FedCentral). With IID data it reaches an objective gap of $10^{-3}$ in
+\FedRounds{} rounds, and 200 rounds upload \FedMBup\,MB in total. Under strong
+Dirichlet skew ($\alpha{=}0.1$) it falls to \FedDirLow${}\pm{}$\FedDirLowSd, but
+it stays well above clients training alone (\LocalDirLow), so federation helps
+most when client data are most skewed.
 
-Adversarial robustness, however, is missing. A single client sending
-$20\times$-scaled sign-flipped gradients drops test AUC to \AttNoClip{} without
-clipping and \AttClipFive{} under the platform's $L{=}5$ norm bound, showing
-that per-round norm clipping alone does not stop poisoning. Contract gating
-works as intended: updates from a client with a stale scaler version were
-rejected in \StaleRejected{} of 50 rounds while training continued. No
-differential privacy or secure aggregation is deployed, and formal privacy is
-not claimed.
+The federated system is not robust to poisoning. One client that sends its
+update sign-flipped and scaled twenty-fold drives test AUC to \AttNoClip{}
+without clipping and to \AttClipFive{} at the platform's $L{=}5$. Norm clipping
+bounds each client's influence per round, but it is not a robust aggregation
+rule. Contract gating behaves as designed: a client reporting a stale scaler
+version was rejected in \StaleRejected{} of 50 rounds, and training continued
+with the remaining clients. No differential privacy or secure aggregation is
+implemented, and we claim no formal privacy guarantee.
 
 \subsection{Checklist for evaluating rebalancing detectors}
 
-Table~\ref{tab:checklist} summarizes these empirical findings as a compact
-evaluation checklist, linking each requirement to the failure mode it prevents
-and the distortion observed here.
+Table~\ref{tab:checklist} condenses these measurements into a checklist, with
+the size of each failure where we measured it.
 
 \begin{table}[!tb]
 \centering

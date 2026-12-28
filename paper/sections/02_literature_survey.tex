@@ -1,30 +1,36 @@
 \section{Literature Survey}\label{sec:literature}
 
-\textit{Machine learning for rebalancing.} Work proposing learned rebalancing
-policies is largely conceptual~\cite{adedoyin_ai,kumari2024}. Surveys of
-financial machine learning establish supervised classifiers, logistic regression
-among them, as standard tools for binary financial decisions, and name
-federated learning as a direction~\cite{mashrur2020}. Deep models have been
-applied to portfolio construction~\cite{heaton2017}, but not to the decision of
-when to rebalance.
+\textit{Machine learning for rebalancing.} Proposals for learned rebalancing
+policies remain largely conceptual and report no quantitative
+results~\cite{adedoyin_ai,kumari2024}. A survey of machine learning for
+financial risk treats supervised classifiers, logistic regression among them,
+as standard tools for binary financial decisions and names federated learning
+as a future direction~\cite{mashrur2020}. Deep architectures have been applied
+to portfolio construction~\cite{heaton2017}, where the model chooses the
+weights; the separate question of when an existing allocation should be
+restored is not addressed there.
 
 \textit{Evaluation pitfalls in finance.} Labels computed over forward windows
-overlap in time, so random splits leak information. Purging overlapping rows and
-embargoing rows just after a split boundary are the standard
-remedies~\cite{lopezdeprado2018}. Returns are serially dependent, which calls
-for block resampling~\cite{kunsch1989,politis1992}. Calibration matters whenever
-a probability is shown to a user~\cite{guo2017calibration}.
+overlap in time, so a random split can place rows with shared future returns in
+both training and test. Purging rows whose label window crosses a split
+boundary, and embargoing rows just after it, are the standard
+remedies~\cite{lopezdeprado2018}. Returns are serially dependent, so confidence
+intervals call for resampling blocks of consecutive
+observations~\cite{kunsch1989,politis1992}. When a model's probability is shown
+to a user, its calibration must be checked separately from its
+ranking~\cite{guo2017calibration}.
 
 \textit{Federated learning.} FedAvg~\cite{mcmahan2017} is sensitive to
-heterogeneity between clients~\cite{li2020challenges,li2020noniid,yang2019federated}.
-Heterogeneity is commonly simulated with Dirichlet partitions~\cite{hsu2019noniid}.
-In finance, FedAvg has approached centralized accuracy for volatility
-classification~\cite{noseda2025}, while plain averaging failed for federated
-portfolio reinforcement learning~\cite{yu2022fedrl}. Keeping data local does not
-remove inference or poisoning risk~\cite{javeed2024}.
+heterogeneity between client
+datasets~\cite{li2020challenges,li2020noniid,yang2019federated}, which is
+commonly simulated with Dirichlet partitions~\cite{hsu2019noniid}. Results in
+finance are mixed: FedAvg approached centralized accuracy for volatility
+classification~\cite{noseda2025}, whereas plain averaging failed for federated
+portfolio reinforcement learning~\cite{yu2022fedrl}. Keeping data on the device
+also does not by itself remove inference or poisoning risk~\cite{javeed2024}.
 
-Table~\ref{tab:t14} positions this work. We found no prior work that labels the
-rebalancing decision with forward net-of-cost outcomes, measures the
-degeneracy that follows from labeling it with a rule, or evaluates such a
-detector under temporal validation, federated partitions and a portfolio
+Table~\ref{tab:t14} compares these works with ours. We found no prior work
+that labels the rebalancing decision with forward net-of-cost outcomes,
+measures the degeneracy that follows from labeling it with a rule, or evaluates
+such a detector under temporal validation, federated partitions and a portfolio
 backtest together.
