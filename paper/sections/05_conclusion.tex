@@ -1,35 +1,39 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-A rebalancing detector trained on its predecessor's labels looks nearly perfect
-and learns nothing useful. On forward, net-of-cost outcome labels it is
-moderately predictive, well calibrated and stable over time. Most of that skill
-is risk arithmetic known at decision time rather than return forecasting. As a
-trading rule with a validated threshold, it matches calendar rebalancing at a
-quarter of the cost but does not beat simple rules over 2023--26. Federated
-averaging with a consistent objective reproduces centralized accuracy, but it
-needs robust aggregation and a privacy mechanism before deployment. Sharing
-model updates instead of holdings is data minimization, not a privacy
-guarantee. The broader lesson concerns evaluation: on this task, the choice of
-labels, data and thresholds moved the headline numbers far more than the choice
-of learner did.
+Training a rebalancing detector on a heuristic rule's output produces
+near-perfect test AUC without producing useful decisions; the gap of \NewGap{}
+AUC was the largest distortion we measured. Labeled instead with forward,
+net-of-cost certainty-equivalent outcomes, a logistic detector reaches moderate
+discrimination (test AUC \NewAUC) with low calibration error, and it stays
+above chance in every yearly walk-forward fold. Most of this signal comes from
+trailing risk arithmetic known at decision time rather than from return
+forecasting. With a threshold frozen on validation, the detector matches
+90-session calendar rebalancing in Sharpe ratio over 2023--26 at about a
+quarter of the cost, but it does not beat simple well-specified rules such as a
+target-relative band.
 
-The evidence has clear limits.
-\begin{itemize}
-\item \textbf{Synthetic portfolios.} Portfolios are generated from basket
-profiles. There are no real holdings, cash flows or taxes, and elapsed time is
-exact here but would have to be estimated in deployment.
-\item \textbf{One market path.} The test covers 882 sessions of one market, so
-differences below roughly half a percentage point a year cannot be resolved.
-\item \textbf{Data sources.} Point-in-time membership comes from a Wikipedia
-change table that has not been verified against NSE circulars. Seven delisted
-stocks lack price history, which leaves mild survivorship bias before 2017.
-\item \textbf{Simplified frictions.} Costs are a flat proportional rate, and the
-risk-free rate is held constant.
-\item \textbf{Simulated federation.} The federated clients are simulated, so
-their heterogeneity is controlled rather than natural.
-\end{itemize}
-Future work should use real portfolios with cash flows, a richer cost model,
-robust aggregation with a stated threat model, and more than one market path.
-Code, configurations and data provenance accompany the paper so that every
-number can be regenerated, and none of this constitutes investment advice.
+The federated results answer a separate question. With a consistent
+objective, FedAvg matches centralized AUC and stays close to it down to
+moderate client skew ($\alpha{=}1$). Predictive parity says nothing about
+investment value, and deployment would still need robust aggregation and a
+formal privacy mechanism: exchanging updates instead of holdings minimizes data
+sharing but is neither cryptographic nor differential privacy. Across the study, the label definition, price realism and
+threshold selection changed the conclusions far more than the choice of
+classifier.
+
+The study has five main limitations. First, portfolios are generated from
+stylized basket profiles without real cash flows or taxes, and the elapsed time
+since the last rebalance is known exactly, whereas a real client would have to
+infer it from its transaction history. Second, the test backtest covers 882
+sessions of a single market path, so annual return differences below about
+0.5\,pp cannot be resolved. Third, point-in-time constituents come from a
+Wikipedia change log that has not been checked against NSE circulars, and seven
+later-delisted stocks have no price history, which leaves mild survivorship
+bias before 2017. Fourth, costs are a flat proportional rate and the risk-free
+rate is constant. Fifth, client heterogeneity is simulated rather than observed
+in real investors. Future work should use real portfolios with cash flows,
+richer cost models, more than one market path, and robust aggregation under an
+explicit threat model. Code, configurations and data provenance for
+regenerating every number accompany the paper; none of this is investment
+advice.

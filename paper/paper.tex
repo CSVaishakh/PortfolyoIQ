@@ -95,30 +95,31 @@ Necessity Detection}
 
 \begin{abstract}
 \boldmath
-Learned rebalancing models are often trained on the output of the rule they
-are meant to replace and evaluated with random splits and classification
-metrics alone. We present a federated logistic detector that decides whether a
-drifted portfolio should be rebalanced now. It reads a versioned twelve-feature
-portfolio and NIFTY~50 market contract, and it is labeled by the sign of a
-forward 21-session, net-of-cost certainty-equivalent gain. We evaluate it under
-a protocol built to remove common shortcuts: 30{,}000 portfolio states dated on
-real sessions, a chronological split (2011--19 / 2020--22 / 2023--26) with
-purging and embargo, point-in-time index constituents with real prices, and a
-portfolio backtest with next-session execution and a threshold frozen on
-validation. On identical rows, heuristic labels give test ROC-AUC
-\NewRuleAUC{} against \NewAUC{} for outcome labels, while the heuristic itself
-predicts outcomes at only \NewHeurAUC: we call this gap of \NewGap{}
-\emph{rule-oracle degeneracy}. Other shortcuts are smaller but real. Row-order
-splits add about 0.02 AUC, and simulated returns create return-timing skill
-that real prices do not show (AUC \ConAzero{} at zero risk aversion). The
-default 0.5 threshold produces \RebDhalf{} rebalances in 882 sessions. Under
-the honest protocol, the detector matches a 90-session calendar rule (Sharpe
-\SharpeD{} against \SharpeB) at \CostRatio\% of its trading cost, but it does
-not significantly outperform calendar or target-band rebalancing. Federated
-averaging with a consistent objective matches centralized training
-(AUC \FedIID), stays well above isolated training under strong client skew, and
-is not robust to a persistent malicious client. No formal privacy guarantee is
-claimed.
+Deciding when to rebalance a drifted portfolio means weighing the risk of
+staying off target against the cost of the trades that would correct it.
+Learned detectors for it are often trained on a heuristic rule's output and
+judged by classification scores on random splits. We build a federated logistic regression detector over a versioned
+twelve-feature contract that combines portfolio state with NIFTY~50 market
+indicators, and we label each decision state by whether rebalancing would have
+raised the investor's certainty equivalent over the next 21 sessions, net of
+trading costs. The 30{,}000 states are anchored to real sessions and split
+chronologically into training (2011--19), validation (2020--22) and test
+(2023--26) periods with purging and an embargo; real-price experiments use
+point-in-time constituents and a next-session backtest with a threshold frozen
+on validation. On identical states, training on heuristic labels instead
+of outcome labels raises test ROC-AUC from \NewAUC{} to \NewRuleAUC{}, although
+the heuristic itself scores only \NewHeurAUC{} against realized outcomes. We
+call this gap of \NewGap{} \emph{rule-oracle degeneracy}. Other shortcuts
+distort less: row-order splits add about 0.02 AUC, simulated returns create
+return-timing skill that real prices do not show (AUC \ConAzero{} at zero risk
+aversion), and a default 0.5 cutoff triggers an average of \RebDhalf{}
+rebalances per portfolio in 882 test sessions. As an investment rule, the
+validated detector matches a 90-session calendar rule in Sharpe ratio
+(\SharpeD{} against \SharpeB) at \CostRatio\% of its trading cost, but it does
+not significantly outperform calendar or target-band rebalancing. With a
+matching regularized objective, FedAvg reaches the centralized AUC (\FedIID)
+and outperforms isolated client training under data skew. It is not robust to
+a persistent malicious client, and no formal privacy guarantee is claimed.
 \end{abstract}
 
 \begin{IEEEkeywords}

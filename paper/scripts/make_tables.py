@@ -80,6 +80,11 @@ m("EmbFortyTwo", f4(emb["42"]["test_auc"]))
 m("PurgedTrain", str(emb["10"]["removed"]["train"]))
 m("PurgedVal", str(emb["10"]["removed"]["validation"]))
 m("EmbTest", str(emb["10"]["removed"]["test"]))
+SP = load("phase1_temporal/split_report.json")["partitions"]
+m("PurgeTrain", str(SP["train"]["purged_outcome_overlap"]))
+m("PurgeVal", str(SP["validation"]["purged_outcome_overlap"]))
+m("EmbVal", str(SP["validation"]["embargoed"]))
+m("EmbTestRows", str(SP["test"]["embargoed"]))
 
 mn = P2["main"]
 m("FedCentral", f4(P2["centralized_reference"]["auc"]))

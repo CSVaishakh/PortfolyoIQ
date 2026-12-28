@@ -1,58 +1,63 @@
 \section{Introduction}
 \label{sec:introduction}
 
-A portfolio left alone drifts away from its target weights as its assets earn
-different returns~\cite{markowitz1952,sharpe1966}. Rebalancing restores the
-target, but every trade costs money and may sell positions whose strength
-persists~\cite{jegadeesh1993}. Practice relies on fixed rules: rebalance every
-quarter, or whenever drift crosses a band. Machine learning is an obvious
-candidate to replace them, because it can condition on the portfolio and the
-market state together~\cite{adedoyin_ai,kumari2024}.
+A portfolio's weights drift away from their targets because its assets earn
+different returns~\cite{markowitz1952,sharpe1966}. Restoring the targets limits
+concentration and tracking error, but every rebalance pays trading costs, and
+selling recent winners can give up the returns that momentum would have
+delivered~\cite{jegadeesh1993}. Common practice settles this trade-off with
+fixed calendar schedules or drift bands, which ignore the market conditions at
+the time of the trade. Learned policies that condition on both the portfolio's
+state and the market have therefore been proposed~\cite{adedoyin_ai,kumari2024}.
 
-Two obstacles stand in the way. First, the data cannot reasonably be pooled:
-holdings reveal wealth and trading history, and no single investor produces
-enough decision states to learn from. Federated averaging~\cite{mcmahan2017}
-addresses this by sharing model updates instead of holdings. Second, there is
-no public label that records whether rebalancing a given state \emph{would have
-paid}. The easy way out is to label historical states with the output of the
-rule being replaced. The classifier then scores very well, because the label is
-a deterministic function of the features it reads: it recovers the rule, not
-the decision. We call this \emph{rule-oracle degeneracy}. It is one of several
-evaluation shortcuts that make rebalancing models look better than they are.
-Others are random splits over overlapping forward windows, simulated asset
-returns, current index constituents applied to the past, a default 0.5
-threshold, and classification metrics offered as evidence of investment value.
+Two obstacles stand between such a policy and a credible evaluation. The first
+is data access. A learned detector needs many decision states, while holdings
+and trade histories are private and spread across investors. Federated
+averaging~\cite{mcmahan2017} trains a shared model from exchanged parameter
+updates, so raw holdings need not be pooled. The second obstacle is the label.
+No public dataset records whether rebalancing a given state would have paid
+off, and the convenient substitute is to label historical states with an
+existing heuristic rule. Because that rule is a deterministic function of the
+features the model reads, a classifier can score well by reproducing the rule
+without learning which trades are beneficial. We call this failure
+\emph{rule-oracle degeneracy}. Other common practices also inflate results:
+random splits over overlapping forward windows, simulated asset returns,
+today's index constituents applied to past dates, a default 0.5 decision
+threshold, and classification scores read as evidence of investment value.
 
-This paper presents a federated necessity detector, shown in
-Fig.~\ref{fig:f1}, and evaluates it with each of these shortcuts removed. The
-detector is a logistic model over a versioned twelve-feature description of a
-portfolio and the NIFTY~50 market. Its label is the sign of a forward
-21-session, net-of-cost certainty-equivalent gain.
+This paper builds a federated necessity detector (Fig.~\ref{fig:f1}) and
+evaluates it with each of these shortcuts removed. The detector is a logistic
+model over a versioned twelve-feature description of the portfolio and the
+NIFTY~50 market. Its label is the sign of the forward 21-session
+certainty-equivalent gain of rebalancing, net of costs, so a positive label
+means that the trade would have helped the investor, not that a rule would
+have fired.
 
 \subsection{Contributions}
 \begin{itemize}
-\item \textbf{C1: Rule-oracle degeneracy, measured.} On identical rows, changing
-only the label function moves test AUC from \NewAUC{} to \NewRuleAUC, a gap of
-\NewGap. With real stock prices the gap is \ConGap. The rule itself predicts
-real outcomes at only \NewHeurAUC: imitating it and deciding well are almost
-unrelated.
-\item \textbf{C2: The cost of evaluation shortcuts, quantified.} We vary one
-shortcut at a time (Table~\ref{tab:r7}). Split protocol inflates AUC by
-0.01--0.02. Simulated returns create about 0.08 AUC of apparent return-timing
-skill. A simulator-trained model loses its calibration on real data. The
-default threshold produces hundreds of trades, and a standard band rule turns
-out to be mis-specified.
-\item \textbf{C3: An honest portfolio-level evaluation.} The protocol uses
-point-in-time constituents, real adjusted closes, next-session execution, exact
-costs, a threshold frozen on validation, and a time-block bootstrap. Under it
-the detector matches calendar rebalancing at \CostRatio\% of the cost but does
-not outperform simple rules.
-\item \textbf{C4: A consistent and evaluated federated design.} A shared
-objective makes the federated fixed point equal the centralized optimum.
-Checking this exposed a penalty-scaling defect in the browser client, which we
-fixed. We evaluate IID, profile and Dirichlet partitions, a malicious client,
-and contract versioning.
-\item \textbf{C5: A versioned cross-runtime contract and a reusable checklist}
-(Table~\ref{tab:checklist}). Code and configurations regenerate every number in
-this paper.
+\item \textbf{C1: Quantifying rule-oracle degeneracy.} Holding the rows, split
+and model fixed and changing only the label raises test AUC from \NewAUC{} to
+\NewRuleAUC{} (\NewGap), and from \ConAUC{} to \ConRuleAUC{} (\ConGap) on real
+constituent prices. Scored against forward outcomes, the heuristic itself
+reaches only \NewHeurAUC{}, so a model that imitates it inherits a near-chance
+decision.
+\item \textbf{C2: Measuring individual evaluation shortcuts.} Changing one
+shortcut at a time (Table~\ref{tab:r7}) shows that non-chronological splits add
+0.01--0.02 AUC, that factor-simulated returns add about 0.08 AUC of apparent
+return-timing skill and leave probabilities miscalibrated on real prices, that
+a 0.5 threshold overtrades, and that the original equal-weight band rule is
+mis-specified for unequal targets.
+\item \textbf{C3: A portfolio-level evaluation.} The protocol uses
+point-in-time constituents, real adjusted closes, next-session execution,
+exact costs, a threshold frozen on validation and a time-block bootstrap. Under
+it, the detector matches calendar rebalancing at \CostRatio\% of the cost but
+does not outperform simple rules.
+\item \textbf{C4: A consistent federated design.} A shared objective makes the
+federated fixed point equal to the centralized optimum. Testing this property
+exposed a penalty-scaling defect in the browser client, which we fixed. We
+evaluate IID, profile and Dirichlet partitions, a malicious client and contract
+version gating.
+\item \textbf{C5: A versioned cross-runtime contract and an evaluation
+checklist} (Table~\ref{tab:checklist}). The released code and configuration
+files regenerate every number in this paper.
 \end{itemize}
